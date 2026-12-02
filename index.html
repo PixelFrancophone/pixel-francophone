@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pixel Francophone : guides, astuces, explorations et actualités gaming. Notre premier grand dossier est consacré à GTA 6.">
+  <meta name="theme-color" content="#10121b">
+  <title>Pixel Francophone — Le média gaming francophone</title>
+  <style>
+    :root{--bg:#0d1018;--panel:#151a27;--panel2:#1b2232;--text:#f4f6fb;--muted:#aab3c5;--line:#2b3448;--lime:#c8f169;--cyan:#73e0df;--pink:#ff7caa;--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .topline{height:4px;background:linear-gradient(90deg,var(--lime),var(--cyan),var(--pink))}
+    header{position:sticky;top:0;z-index:10;background:rgba(13,16,24,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:-.7px;font-size:19px}
+    .mark{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,var(--lime),var(--cyan));display:grid;place-items:center;color:#111722;font-weight:1000;font-size:19px;box-shadow:0 6px 24px #73e0df22}
+    .navlinks{display:flex;gap:25px;color:#c5ccda;font-size:14px;font-weight:650}.navlinks a:hover{color:var(--lime)}
+    .nav-cta,.button{border:0;border-radius:999px;padding:11px 17px;background:var(--lime);color:#141a20;font-weight:850;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+    .menu{display:none;background:transparent;color:white;border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+    .hero{padding:64px 0 42px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:44px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--lime);font-size:12px;font-weight:900;letter-spacing:1.7px;text-transform:uppercase}
+    .dot{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 14px var(--lime)}
+    h1{font-size:clamp(43px,6.1vw,76px);line-height:.99;letter-spacing:-4px;margin:20px 0 22px;max-width:680px}
+    h1 span{color:var(--lime)}.intro{font-size:18px;color:var(--muted);max-width:570px;margin:0 0 28px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}.button.secondary{background:transparent;color:var(--text);border:1px solid #465066}
+    .hero-note{margin-top:22px;color:#7f8ba1;font-size:12px}
+    .art{position:relative;min-height:410px;border:1px solid #30394c;border-radius:28px;overflow:hidden;background:radial-gradient(ellipse at 70% 20%,#b5ef7c55,transparent 28%),radial-gradient(ellipse at 18% 72%,#60d6dc55,transparent 30%),linear-gradient(145deg,#29344b,#151a29 58%,#24203c)}
+    .art:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#0d1018cc),repeating-linear-gradient(115deg,transparent 0 28px,#ffffff08 29px 30px)}
+    .sun{position:absolute;width:190px;height:190px;border-radius:50%;right:14%;top:12%;background:linear-gradient(145deg,#d9f58a,#63d6d5);box-shadow:0 0 90px #9eea9b66}
+    .city{position:absolute;bottom:0;left:0;right:0;height:52%;display:flex;align-items:end;gap:8px;padding:0 20px}
+    .tower{flex:1;background:linear-gradient(180deg,#36455e,#141a29);border:1px solid #8ce2d344;position:relative;box-shadow:0 0 22px #0005}
+    .tower:after{content:"";position:absolute;inset:12px 8px;background:repeating-linear-gradient(0deg,transparent 0 13px,#b8f18c66 14px 16px),repeating-linear-gradient(90deg,transparent 0 15px,#8bded955 16px 18px);opacity:.65}
+    .tower:nth-child(1){height:48%}.tower:nth-child(2){height:76%}.tower:nth-child(3){height:60%}.tower:nth-child(4){height:100%}.tower:nth-child(5){height:68%}.tower:nth-child(6){height:84%}.tower:nth-child(7){height:55%}
+    .art-label{position:absolute;z-index:2;left:24px;bottom:22px}.art-label strong{display:block;font-size:25px;letter-spacing:-1px}.art-label small{color:#c1cada}
+    .art-tag{position:absolute;z-index:2;top:20px;left:20px;border:1px solid #ffffff40;background:#10172299;padding:7px 11px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:1px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0 0}.stat{padding:15px 17px;background:#ffffff06;border:1px solid #ffffff12;border-radius:15px}.stat b{display:block;font-size:20px}.stat span{color:var(--muted);font-size:12px}
+    section{padding:52px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:23px}.kicker{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}
+    h2{font-size:clamp(28px,4vw,39px);line-height:1.1;letter-spacing:-1.6px;margin:8px 0 0}.section-desc{color:var(--muted);max-width:440px;margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:.2s transform,.2s border-color}.card:hover{transform:translateY(-4px);border-color:#74849d}
+    .thumb{height:185px;position:relative;overflow:hidden;background:linear-gradient(135deg,#26394c,#192231)}
+    .thumb:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-25px;top:-50px;background:radial-gradient(circle,#c8f169aa,transparent 68%)}
+    .thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#151a27aa,transparent 65%)}
+    .thumb .symbol{position:absolute;z-index:1;left:22px;bottom:13px;font-size:48px;font-weight:950;letter-spacing:-4px;color:#f5f7fb;text-shadow:0 4px 20px #0008}
+    .thumb.map{background:linear-gradient(135deg,#123b46,#1a293b 55%,#6a5361)}.thumb.car{background:linear-gradient(135deg,#493044,#1e293d 55%,#a56c4c)}.thumb.news{background:linear-gradient(135deg,#1d4050,#25243e 55%,#8d8c50)}
+    .card-body{padding:19px}.tag{display:inline-block;font-size:10px;font-weight:900;letter-spacing:1px;color:var(--lime);text-transform:uppercase}.card h3{font-size:19px;line-height:1.25;margin:9px 0}.card p{color:var(--muted);font-size:14px;margin:0 0 16px}.read{font-size:13px;font-weight:850;color:var(--cyan)}
+    .feature{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:linear-gradient(120deg,#192637,#191b2b);border:1px solid var(--line);border-radius:24px;padding:28px}
+    .feature-visual{min-height:255px;border-radius:17px;position:relative;overflow:hidden;background:radial-gradient(circle at 70% 28%,#c8f169aa,transparent 20%),linear-gradient(145deg,#34565a,#1a2636 50%,#49374e)}
+    .map-lines{position:absolute;inset:-20%;transform:rotate(-18deg);background:repeating-linear-gradient(35deg,transparent 0 28px,#d1f58c44 29px 31px),repeating-linear-gradient(120deg,transparent 0 48px,#76e0df44 49px 51px)}
+    .pin{position:absolute;left:52%;top:43%;width:18px;height:18px;border-radius:50% 50% 50% 0;background:var(--pink);transform:rotate(-45deg);box-shadow:0 0 0 8px #ff7caa33}
+    .feature p{color:var(--muted)}.feature ul{padding-left:19px;color:#dce3ee}.feature li{margin:7px 0}
+    .newsletter{background:linear-gradient(110deg,#c8f169,#8ce0cb);color:#121922;border-radius:22px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:25px}.newsletter h2{font-size:29px}.newsletter p{margin:7px 0 0;color:#273d3b}
+    .newsletter form{display:flex;gap:8px;min-width:min(420px,100%)}.newsletter input{min-width:0;flex:1;border:1px solid #344b3b55;background:#ffffffbb;border-radius:999px;padding:12px 15px;color:#111}.newsletter button{border:0;border-radius:999px;padding:12px 17px;background:#121922;color:white;font-weight:850;cursor:pointer}
+    .notice{font-size:12px;color:#6b7486;margin-top:12px}
+    footer{margin-top:55px;border-top:1px solid var(--line);padding:30px 0 45px;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:var(--text)}
+    .searchbar{display:flex;gap:10px;max-width:440px}.searchbar input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:10px 15px;color:white}
+    .empty{display:none;color:var(--muted);padding:18px}
+    @media(max-width:800px){.hero-grid{grid-template-columns:1fr}.art{min-height:330px}.cards{grid-template-columns:repeat(2,1fr)}.feature{grid-template-columns:1fr}.navlinks{display:none}.menu{display:block}.nav-cta{display:none}.newsletter{display:block}.newsletter form{margin-top:18px}}
+    @media(max-width:540px){.wrap{width:min(100% - 28px,var(--max))}.nav{height:66px}.hero{padding-top:43px}h1{letter-spacing:-2.7px}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:17px}.cards{grid-template-columns:1fr}.thumb{height:175px}.section-head{display:block}.section-desc{margin-top:12px}.newsletter{padding:23px}.newsletter form{display:grid}.newsletter input,.newsletter button{width:100%}}
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="Pixel Francophone, accueil"><span class="mark">P</span><span>PIXEL <span style="color:var(--lime)">FRANCOPHONE</span></span></a>
+      <nav class="navlinks" aria-label="Navigation principale">
+        <a href="#guides">Guides</a><a href="#explorer">Explorer</a><a href="#actualites">Actualités</a><a href="#apropos">Le média</a>
+      </nav>
+      <a class="nav-cta" href="#guides">Explorer les guides ↗</a>
+      <button class="menu" id="menuBtn" aria-label="Afficher les rubriques">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Le média gaming francophone</div>
+          <h1>Le jeu vidéo,<br><span>vu autrement.</span></h1>
+          <p class="intro">Guides futés, découvertes, astuces et culture gaming. On commence notre aventure avec un grand dossier consacré à l'univers de GTA 6.</p>
+          <div class="hero-actions"><a class="button" href="#guides">Découvrir les guides <span>→</span></a><a class="button secondary" href="#apropos">Qui sommes-nous ?</a></div>
+          <p class="hero-note">Un média indépendant créé par des passionnés, pour les joueurs francophones.</p>
+          <div class="stats">
+            <div class="stat"><b>Guides</b><span>Pour progresser</span></div>
+            <div class="stat"><b>Secrets</b><span>Pour explorer</span></div>
+            <div class="stat"><b>Gaming</b><span>Sans frontières</span></div>
+          </div>
+        </div>
+        <div class="art" role="img" aria-label="Illustration originale abstraite d'une ville côtière nocturne">
+          <span class="art-tag">DOSSIER À LA UNE · GTA 6</span><div class="sun"></div>
+          <div class="city"><i class="tower"></i><i class="tower"></i><i class="tower"></i><i class="tower"></i><i class="tower"></i><i class="tower"></i><i class="tower"></i></div>
+          <div class="art-label"><strong>Bienvenue à Leonida</strong><small>Explorez. Comprenez. Jouez.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="guides">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">À lire en premier</div><h2>Les derniers guides</h2></div><p class="section-desc">Des contenus pratiques, structurés et pensés pour vous aider à profiter pleinement de vos jeux.</p></div>
+        <div class="searchbar"><input id="searchInput" type="search" placeholder="Rechercher un guide…" aria-label="Rechercher un guide"></div>
+        <div class="cards" id="guideCards" style="margin-top:18px" aria-live="polite">
+          <p style="color:var(--muted)">Chargement des publications…</p>
+        </div>
+        <p class="empty" id="emptyState">Aucun guide ne correspond à cette recherche. Essayez un autre mot-clé.</p>
+      </div>
+    </section>
+
+    <section id="explorer">
+      <div class="wrap feature">
+        <div class="feature-visual" role="img" aria-label="Illustration abstraite d'une carte avec un repère"><div class="map-lines"></div><span class="pin"></span></div>
+        <div><div class="kicker">Notre grand chantier</div><h2>Une carte pensée pour les explorateurs.</h2><p>Notre ambition : créer progressivement un répertoire clair des lieux et découvertes utiles aux joueurs. Les emplacements seront ajoutés après vérification, avec des descriptions originales.</p><ul><li>Repères classés par catégorie</li><li>Recherche et filtres faciles à utiliser</li><li>Informations vérifiées et mises à jour</li></ul><a class="button" href="#apropos">Suivre le projet</a></div>
+      </div>
+    </section>
+
+    <section id="actualites">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Le radar gaming</div><h2>Ce qui se prépare</h2></div><p class="section-desc">Nous privilégions les informations vérifiées et les analyses utiles plutôt que les rumeurs.</p></div>
+        <div class="cards">
+          <article class="card"><div class="thumb news"><span class="symbol">01</span></div><div class="card-body"><span class="tag">Méthode éditoriale</span><h3>Comment nous vérifions une information gaming</h3><p>Sources, dates, contexte et corrections : notre méthode pour publier des contenus fiables.</p><a class="read" href="#apropos">Notre engagement ↗</a></div></article>
+          <article class="card"><div class="thumb map"><span class="symbol">02</span></div><div class="card-body"><span class="tag">Communauté</span><h3>Les rubriques que nous voulons développer</h3><p>Guides, dossiers, lexique, cartes et sélections pratiques : voici le programme éditorial.</p><a class="read" href="#apropos">En savoir plus ↗</a></div></article>
+          <article class="card"><div class="thumb car"><span class="symbol">03</span></div><div class="card-body"><span class="tag">Indépendance</span><h3>Un média indépendant, transparent et francophone</h3><p>Notre ligne : expliquer clairement ce qui est confirmé, spéculatif ou encore inconnu.</p><a class="read" href="#apropos">Notre vision ↗</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="apropos">
+      <div class="wrap">
+        <div class="newsletter">
+          <div><div class="kicker" style="color:#29423d">Restons connectés</div><h2>La suite de l'aventure arrive.</h2><p>La newsletter sera activée après configuration du service d'inscription. En attendant, gardez cette page dans vos favoris.</p></div>
+          <form id="newsletterForm"><input type="email" placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail" required><button type="submit">Me tenir informé</button></form>
+        </div>
+        <p class="notice" id="formMessage">Formulaire de démonstration : aucune adresse n'est collectée ni envoyée pour le moment.</p>
+        <div style="max-width:760px;margin:45px auto 0;text-align:center"><div class="kicker">À propos</div><h2>Le gaming, en français et sans détour.</h2><p style="color:var(--muted)">Pixel Francophone est un projet de média indépendant dédié aux jeux vidéo. Nous commençons par un espace éditorial consacré à GTA 6, avant d'élargir progressivement notre couverture à d'autres univers gaming.</p><p style="color:var(--muted);font-size:13px">Pixel Francophone est un site de fans indépendant, sans affiliation ni approbation de Rockstar Games ou Take-Two Interactive. Les marques et jeux cités appartiennent à leurs ayants droit.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap foot"><div><strong>PIXEL FRANCOPHONE</strong><br>Le média gaming francophone.</div><div><a href="#apropos">À propos</a>　·　<a href="#guides">Guides</a>　·　<a href="mailto:contact@pixel-francophone.example">Contact à configurer</a></div><div>© <span id="year"></span> Pixel Francophone</div></div></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const search = document.getElementById('searchInput');
+    const cardsRoot = document.getElementById('guideCards');
+    let articles = [];
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[ch]));
+    }
+    function renderArticles() {
+      const q = search.value.toLocaleLowerCase('fr').trim();
+      const visible = articles.filter(a => a.published === true &&
+        [a.title,a.category,a.excerpt,a.content].join(' ').toLocaleLowerCase('fr').includes(q));
+      cardsRoot.innerHTML = visible.map((a, i) => `
+        <article class="card">
+          <div class="thumb ${i % 3 === 1 ? 'map' : i % 3 === 2 ? 'car' : ''}">
+            <span class="symbol">${escapeHTML((a.category || 'GUIDE').slice(0,8).toUpperCase())}</span>
+          </div>
+          <div class="card-body">
+            <span class="tag">${escapeHTML(a.category || 'Gaming')}</span>
+            <h3>${escapeHTML(a.title)}</h3>
+            <p>${escapeHTML(a.excerpt)}</p>
+            <a class="read" href="article.html?slug=${encodeURIComponent(a.slug)}">Lire l'article ↗</a>
+          </div>
+        </article>`).join('');
+      document.getElementById('emptyState').style.display = visible.length ? 'none' : 'block';
+    }
+    fetch('content/articles.json')
+      .then(r => { if (!r.ok) throw new Error('Impossible de charger les articles'); return r.json(); })
+      .then(data => { articles = Array.isArray(data) ? data : []; renderArticles(); })
+      .catch(() => {
+        cardsRoot.innerHTML = '<p style="color:var(--muted)">Les guides arrivent bientôt. Revenez découvrir nos premières publications.</p>';
+      });
+    search.addEventListener('input', renderArticles);
+    document.getElementById('newsletterForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('formMessage').textContent = 'Merci ! Le formulaire est actuellement une démonstration et ne transmet pas votre adresse.';
+    });
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      const nav = document.querySelector('.navlinks');
+      const open = nav.style.display === 'flex';
+      nav.style.display = open ? 'none' : 'flex';
+      nav.style.position = 'absolute'; nav.style.top = '66px'; nav.style.left = '14px'; nav.style.right = '14px';
+      nav.style.padding = '18px'; nav.style.borderRadius = '14px'; nav.style.background = '#151a27'; nav.style.border = '1px solid #2b3448'; nav.style.flexDirection = 'column';
+    });
+  </script>
+</body>
+</html>

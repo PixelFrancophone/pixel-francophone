@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Article Pixel Francophone"><meta name="theme-color" content="#0d1018">
+<title>Article — Pixel Francophone</title>
+<style>
+:root{--bg:#0d1018;--panel:#151a27;--text:#f4f6fb;--muted:#aab3c5;--line:#2b3448;--lime:#c8f169;--cyan:#73e0df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.75 system-ui,sans-serif}
+.wrap{width:min(820px,calc(100% - 36px));margin:auto}header{border-bottom:1px solid var(--line);padding:20px 0}
+a{color:var(--cyan);text-decoration:none}.brand{font-weight:900;color:white}.brand span{color:var(--lime)}
+main{padding:55px 0 90px}.tag{color:var(--lime);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:1px}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.08;letter-spacing:-2px;margin:12px 0 18px}
+.lead{font-size:20px;color:var(--muted)}.content{margin-top:40px;white-space:normal}.content p{margin:0 0 22px}.back{display:inline-block;margin-bottom:32px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+</style></head>
+<body><header><div class="wrap"><a class="brand" href="index.html">PIXEL <span>FRANCOPHONE</span></a></div></header>
+<main class="wrap"><a class="back" href="index.html">← Retour à l'accueil</a><article id="article"><p>Chargement de l'article…</p></article></main>
+<footer><div class="wrap">Pixel Francophone est un média indépendant, non affilié à Rockstar Games ou Take-Two Interactive.</div></footer>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=new URLSearchParams(location.search).get('slug');
+fetch('content/articles.json').then(r=>r.json()).then(items=>{
+ const a=items.find(x=>x.slug===slug && x.published===true);
+ if(!a){document.getElementById('article').innerHTML='<h1>Article indisponible</h1><p>Cette publication n’existe pas ou n’est pas encore publiée.</p>';return;}
+ document.title=esc(a.title)+' — Pixel Francophone';
+ const paras=String(a.content||'').split(/\n\s*\n/).filter(Boolean).map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('');
+ document.getElementById('article').innerHTML='<span class="tag">'+esc(a.category)+'</span><h1>'+esc(a.title)+'</h1><p class="lead">'+esc(a.excerpt)+'</p><div class="content">'+paras+'</div>';
+}).catch(()=>{document.getElementById('article').innerHTML='<h1>Une erreur est survenue</h1><p>Impossible de charger cet article.</p>';});
+</script></body></html>
