@@ -6,6 +6,35 @@
 <title>PIXEL FRANCOPHONE — L'actualité gaming, tout simplement.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
   
+/* PIXEL — Rubriques premium */
+.quick a {
+  min-height: 82px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #ffffff, #fbf8ff);
+  border: 1px solid #e9e2f2;
+  box-shadow: 0 7px 22px rgba(40, 20, 60, .045);
+  transition: all .3s ease;
+}
+.quick a:hover {
+  transform: translateY(-5px);
+  border-color: #b985ff;
+  box-shadow: 0 14px 30px rgba(146, 43, 255, .13);
+}
+.quick .qicon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #f8eaff, #eee5ff);
+  color: #922bff;
+  font-size: 21px;
+  transition: all .3s ease;
+}
+.quick a:hover .qicon {
+  background: linear-gradient(120deg, #ec00c8, #922bff);
+  color: white;
+  transform: scale(1.08);
+}
+
   <style>
 :root{--ink:#111116;--muted:#6d6d78;--line:#ececf1;--soft:#f7f7fa;--purple:#922bff;--pink:#ec00c8;--orange:#ff7135;--yellow:#ffc400;--grad:linear-gradient(105deg,var(--pink),var(--purple) 48%,var(--orange) 78%,var(--yellow));--max:1180px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#fff;font:15px/1.65 Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}.topline{height:4px;background:var(--grad)}header{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:25px}.brand{display:flex;align-items:center;gap:10px;min-width:190px}.brand img{display:block;width:190px;height:auto;max-height:52px;object-fit:contain;opacity:1;visibility:visible}.brand span:last-child{color:#777}.links{display:flex;gap:25px;font:700 16px/1 'Rajdhani',sans-serif;letter-spacing:.45px;text-transform:uppercase;color:#45454e}.links a:hover{color:var(--purple)}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:999px;background:#15151b;color:#fff;font:700 17px/1 'Rajdhani',sans-serif;letter-spacing:.5px;text-transform:uppercase}.menu{display:none;background:white;border:1px solid var(--line);border-radius:10px;padding:8px 11px}
