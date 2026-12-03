@@ -364,7 +364,6 @@ const articleNavigation =
     '<p class="lead">'+esc(a.excerpt)+'</p>'+
     `<img class="article-visual" src="${esc(a.image || './assets/Jason_and_Lucia_Robbery_landscape.jpg')}" alt="${esc(a.title)}">`+
     '<div class="content">'+paras+'</div>'+ '<div class="article-signature">'+   '<strong>PIXEL FRANCOPHONE</strong>'+   '<span>Le jeu vidéo, en français et avec passion.</span>'+ '</div>'+ articleNavigation;
-})
 // PIXEL — Progression automatique de lecture
 const progressBar = document.getElementById('reading-progress');
 
@@ -382,7 +381,8 @@ function updateReadingProgress() {
 window.addEventListener('scroll', updateReadingProgress);
 window.addEventListener('resize', updateReadingProgress);
 updateReadingProgress();
-  .catch(()=>{
+})
+.catch(()=>{
   document.getElementById('article').innerHTML='<h1>Une erreur est survenue</h1><p>Impossible de charger cet article.</p>';
 });
 </script></body></html>
