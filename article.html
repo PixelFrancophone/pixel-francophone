@@ -663,27 +663,85 @@ async function loadComments(user) {
     item.appendChild(date);
     item.appendChild(content);
 
-    if (user && comment.user_id === user.id) {
-      const deleteButton = document.createElement('button');
-      deleteButton.textContent = 'Supprimer mon commentaire';
-      deleteButton.style.marginTop = '12px';
+   
+if (user && comment.user_id === user.id) {
+  const editButton = document.createElement('button');
+  editButton.textContent = 'Modifier mon commentaire';
+  editButton.style.marginTop = '12px';
 
-      deleteButton.addEventListener('click', async () => {
-        if (!confirm('Supprimer ce commentaire ?')) return;
+  editButton.addEventListener('click', () => {
+    const editor = document.createElement('textarea');
+    editor.maxLength = 2000;
+    editor.value = comment.content;
+    editor.style.width = '100%';
+    editor.style.minHeight = '100px';
+    editor.style.marginTop = '12px';
 
-        const { error } = await supabase
-          .from('comments')
-          .delete()
-          .eq('id', comment.id)
-          .eq('user_id', user.id);
+    const saveButton = document.createElement('button');
+    saveButton.textContent = 'Enregistrer la modification';
+    saveButton.style.marginTop = '10px';
 
-        if (error) {
-          alert('Impossible de supprimer ce commentaire.');
-          return;
-        }
+    const cancelButton = document.createElement('button');
+    cancelButton.textContent = 'Annuler';
+    cancelButton.style.marginTop = '10px';
 
-        loadComments(user);
-      });
+    editButton.disabled = true;
+    item.appendChild(editor);
+    item.appendChild(saveButton);
+    item.appendChild(cancelButton);
+
+    cancelButton.addEventListener('click', () => {
+      loadComments(user);
+    });
+
+    saveButton.addEventListener('click', async () => {
+      const newContent = editor.value.trim();
+
+      if (newContent.length < 2) {
+        alert('Ton commentaire doit contenir au moins 2 caractères.');
+        return;
+      }
+
+      saveButton.disabled = true;
+
+      const { error } = await supabase
+        .from('comments')
+        .update({ content: newContent })
+        .eq('id', comment.id)
+        .eq('user_id', user.id);
+
+      if (error) {
+        alert('Impossible de modifier ce commentaire.');
+        saveButton.disabled = false;
+        return;
+      }
+
+      loadComments(user);
+    });
+  });
+
+  item.appendChild(editButton);
+
+  const deleteButton = document.createElement('button');
+  deleteButton.textContent = 'Supprimer mon commentaire';
+  deleteButton.style.marginTop = '12px';
+
+  deleteButton.addEventListener('click', async () => {
+    if (!confirm('Supprimer ce commentaire ?')) return;
+
+    const { error } = await supabase
+      .from('comments')
+      .delete()
+      .eq('id', comment.id)
+      .eq('user_id', user.id);
+
+    if (error) {
+      alert('Impossible de supprimer ce commentaire.');
+      return;
+    }
+
+    loadComments(user);
+  });
 
       item.appendChild(deleteButton);
     }
