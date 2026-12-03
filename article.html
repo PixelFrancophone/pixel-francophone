@@ -651,7 +651,7 @@ const mainComments = comments.filter(
 const replies = comments.filter(
   comment => comment.parent_id !== null
 );
-  comments.forEach(comment => {
+  mainComments.forEach(comment => {
     const item = document.createElement('div');
     item.className = 'comment-item';
 
