@@ -138,6 +138,31 @@ h1 {
 .pixel-tip p {
   margin: 0;
 }
+  /* PIXEL — Signature de fin d'article */
+.article-signature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  margin: 55px 0 15px;
+  padding: 28px 20px;
+  border-top: 1px solid var(--line);
+}
+
+.article-signature strong {
+  font: 700 30px/1.1 'Teko', sans-serif;
+  letter-spacing: 2px;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.article-signature span {
+  color: var(--muted);
+  font-size: 14px;
+}
 .content p:first-child::first-letter {
   font: 700 55px/.8 'Teko', sans-serif;
   color: var(--purple);
