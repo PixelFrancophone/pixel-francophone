@@ -492,7 +492,19 @@ document.getElementById('share-facebook').addEventListener('click', () => {
 
   window.open(url, '_blank', 'noopener,noreferrer');
 });
+// PIXEL — Partage sur X (Twitter)
+document.getElementById('share-x').addEventListener('click', () => {
+  const url = 'https://twitter.com/intent/tweet?text=' +
+    encodeURIComponent(a.title) +
+    '&url=' + encodeURIComponent(window.location.href);
 
+  window.open(url, '_blank', 'noopener,noreferrer');
+});
+
+// PIXEL — Ouvrir Instagram
+document.getElementById('share-instagram').addEventListener('click', () => {
+  window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');
+});
 // PIXEL — Copier le lien
 document.getElementById('copy-article-link').addEventListener('click', async () => {
   const button = document.getElementById('copy-article-link');
