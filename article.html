@@ -187,21 +187,32 @@ fetch('content/articles.json')
 
   document.title=esc(a.title)+' — PIXEL FRANCOPHONE';
 
-const paras=String(a.content||'')
+const blocks=String(a.content||'')
   .split(/\n\s*\n/)
-  .filter(Boolean)
-  .map(p=>{
-    const heading=p.trim().match(/^(\d+)\.\s+(.+)$/);
+  .filter(Boolean);
 
-    if(heading){
-      return '<h2 class="content-heading">'+
-        esc(heading[1])+'. '+esc(heading[2])+
-        '</h2>';
-    }
+const paras=blocks.map((p,i)=>{
+  const heading=p.trim().match(/^(\d+)\.\s+(.+)$/);
 
-    return '<p>'+esc(p).replace(/\n/g,'<br>')+'</p>';
-  })
-  .join('');
+  if(heading){
+    return '<h2 class="content-heading">'+
+      esc(heading[1])+'. '+esc(heading[2])+
+      '</h2>';
+  }
+
+  if(p.trim().toLowerCase()==='le conseil pixel'){
+    return '<aside class="pixel-tip">'+
+      '<h2>LE CONSEIL PIXEL</h2>';
+  }
+
+  const paragraph='<p>'+esc(p).replace(/\n/g,'<br>')+'</p>';
+
+  if(i>0 && blocks[i-1].trim().toLowerCase()==='le conseil pixel'){
+    return paragraph+'</aside>';
+  }
+
+  return paragraph;
+}).join('');
 
   document.getElementById('article').innerHTML=
     '<span class="tag">'+esc(a.category)+'</span>'+
