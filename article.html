@@ -809,6 +809,7 @@ sendButton.addEventListener('click', async () => {
     return;
   }
 
+   textarea.value = '';
   loadComments(user);
 });
   form.appendChild(sendButton);
@@ -839,11 +840,97 @@ commentReplies.forEach(reply => {
   const replyContent = document.createElement('p');
   replyContent.textContent = reply.content;
 
-  replyItem.appendChild(replyAuthor);
-  replyItem.appendChild(replyDate);
-  replyItem.appendChild(replyContent);
+replyItem.appendChild(replyAuthor);
+replyItem.appendChild(replyDate);
+replyItem.appendChild(replyContent);
 
-  item.appendChild(replyItem);
+// PIXEL — Modifier ou supprimer sa propre réponse
+if (user && reply.user_id === user.id) {
+
+  const editReplyButton = document.createElement('button');
+  editReplyButton.textContent = 'Modifier ma réponse';
+  editReplyButton.style.marginTop = '10px';
+
+  editReplyButton.addEventListener('click', () => {
+    if (replyItem.querySelector('.reply-editor')) return;
+
+    const editor = document.createElement('textarea');
+    editor.className = 'reply-editor';
+    editor.maxLength = 2000;
+    editor.value = reply.content;
+    editor.style.width = '100%';
+    editor.style.minHeight = '90px';
+    editor.style.marginTop = '10px';
+
+    const saveButton = document.createElement('button');
+    saveButton.textContent = 'Enregistrer';
+    saveButton.style.marginTop = '10px';
+
+    const cancelButton = document.createElement('button');
+    cancelButton.textContent = 'Annuler';
+    cancelButton.style.marginTop = '10px';
+
+    replyItem.appendChild(editor);
+    replyItem.appendChild(saveButton);
+    replyItem.appendChild(cancelButton);
+
+    cancelButton.addEventListener('click', () => {
+      loadComments(user);
+    });
+
+    saveButton.addEventListener('click', async () => {
+      const newContent = editor.value.trim();
+
+      if (newContent.length < 2) {
+        alert('Ta réponse doit contenir au moins 2 caractères.');
+        return;
+      }
+
+      saveButton.disabled = true;
+
+      const { error } = await supabase
+        .from('comments')
+        .update({ content: newContent })
+        .eq('id', reply.id)
+        .eq('user_id', user.id);
+
+      if (error) {
+        alert('Impossible de modifier cette réponse.');
+        saveButton.disabled = false;
+        return;
+      }
+
+      loadComments(user);
+    });
+  });
+
+  replyItem.appendChild(editReplyButton);
+
+  const deleteReplyButton = document.createElement('button');
+  deleteReplyButton.textContent = 'Supprimer ma réponse';
+  deleteReplyButton.style.marginTop = '10px';
+
+  deleteReplyButton.addEventListener('click', async () => {
+    if (!confirm('Supprimer cette réponse ?')) return;
+
+    const { error } = await supabase
+      .from('comments')
+      .delete()
+      .eq('id', reply.id)
+      .eq('user_id', user.id);
+
+    if (error) {
+      alert('Impossible de supprimer cette réponse.');
+      return;
+    }
+
+    loadComments(user);
+  });
+
+  replyItem.appendChild(deleteReplyButton);
+}
+
+item.appendChild(replyItem);
 });
     commentList.appendChild(item);
   });
