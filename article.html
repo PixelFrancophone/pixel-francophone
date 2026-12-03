@@ -175,7 +175,46 @@ h1 {
   margin: 0;
 }
   /* PIXEL — Signature de fin d'article */
-.article-signature {
+/* PIXEL — Zone de partage */
+.article-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 45px 0 25px;
+  padding: 25px 20px;
+  background: #faf7ff;
+  border: 1px solid #eee5ff;
+  border-radius: 16px;
+}
+
+.article-share strong {
+  width: 100%;
+  text-align: center;
+  color: var(--ink);
+  font: 700 25px/1.1 'Teko', sans-serif;
+  letter-spacing: 1px;
+}
+
+.article-share button {
+  border: 1px solid #e8def5;
+  border-radius: 30px;
+  padding: 11px 18px;
+  background: white;
+  color: var(--purple);
+  font: 700 16px 'Rajdhani', sans-serif;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.article-share button:hover {
+  background: var(--grad);
+  color: white;
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+  .article-signature {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -390,8 +429,18 @@ const articleNavigation =
     '</p>'+
     '<p class="lead">'+esc(a.excerpt)+'</p>'+
     `<img class="article-visual" src="${esc(a.image || './assets/Jason_and_Lucia_Robbery_landscape.jpg')}" alt="${esc(a.title)}">`+
-    '<div class="content">'+paras+'</div>'+ '<div class="article-signature">'+   '<strong>PIXEL FRANCOPHONE</strong>'+   '<span>Le jeu vidéo, en français et avec passion.</span>'+ '</div>'+ articleNavigation;
-// PIXEL — Progression automatique de lecture
+'<div class="content">'+paras+'</div>'+
+'<div class="article-share">'+
+  '<strong>PARTAGER CET ARTICLE</strong>'+
+  '<button id="share-whatsapp">WhatsApp</button>'+
+  '<button id="share-facebook">Facebook</button>'+
+  '<button id="copy-article-link">Copier le lien</button>'+
+'</div>'+
+'<div class="article-signature">'+
+  '<strong>PIXEL FRANCOPHONE</strong>'+
+  '<span>Le jeu vidéo, en français et avec passion.</span>'+
+'</div>'+ articleNavigation;
+  // PIXEL — Progression automatique de lecture
 const progressBar = document.getElementById('reading-progress');
 
 function updateReadingProgress() {
@@ -425,6 +474,33 @@ backToTop.addEventListener('click', () => {
     top: 0,
     behavior: 'smooth'
   });
+});
+// PIXEL — Partage WhatsApp
+document.getElementById('share-whatsapp').addEventListener('click', () => {
+  const url = 'https://api.whatsapp.com/send?text=' +
+    encodeURIComponent(a.title + ' ' + window.location.href);
+
+  window.open(url, '_blank', 'noopener,noreferrer');
+});
+
+// PIXEL — Partage Facebook
+document.getElementById('share-facebook').addEventListener('click', () => {
+  const url = 'https://www.facebook.com/sharer/sharer.php?u=' +
+    encodeURIComponent(window.location.href);
+
+  window.open(url, '_blank', 'noopener,noreferrer');
+});
+
+// PIXEL — Copier le lien
+document.getElementById('copy-article-link').addEventListener('click', async () => {
+  const button = document.getElementById('copy-article-link');
+
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    button.textContent = 'Lien copié !';
+  } catch (error) {
+    button.textContent = 'Copie impossible';
+  }
 });
 })
 .catch(()=>{
