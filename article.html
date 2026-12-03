@@ -111,7 +111,14 @@ h1 {
 .content p {
   margin: 0 0 25px;
 }
-
+/* PIXEL — Titres des sections */
+.content-heading {
+  font: 700 34px/1.1 'Teko', sans-serif;
+  color: var(--ink);
+  border-left: 4px solid var(--purple);
+  padding-left: 12px;
+  margin: 38px 0 16px;
+}
 .content p:first-child::first-letter {
   font: 700 55px/.8 'Teko', sans-serif;
   color: var(--purple);
@@ -131,6 +138,11 @@ h1, h2, h3 {
 }
 
 @media(max-width:560px) {
+    /* PIXEL — Titres adaptés aux mobiles */
+  .content-heading {
+    font-size: 31px;
+    margin-top: 32px;
+  }
   main {
     padding-top: 30px;
   }
@@ -175,11 +187,21 @@ fetch('content/articles.json')
 
   document.title=esc(a.title)+' — PIXEL FRANCOPHONE';
 
-  const paras=String(a.content||'')
-    .split(/\n\s*\n/)
-    .filter(Boolean)
-    .map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>')
-    .join('');
+const paras=String(a.content||'')
+  .split(/\n\s*\n/)
+  .filter(Boolean)
+  .map(p=>{
+    const heading=p.trim().match(/^(\d+)\.\s+(.+)$/);
+
+    if(heading){
+      return '<h2 class="content-heading">'+
+        esc(heading[1])+'. '+esc(heading[2])+
+        '</h2>';
+    }
+
+    return '<p>'+esc(p).replace(/\n/g,'<br>')+'</p>';
+  })
+  .join('');
 
   document.getElementById('article').innerHTML=
     '<span class="tag">'+esc(a.category)+'</span>'+
