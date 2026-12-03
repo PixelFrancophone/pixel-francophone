@@ -617,28 +617,155 @@ document.getElementById('copy-article-link').addEventListener('click', async () 
 // PIXEL — Connexion et inscription des membres
 
 const commentsApp = document.getElementById('comments-app');
+  // PIXEL — Affichage et gestion des commentaires
+
+async function loadComments(user) {
+  const commentList = document.getElementById('comment-list');
+  if (!commentList) return;
+
+  commentList.textContent = 'Chargement des commentaires...';
+
+  const { data: comments, error } = await supabase
+    .from('comments')
+    .select('id, article_slug, user_id, author_name, content, created_at')
+    .eq('article_slug', a.slug)
+    .order('created_at', { ascending: true });
+
+  if (!commentList.isConnected) return;
+
+  if (error) {
+    commentList.textContent = 'Impossible de charger les commentaires.';
+    return;
+  }
+
+  commentList.innerHTML = '';
+
+  if (!comments.length) {
+    commentList.textContent = 'Aucun commentaire pour le moment. Lance la discussion !';
+    return;
+  }
+
+  comments.forEach(comment => {
+    const item = document.createElement('div');
+    item.className = 'comment-item';
+
+    const author = document.createElement('strong');
+    author.textContent = comment.author_name || 'Membre PIXEL';
+
+    const date = document.createElement('span');
+    date.className = 'comment-date';
+    date.textContent = new Date(comment.created_at).toLocaleString('fr-FR');
+
+    const content = document.createElement('p');
+    content.textContent = comment.content;
+
+    item.appendChild(author);
+    item.appendChild(date);
+    item.appendChild(content);
+
+    if (user && comment.user_id === user.id) {
+      const deleteButton = document.createElement('button');
+      deleteButton.textContent = 'Supprimer mon commentaire';
+      deleteButton.style.marginTop = '12px';
+
+      deleteButton.addEventListener('click', async () => {
+        if (!confirm('Supprimer ce commentaire ?')) return;
+
+        const { error } = await supabase
+          .from('comments')
+          .delete()
+          .eq('id', comment.id)
+          .eq('user_id', user.id);
+
+        if (error) {
+          alert('Impossible de supprimer ce commentaire.');
+          return;
+        }
+
+        loadComments(user);
+      });
+
+      item.appendChild(deleteButton);
+    }
+
+    commentList.appendChild(item);
+  });
+}
 
 function renderAuth(user) {
   commentsApp.innerHTML = '';
 
   if (user) {
-    const pseudo = user.user_metadata?.display_name || 'Membre PIXEL';
+    const pseudo =
+      user.user_metadata?.display_name ||
+      user.user_metadata?.full_name ||
+      user.user_metadata?.name ||
+      'Membre PIXEL';
 
-    const welcome = document.createElement('p');
-    welcome.textContent = 'Bienvenue, ' + pseudo + ' !';
-    commentsApp.appendChild(welcome);
+    commentsApp.innerHTML = `
+      <div class="comments-form">
+        <p>Bienvenue, <strong id="member-pseudo"></strong> !</p>
+        <label for="new-comment">Ton commentaire</label>
+        <textarea id="new-comment"
+          maxlength="2000"
+          placeholder="Partage ton avis avec la communauté PIXEL..."></textarea>
+        <button id="publish-comment">Publier mon commentaire</button>
+        <p id="comment-message" class="comments-message"></p>
+        <button id="logout-button">Se déconnecter</button>
+      </div>
+      <h3>LES COMMENTAIRES</h3>
+      <div id="comment-list"></div>
+    `;
 
-    const logoutButton = document.createElement('button');
-    logoutButton.textContent = 'Se déconnecter';
-    logoutButton.addEventListener('click', async () => {
+    document.getElementById('member-pseudo').textContent = pseudo;
+
+    document.getElementById('logout-button').addEventListener('click', async () => {
       const { error } = await supabase.auth.signOut();
       if (error) alert(error.message);
     });
-    commentsApp.appendChild(logoutButton);
+
+    document.getElementById('publish-comment').addEventListener('click', async () => {
+      const textarea = document.getElementById('new-comment');
+      const message = document.getElementById('comment-message');
+      const button = document.getElementById('publish-comment');
+      const content = textarea.value.trim();
+
+      if (content.length < 2) {
+        message.textContent = 'Ton commentaire doit contenir au moins 2 caractères.';
+        return;
+      }
+
+      button.disabled = true;
+      message.textContent = 'Publication en cours...';
+
+      const { error } = await supabase
+        .from('comments')
+        .insert({
+          article_slug: a.slug,
+          user_id: user.id,
+          author_name: pseudo,
+          content: content
+        });
+
+      button.disabled = false;
+
+      if (error) {
+        message.textContent = 'Erreur : impossible de publier ton commentaire.';
+        return;
+      }
+
+      textarea.value = '';
+      message.textContent = 'Ton commentaire a bien été publié !';
+      loadComments(user);
+    });
+
+    // Laisse la vérification de session se terminer avant la lecture des commentaires.
+    setTimeout(() => loadComments(user), 0);
 
     return;
   }
 
+  // Affichage de la connexion pour les visiteurs
   commentsApp.innerHTML = `
     <div class="comments-auth">
       <button id="google-login">Continuer avec Google</button>
@@ -661,7 +788,12 @@ function renderAuth(user) {
 
       <p id="auth-message" class="comments-message"></p>
     </div>
+
+    <h3>LES COMMENTAIRES</h3>
+    <div id="comment-list"></div>
   `;
+
+  loadComments(null);
 
   const message = document.getElementById('auth-message');
 
