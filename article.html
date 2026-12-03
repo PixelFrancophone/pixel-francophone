@@ -627,7 +627,7 @@ async function loadComments(user) {
 
   const { data: comments, error } = await supabase
     .from('comments')
-    .select('id, article_slug, user_id, author_name, content, created_at')
+    .select('id, article_slug, user_id, author_name, content, created_at, parent_id')
     .eq('article_slug', a.slug)
     .order('created_at', { ascending: true });
 
