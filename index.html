@@ -139,23 +139,12 @@ h1,h2,h3,.thumb{font-family:'Teko',sans-serif}nav,.tag,.kicker,.eyebrow,.btn,.na
     margin: 12px 0 10px;
   }
 }
-/* PIXEL — Effet au survol des cartes */
-.article-card {
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.article-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.10);
-}
-
-/* Respect des préférences de réduction des animations */
+/* PIXEL — Respect des préférences de réduction des animations */
 @media (prefers-reduced-motion: reduce) {
-  .article-card {
+  .card,
+  .card:hover,
+  .card .article-image {
     transition: none;
-  }
-
-  .article-card:hover {
     transform: none;
   }
 }
