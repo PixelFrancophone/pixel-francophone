@@ -233,4 +233,12 @@ menuBtn.addEventListener('click', () => {
     isOpen ? 'Fermer le menu' : 'Ouvrir le menu'
   );
 });
+// PIXEL — Fermeture automatique après sélection d'une rubrique
+nav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    nav.classList.remove('menu-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', 'Ouvrir le menu');
+  });
+});
 </script></body></html>
