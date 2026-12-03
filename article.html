@@ -644,7 +644,13 @@ async function loadComments(user) {
     commentList.textContent = 'Aucun commentaire pour le moment. Lance la discussion !';
     return;
   }
+const mainComments = comments.filter(
+  comment => comment.parent_id === null
+);
 
+const replies = comments.filter(
+  comment => comment.parent_id !== null
+);
   comments.forEach(comment => {
     const item = document.createElement('div');
     item.className = 'comment-item';
