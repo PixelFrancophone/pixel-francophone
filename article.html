@@ -727,7 +727,32 @@ if (user && comment.user_id === user.id) {
   });
 
   item.appendChild(editButton);
-// PIXEL — Bouton pour répondre à un commentaire
+
+  const deleteButton = document.createElement('button');
+  deleteButton.textContent = 'Supprimer mon commentaire';
+  deleteButton.style.marginTop = '12px';
+
+  deleteButton.addEventListener('click', async () => {
+    if (!confirm('Supprimer ce commentaire ?')) return;
+
+    const { error } = await supabase
+      .from('comments')
+      .delete()
+      .eq('id', comment.id)
+      .eq('user_id', user.id);
+
+    if (error) {
+      alert('Impossible de supprimer ce commentaire.');
+      return;
+    }
+
+    loadComments(user);
+  });
+
+      item.appendChild(deleteButton);
+    }
+if (user) {
+    // PIXEL — Bouton pour répondre à un commentaire
 const replyButton = document.createElement('button');
 replyButton.textContent = 'Répondre';
 replyButton.style.marginTop = '12px';
@@ -754,35 +779,45 @@ replyButton.addEventListener('click', () => {
   sendButton.textContent = 'Publier ma réponse';
 
   form.appendChild(textarea);
+  // PIXEL — Enregistrer une réponse
+sendButton.addEventListener('click', async () => {
+  const replyContent = textarea.value.trim();
+
+  if (replyContent.length < 2) {
+    alert('Ta réponse doit contenir au moins 2 caractères.');
+    return;
+  }
+
+  sendButton.disabled = true;
+  sendButton.textContent = 'Publication en cours...';
+
+  const { error } = await supabase
+    .from('comments')
+    .insert({
+      article_slug: a.slug,
+      user_id: user.id,
+      author_name:
+        user.user_metadata?.display_name || 'Membre PIXEL',
+      content: replyContent,
+      parent_id: comment.id
+    });
+
+  if (error) {
+    alert('Impossible de publier ta réponse.');
+    sendButton.disabled = false;
+    sendButton.textContent = 'Publier ma réponse';
+    return;
+  }
+
+  loadComments(user);
+});
   form.appendChild(sendButton);
   item.appendChild(form);
 });
 
 item.appendChild(replyButton);
-  const deleteButton = document.createElement('button');
-  deleteButton.textContent = 'Supprimer mon commentaire';
-  deleteButton.style.marginTop = '12px';
-
-  deleteButton.addEventListener('click', async () => {
-    if (!confirm('Supprimer ce commentaire ?')) return;
-
-    const { error } = await supabase
-      .from('comments')
-      .delete()
-      .eq('id', comment.id)
-      .eq('user_id', user.id);
-
-    if (error) {
-      alert('Impossible de supprimer ce commentaire.');
-      return;
-    }
-
-    loadComments(user);
-  });
-
-      item.appendChild(deleteButton);
-    }
-// PIXEL — Affichage des réponses
+  }
+    // PIXEL — Affichage des réponses
 const commentReplies = replies.filter(
   reply => reply.parent_id === comment.id
 );
