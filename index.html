@@ -62,6 +62,50 @@ h1,h2,h3,.thumb{font-family:'Teko',sans-serif}nav,.tag,.kicker,.eyebrow,.btn,.na
 }
 
 .card:hover .article-image {
+ /* PIXEL — Finition premium des cartes */
+.card-body {
+  padding: 22px;
+}
+
+.card .tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 30px;
+  background: linear-gradient(120deg, #f8eaff, #eee5ff);
+  color: #922bff;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.card h3 {
+  margin: 13px 0 10px;
+  font-size: 29px;
+  line-height: 1.05;
+  transition: color .25s ease;
+}
+
+.card:hover h3 {
+  color: #922bff;
+}
+
+.card p {
+  line-height: 1.7;
+  color: #73717d;
+}
+
+.card .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 800;
+  transition: gap .25s ease;
+}
+
+.card .text-link:hover {
+  gap: 12px;
+  color: #ec00c8;
+}
   transform: scale(1.04);
 }
   </style>
