@@ -668,7 +668,43 @@ const replies = comments.filter(
     item.appendChild(author);
     item.appendChild(date);
     item.appendChild(content);
+// PIXEL — Signaler un commentaire
+if (user && comment.user_id !== user.id) {
+  const reportButton = document.createElement('button');
+  reportButton.textContent = 'Signaler ce commentaire';
+  reportButton.style.marginTop = '10px';
 
+  reportButton.addEventListener('click', async () => {
+    const reason = prompt(
+      'Pourquoi souhaites-tu signaler ce commentaire ?'
+    );
+
+    if (!reason || reason.trim().length < 3) {
+      return;
+    }
+
+    const { error } = await supabase
+      .from('comment_reports')
+      .insert({
+        comment_id: comment.id,
+        reporter_id: user.id,
+        reason: reason.trim()
+      });
+
+    if (error) {
+      if (error.code === '23505') {
+        alert('Tu as déjà signalé ce commentaire.');
+      } else {
+        alert('Impossible de transmettre le signalement.');
+      }
+      return;
+    }
+
+    alert('Merci ! Ton signalement a bien été transmis.');
+  });
+
+  item.appendChild(reportButton);
+}
    
 if (user && comment.user_id === user.id) {
   const editButton = document.createElement('button');
