@@ -782,7 +782,34 @@ item.appendChild(replyButton);
 
       item.appendChild(deleteButton);
     }
+// PIXEL — Affichage des réponses
+const commentReplies = replies.filter(
+  reply => reply.parent_id === comment.id
+);
 
+commentReplies.forEach(reply => {
+  const replyItem = document.createElement('div');
+  replyItem.className = 'comment-item';
+  replyItem.style.marginLeft = '25px';
+  replyItem.style.paddingLeft = '15px';
+  replyItem.style.borderLeft = '3px solid var(--purple)';
+
+  const replyAuthor = document.createElement('strong');
+  replyAuthor.textContent = reply.author_name || 'Membre PIXEL';
+
+  const replyDate = document.createElement('span');
+  replyDate.className = 'comment-date';
+  replyDate.textContent = new Date(reply.created_at).toLocaleString('fr-FR');
+
+  const replyContent = document.createElement('p');
+  replyContent.textContent = reply.content;
+
+  replyItem.appendChild(replyAuthor);
+  replyItem.appendChild(replyDate);
+  replyItem.appendChild(replyContent);
+
+  item.appendChild(replyItem);
+});
     commentList.appendChild(item);
   });
 }
