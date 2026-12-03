@@ -613,6 +613,121 @@ document.getElementById('copy-article-link').addEventListener('click', async () 
     button.textContent = 'Copie impossible';
   }
 });
+  
+// PIXEL — Connexion et inscription des membres
+
+const commentsApp = document.getElementById('comments-app');
+
+function renderAuth(user) {
+  commentsApp.innerHTML = '';
+
+  if (user) {
+    const pseudo = user.user_metadata?.display_name || 'Membre PIXEL';
+
+    const welcome = document.createElement('p');
+    welcome.textContent = 'Bienvenue, ' + pseudo + ' !';
+    commentsApp.appendChild(welcome);
+
+    const logoutButton = document.createElement('button');
+    logoutButton.textContent = 'Se déconnecter';
+    logoutButton.addEventListener('click', async () => {
+      const { error } = await supabase.auth.signOut();
+      if (error) alert(error.message);
+    });
+    commentsApp.appendChild(logoutButton);
+
+    return;
+  }
+
+  commentsApp.innerHTML = `
+    <div class="comments-auth">
+      <button id="google-login">Continuer avec Google</button>
+
+      <h3>Créer un compte PIXEL</h3>
+      <input id="signup-pseudo" type="text"
+        placeholder="Ton pseudo public" maxlength="30">
+      <input id="signup-email" type="email"
+        placeholder="Ton adresse e-mail">
+      <input id="signup-password" type="password"
+        placeholder="Mot de passe (6 caractères minimum)">
+      <button id="signup-button">Créer mon compte</button>
+
+      <h3>Déjà membre ?</h3>
+      <input id="login-email" type="email"
+        placeholder="Ton adresse e-mail">
+      <input id="login-password" type="password"
+        placeholder="Ton mot de passe">
+      <button id="login-button">Me connecter</button>
+
+      <p id="auth-message" class="comments-message"></p>
+    </div>
+  `;
+
+  const message = document.getElementById('auth-message');
+
+  document.getElementById('google-login').addEventListener('click', async () => {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: window.location.href }
+    });
+
+    if (error) message.textContent = error.message;
+  });
+
+  document.getElementById('signup-button').addEventListener('click', async () => {
+    const pseudo = document.getElementById('signup-pseudo').value.trim();
+    const email = document.getElementById('signup-email').value.trim();
+    const password = document.getElementById('signup-password').value;
+
+    if (!pseudo || !email || password.length < 6) {
+      message.textContent = 'Renseigne ton pseudo, ton e-mail et un mot de passe de 6 caractères minimum.';
+      return;
+    }
+
+    const { error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { display_name: pseudo },
+        emailRedirectTo: window.location.href
+      }
+    });
+
+    message.textContent = error
+      ? error.message
+      : 'Inscription enregistrée ! Vérifie ta boîte e-mail pour confirmer ton compte.';
+  });
+
+  document.getElementById('login-button').addEventListener('click', async () => {
+    const email = document.getElementById('login-email').value.trim();
+    const password = document.getElementById('login-password').value;
+
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) message.textContent = error.message;
+  });
+}
+
+async function initMemberArea() {
+  const { data, error } = await supabase.auth.getSession();
+
+  if (error) {
+    commentsApp.textContent = 'Impossible de vérifier la connexion.';
+    return;
+  }
+
+  renderAuth(data.session?.user || null);
+
+  supabase.auth.onAuthStateChange((_event, session) => {
+    renderAuth(session?.user || null);
+  });
+}
+
+initMemberArea();
+
 })
 .catch(()=>{
   document.getElementById('article').innerHTML='<h1>Une erreur est survenue</h1><p>Impossible de charger cet article.</p>';
