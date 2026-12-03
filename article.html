@@ -702,7 +702,21 @@ function renderAuth(user) {
       user.user_metadata?.name ||
       'Membre PIXEL';
 
-    commentsApp.innerHTML = `
+commentsApp.innerHTML = `
+      <div class="comments-form">
+        <h3>MON PROFIL PIXEL</h3>
+        <label for="profile-pseudo">Mon pseudo public</label>
+        <input
+          id="profile-pseudo"
+          type="text"
+          maxlength="30"
+          value="${esc(pseudo)}"
+          placeholder="Ton pseudo PIXEL"
+        >
+        <button id="save-profile">Enregistrer mon pseudo</button>
+        <p id="profile-message" class="comments-message"></p>
+      </div>
+
       <div class="comments-form">
         <p>Bienvenue, <strong id="member-pseudo"></strong> !</p>
         <label for="new-comment">Ton commentaire</label>
@@ -718,7 +732,48 @@ function renderAuth(user) {
     `;
 
     document.getElementById('member-pseudo').textContent = pseudo;
+// PIXEL — Modifier le pseudo public
+document.getElementById('save-profile').addEventListener('click', async () => {
+  const input = document.getElementById('profile-pseudo');
+  const message = document.getElementById('profile-message');
+  const button = document.getElementById('save-profile');
 
+  const newPseudo = input.value.trim();
+
+  if (newPseudo.length < 2 || newPseudo.length > 30) {
+    message.textContent = 'Ton pseudo doit contenir entre 2 et 30 caractères.';
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = 'Enregistrement en cours...';
+
+  const { data, error } = await supabase.auth.updateUser({
+    data: { display_name: newPseudo }
+  });
+
+  if (error) {
+    button.disabled = false;
+    message.textContent = 'Impossible de modifier ton pseudo.';
+    return;
+  }
+
+  const { error: commentsError } = await supabase
+    .from('comments')
+    .update({ author_name: newPseudo })
+    .eq('user_id', user.id);
+
+  button.disabled = false;
+
+  if (commentsError) {
+    message.textContent = 'Pseudo modifié, mais certains anciens commentaires n’ont pas été actualisés.';
+    return;
+  }
+
+  message.textContent = 'Ton pseudo a bien été modifié !';
+
+  renderAuth(data.user);
+});
     document.getElementById('logout-button').addEventListener('click', async () => {
       const { error } = await supabase.auth.signOut();
       if (error) alert(error.message);
