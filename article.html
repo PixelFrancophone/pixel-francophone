@@ -408,6 +408,24 @@ function updateReadingProgress() {
 window.addEventListener('scroll', updateReadingProgress);
 window.addEventListener('resize', updateReadingProgress);
 updateReadingProgress();
+  // PIXEL — Affichage du bouton retour en haut
+const backToTop = document.getElementById('back-to-top');
+
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 400) {
+    backToTop.classList.add('visible');
+  } else {
+    backToTop.classList.remove('visible');
+  }
+});
+
+// PIXEL — Remonter en haut de la page
+backToTop.addEventListener('click', () => {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+});
 })
 .catch(()=>{
   document.getElementById('article').innerHTML='<h1>Une erreur est survenue</h1><p>Impossible de charger cet article.</p>';
