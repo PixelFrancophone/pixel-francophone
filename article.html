@@ -721,7 +721,38 @@ if (user && comment.user_id === user.id) {
   });
 
   item.appendChild(editButton);
+// PIXEL — Bouton pour répondre à un commentaire
+const replyButton = document.createElement('button');
+replyButton.textContent = 'Répondre';
+replyButton.style.marginTop = '12px';
 
+replyButton.addEventListener('click', () => {
+  const existingForm = item.querySelector('.reply-form');
+
+  if (existingForm) {
+    existingForm.remove();
+    return;
+  }
+
+  const form = document.createElement('div');
+  form.className = 'reply-form';
+  form.style.marginTop = '12px';
+
+  const textarea = document.createElement('textarea');
+  textarea.maxLength = 2000;
+  textarea.placeholder = 'Écris ta réponse...';
+  textarea.style.width = '100%';
+  textarea.style.minHeight = '90px';
+
+  const sendButton = document.createElement('button');
+  sendButton.textContent = 'Publier ma réponse';
+
+  form.appendChild(textarea);
+  form.appendChild(sendButton);
+  item.appendChild(form);
+});
+
+item.appendChild(replyButton);
   const deleteButton = document.createElement('button');
   deleteButton.textContent = 'Supprimer mon commentaire';
   deleteButton.style.marginTop = '12px';
