@@ -181,6 +181,12 @@ h1,h2,h3,.thumb{font-family:'Teko',sans-serif}nav,.tag,.kicker,.eyebrow,.btn,.na
     background: #f8eaff;
   }
 }
+ /* PIXEL — Espace membre réservé au menu mobile */
+@media (min-width: 851px) {
+  #navLinks a[href="compte.html"] {
+    display: none;
+  }
+}
   </style>
 </head>
 <body><div class="topline"></div><header><div class="wrap nav"><a class="brand" href="index.html" aria-label="PIXEL FRANCOPHONE, accueil"><img src="./assets/pixel-logo-final.png" alt="PIXEL FRANCOPHONE"></a><nav class="links" id="navLinks"><a href="#actualites">Actualités</a><a href="#tests">Tests</a><a href="#guides">Guides</a><a href="#dossiers">Dossiers</a><a href="#univers">Univers</a><a href="#apropos">À propos</a><a href="compte.html">Espace membre</a></nav><a class="nav-cta" href="compte.html">Se connecter / Créer un compte</a><button class="menu" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">☰</button></div></header>
