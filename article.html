@@ -930,6 +930,44 @@ if (user && reply.user_id === user.id) {
   replyItem.appendChild(deleteReplyButton);
 }
 
+// PIXEL — Signaler une réponse
+if (user && reply.user_id !== user.id) {
+  const reportReplyButton = document.createElement('button');
+  reportReplyButton.textContent = 'Signaler cette réponse';
+  reportReplyButton.style.marginTop = '10px';
+
+  reportReplyButton.addEventListener('click', async () => {
+    const reason = prompt(
+      'Pourquoi souhaites-tu signaler cette réponse ?'
+    );
+
+    if (!reason || reason.trim().length < 3) {
+      return;
+    }
+
+    const { error } = await supabase
+      .from('comment_reports')
+      .insert({
+        comment_id: reply.id,
+        reporter_id: user.id,
+        reason: reason.trim()
+      });
+
+    if (error) {
+      if (error.code === '23505') {
+        alert('Tu as déjà signalé cette réponse.');
+      } else {
+        alert('Impossible de transmettre le signalement.');
+      }
+      return;
+    }
+
+    alert('Merci ! Ton signalement a bien été transmis.');
+  });
+
+  replyItem.appendChild(reportReplyButton);
+}
+
 item.appendChild(replyItem);
 });
     commentList.appendChild(item);
