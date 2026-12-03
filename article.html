@@ -345,6 +345,98 @@ h1, h2, h3 {
     margin-bottom: 28px;
   }
 }
+  
+/* PIXEL — Espace membre et commentaires */
+.comments-section {
+  margin-top: 55px;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.comments-section h2 {
+  margin: 0 0 10px;
+  font: 700 36px/1.1 'Teko', sans-serif;
+  color: var(--ink);
+}
+
+.comments-section > p {
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+
+.comments-auth,
+.comments-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.comments-section input,
+.comments-section textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  background: #fff;
+  color: var(--ink);
+}
+
+.comments-section textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.comments-section button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--grad);
+  color: white;
+  font: 700 16px 'Rajdhani', sans-serif;
+  cursor: pointer;
+}
+
+.comments-section button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.comments-message {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.comment-item {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.comment-item strong {
+  color: var(--purple);
+}
+
+.comment-item p {
+  margin: 9px 0 0;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.comment-date {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media(max-width:560px) {
+  .comments-section {
+    padding: 19px;
+  }
+}
+
 </style>
 
 </head>
