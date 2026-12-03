@@ -155,6 +155,32 @@ h1,h2,h3,.thumb{font-family:'Teko',sans-serif}nav,.tag,.kicker,.eyebrow,.btn,.na
     box-shadow: 0 5px 16px rgba(30, 15, 50, 0.10);
   }
 }
+ /* PIXEL — Menu mobile premium */
+@media (max-width: 850px) {
+  .links.menu-open {
+    display: flex;
+    position: absolute;
+    top: 70px;
+    left: 15px;
+    right: 15px;
+    flex-direction: column;
+    gap: 0;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #e9e2f2;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(30, 15, 50, .12);
+  }
+
+  .links.menu-open a {
+    padding: 14px;
+    border-radius: 10px;
+  }
+
+  .links.menu-open a:hover {
+    background: #f8eaff;
+  }
+}
   </style>
 </head>
 <body><div class="topline"></div><header><div class="wrap nav"><a class="brand" href="index.html" aria-label="PIXEL FRANCOPHONE, accueil"><img src="./assets/pixel-logo-final.png" alt="PIXEL FRANCOPHONE"></a><nav class="links" id="navLinks"><a href="#actualites">Actualités</a><a href="#tests">Tests</a><a href="#guides">Guides</a><a href="#dossiers">Dossiers</a><a href="#univers">Univers</a><a href="#apropos">À propos</a></nav><a class="nav-cta" href="#actualites">Explorer le média ↗</a><button class="menu" id="menuBtn" aria-label="Ouvrir le menu">☰</button></div></header>
