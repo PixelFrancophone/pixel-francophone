@@ -1,1 +1,310 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace membre — PIXEL FRANCOPHONE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #111116;
+  --muted: #6d6d78;
+  --line: #ececf1;
+  --purple: #922bff;
+  --grad: linear-gradient(105deg,#ec00c8,#922bff 48%,#ff7135 78%,#ffc400);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: #fff;
+  font: 16px/1.6 Inter, Arial, sans-serif;
+}
+header {
+  border-bottom: 1px solid var(--line);
+  padding: 18px 22px;
+}
+.brand {
+  display: block;
+  width: min(190px, 60%);
+  margin: auto;
+}
+.brand img { width: 100%; display: block; }
+main {
+  width: min(480px, calc(100% - 32px));
+  margin: 55px auto;
+}
+.panel {
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 12px 35px #21142f0c;
+}
+h1 {
+  margin: 0 0 8px;
+  font: 700 48px/.95 Teko, sans-serif;
+  text-transform: uppercase;
+}
+.intro { color: var(--muted); margin: 0 0 25px; }
+h2 {
+  font: 700 28px/1 Teko, sans-serif;
+  margin: 25px 0 12px;
+}
+label { font-size: 13px; font-weight: 700; }
+input {
+  width: 100%;
+  margin: 7px 0 14px;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+}
+button {
+  width: 100%;
+  padding: 13px 18px;
+  margin: 5px 0;
+  border: 0;
+  border-radius: 30px;
+  background: var(--grad);
+  color: white;
+  font: 700 17px Rajdhani, sans-serif;
+  cursor: pointer;
+}
+button:disabled { opacity: .6; cursor: wait; }
+.google {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.divider {
+  margin: 20px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.message {
+  min-height: 24px;
+  margin: 12px 0;
+  color: var(--purple);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.home {
+  display: block;
+  margin-top: 25px;
+  text-align: center;
+  color: var(--purple);
+  font-weight: 700;
+  text-decoration: none;
+}
+.hidden { display: none; }
+@media(max-width:560px) {
+  main { margin: 30px auto; }
+  .panel { padding: 22px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="index.html">
+    <img src="./assets/pixel-logo-final.png" alt="PIXEL FRANCOPHONE">
+  </a>
+</header>
+
+<main>
+  <section class="panel">
+    <h1>ESPACE MEMBRE</h1>
+    <p class="intro">Rejoins la communauté PIXEL FRANCOPHONE et participe aux discussions.</p>
+
+    <div id="auth-area">
+      <button class="google" id="google-login">Continuer avec Google</button>
+
+      <p class="divider">OU AVEC TON ADRESSE E-MAIL</p>
+
+      <h2>Créer un compte</h2>
+      <label for="signup-pseudo">Ton pseudo public</label>
+      <input id="signup-pseudo" maxlength="30" placeholder="Ton pseudo PIXEL">
+
+      <label for="signup-email">Ton adresse e-mail</label>
+      <input id="signup-email" type="email" placeholder="nom@exemple.fr">
+
+      <label for="signup-password">Ton mot de passe</label>
+      <input id="signup-password" type="password" placeholder="6 caractères minimum">
+
+      <button id="signup-button">Créer mon compte</button>
+
+      <h2>Déjà membre ?</h2>
+      <label for="login-email">Ton adresse e-mail</label>
+      <input id="login-email" type="email" placeholder="nom@exemple.fr">
+
+      <label for="login-password">Ton mot de passe</label>
+      <input id="login-password" type="password" placeholder="Ton mot de passe">
+
+      <button id="login-button">Me connecter</button>
+    </div>
+
+    <div id="member-area" class="hidden">
+      <h2>Bienvenue dans la communauté !</h2>
+      <p>Tu es connecté en tant que <strong id="member-pseudo"></strong>.</p>
+
+      <label for="profile-pseudo">Ton pseudo public</label>
+      <input id="profile-pseudo" maxlength="30">
+      <button id="save-profile">Enregistrer mon pseudo</button>
+      <button id="logout-button">Se déconnecter</button>
+    </div>
+
+    <p class="message" id="auth-message" aria-live="polite"></p>
+    <a class="home" href="index.html">← Retour à l'accueil</a>
+  </section>
+</main>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const supabase = createClient(
+  'https://gucodzwgpwkpdjggmqlx.supabase.co',
+  'sb_publishable_ghnFjAbQiBCD7WHjUJe72Q_xJ7mWRn0'
+);
+
+const authArea = document.getElementById('auth-area');
+const memberArea = document.getElementById('member-area');
+const message = document.getElementById('auth-message');
+
+function showMessage(text) {
+  message.textContent = text;
+}
+
+function renderMember(user) {
+  if (!user) {
+    authArea.classList.remove('hidden');
+    memberArea.classList.add('hidden');
+    return;
+  }
+
+  authArea.classList.add('hidden');
+  memberArea.classList.remove('hidden');
+
+  const pseudo =
+    user.user_metadata?.display_name ||
+    user.user_metadata?.full_name ||
+    user.user_metadata?.name ||
+    'Membre PIXEL';
+
+  document.getElementById('member-pseudo').textContent = pseudo;
+  document.getElementById('profile-pseudo').value = pseudo;
+}
+
+document.getElementById('google-login').addEventListener('click', async () => {
+  showMessage('Connexion avec Google en cours...');
+
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: window.location.href }
+  });
+
+  if (error) showMessage('Connexion impossible : ' + error.message);
+});
+
+document.getElementById('signup-button').addEventListener('click', async () => {
+  const pseudo = document.getElementById('signup-pseudo').value.trim();
+  const email = document.getElementById('signup-email').value.trim();
+  const password = document.getElementById('signup-password').value;
+
+  if (pseudo.length < 2 || pseudo.length > 30 || !email || password.length < 6) {
+    showMessage('Vérifie ton pseudo, ton e-mail et ton mot de passe.');
+    return;
+  }
+
+  const button = document.getElementById('signup-button');
+  button.disabled = true;
+  showMessage('Création du compte en cours...');
+
+  const { error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { display_name: pseudo },
+      emailRedirectTo: window.location.href
+    }
+  });
+
+  button.disabled = false;
+
+  showMessage(error
+    ? 'Inscription impossible : ' + error.message
+    : 'Inscription enregistrée ! Vérifie ta boîte e-mail pour confirmer ton compte.'
+  );
+});
+
+document.getElementById('login-button').addEventListener('click', async () => {
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  const button = document.getElementById('login-button');
+
+  if (!email || !password) {
+    showMessage('Renseigne ton adresse e-mail et ton mot de passe.');
+    return;
+  }
+
+  button.disabled = true;
+  showMessage('Connexion en cours...');
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  button.disabled = false;
+
+  if (error) showMessage('Connexion impossible : ' + error.message);
+  else showMessage('Connexion réussie !');
+});
+
+document.getElementById('save-profile').addEventListener('click', async () => {
+  const pseudo = document.getElementById('profile-pseudo').value.trim();
+  const button = document.getElementById('save-profile');
+
+  if (pseudo.length < 2 || pseudo.length > 30) {
+    showMessage('Ton pseudo doit contenir entre 2 et 30 caractères.');
+    return;
+  }
+
+  button.disabled = true;
+  showMessage('Modification en cours...');
+
+  const { data, error } = await supabase.auth.updateUser({
+    data: { display_name: pseudo }
+  });
+
+  button.disabled = false;
+
+  if (error) {
+    showMessage('Impossible de modifier ton pseudo.');
+    return;
+  }
+
+  renderMember(data.user);
+  showMessage('Ton pseudo a bien été modifié !');
+});
+
+document.getElementById('logout-button').addEventListener('click', async () => {
+  const { error } = await supabase.auth.signOut();
+  if (error) showMessage('Déconnexion impossible.');
+  else showMessage('Tu es déconnecté.');
+});
+
+const { data } = await supabase.auth.getSession();
+renderMember(data.session?.user || null);
+
+supabase.auth.onAuthStateChange((_event, session) => {
+  renderMember(session?.user || null);
+});
+</script>
+
+</body>
+</html>
+
