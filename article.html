@@ -119,6 +119,25 @@ h1 {
   padding-left: 12px;
   margin: 38px 0 16px;
 }
+  /* PIXEL — Encadré conseil */
+.pixel-tip {
+  margin: 40px 0 20px;
+  padding: 22px 24px;
+  background: #f8f0ff;
+  border-left: 5px solid var(--purple);
+  border-radius: 0 14px 14px 0;
+}
+
+.pixel-tip h2 {
+  margin: 0 0 12px;
+  color: var(--purple);
+  font: 700 28px/1.1 'Teko', sans-serif;
+  letter-spacing: 1px;
+}
+
+.pixel-tip p {
+  margin: 0;
+}
 .content p:first-child::first-letter {
   font: 700 55px/.8 'Teko', sans-serif;
   color: var(--purple);
@@ -138,10 +157,16 @@ h1, h2, h3 {
 }
 
 @media(max-width:560px) {
-    /* PIXEL — Titres adaptés aux mobiles */
+  /* PIXEL — Titres adaptés aux mobiles */
   .content-heading {
     font-size: 31px;
     margin-top: 32px;
+  }
+
+  /* PIXEL — Conseil adapté aux mobiles */
+  .pixel-tip {
+    padding: 18px;
+    margin-top: 30px;
   }
   main {
     padding-top: 30px;
