@@ -163,7 +163,45 @@ h1 {
   color: var(--muted);
   font-size: 14px;
 }
-.content p:first-child::first-letter {
+/* PIXEL — Navigation entre les articles */
+.article-navigation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.article-nav-link {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-decoration: none;
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.article-nav-link:hover {
+  border-color: var(--purple);
+  transform: translateY(-3px);
+}
+
+.article-nav-link span {
+  color: var(--purple);
+  font: 700 13px/1.2 'Rajdhani', sans-serif;
+  letter-spacing: 1px;
+}
+
+.article-nav-link strong {
+  color: var(--ink);
+  font: 700 22px/1.1 'Teko', sans-serif;
+}
+
+.article-nav-link:last-child {
+  text-align: right;
+}
+  .content p:first-child::first-letter {
   font: 700 55px/.8 'Teko', sans-serif;
   color: var(--purple);
   float: left;
@@ -186,6 +224,19 @@ h1, h2, h3 {
   .content-heading {
     font-size: 31px;
     margin-top: 32px;
+  }
+
+  /* PIXEL — Navigation adaptée aux mobiles */
+  .article-navigation {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .article-nav-link {
+    padding: 16px;
+  }
+ .article-nav-link:last-child {
+    text-align: left;
   }
 
   /* PIXEL — Conseil adapté aux mobiles */
@@ -263,7 +314,34 @@ const paras=blocks.map((p,i)=>{
 
   return paragraph;
 }).join('');
+// PIXEL — Navigation entre les articles
+const publishedArticles = items.filter(item => item.published === true);
 
+const currentIndex = publishedArticles.findIndex(
+  item => item.slug === a.slug
+);
+
+const previousArticle = publishedArticles[currentIndex - 1];
+const nextArticle = publishedArticles[currentIndex + 1];
+
+const articleNavigation =
+  '<nav class="article-navigation" aria-label="Navigation entre les articles">'+
+
+  (previousArticle
+    ? '<a class="article-nav-link" href="article.html?slug='+encodeURIComponent(previousArticle.slug)+'">'+
+      '<span>← ARTICLE PRÉCÉDENT</span>'+
+      '<strong>'+esc(previousArticle.title)+'</strong>'+
+      '</a>'
+    : '<span></span>')+
+
+  (nextArticle
+    ? '<a class="article-nav-link" href="article.html?slug='+encodeURIComponent(nextArticle.slug)+'">'+
+      '<span>ARTICLE SUIVANT →</span>'+
+      '<strong>'+esc(nextArticle.title)+'</strong>'+
+      '</a>'
+    : '<span></span>')+
+
+  '</nav>';
   document.getElementById('article').innerHTML=
     '<span class="tag">'+esc(a.category)+'</span>'+
     '<h1>'+esc(a.title)+'</h1>'+
@@ -272,7 +350,7 @@ const paras=blocks.map((p,i)=>{
     '</p>'+
     '<p class="lead">'+esc(a.excerpt)+'</p>'+
     `<img class="article-visual" src="${esc(a.image || './assets/Jason_and_Lucia_Robbery_landscape.jpg')}" alt="${esc(a.title)}">`+
-    '<div class="content">'+paras+'</div>'+ '<div class="article-signature">'+   '<strong>PIXEL FRANCOPHONE</strong>'+   '<span>Le jeu vidéo, en français et avec passion.</span>'+ '</div>';
+    '<div class="content">'+paras+'</div>'+ '<div class="article-signature">'+   '<strong>PIXEL FRANCOPHONE</strong>'+   '<span>Le jeu vidéo, en français et avec passion.</span>'+ '</div>'+ articleNavigation;
 })
 .catch(()=>{
   document.getElementById('article').innerHTML='<h1>Une erreur est survenue</h1><p>Impossible de charger cet article.</p>';
