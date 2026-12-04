@@ -16,8 +16,8 @@
 </aside></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
-(()=>{const BASE='https://fbritoferreira.github.io/gta6';const map=L.map('map',{crs:L.CRS.Simple,minZoom:0,maxZoom:7,zoomSnap:.25,zoomDelta:.5,preferCanvas:true});const bounds=[[0,0],[1024,1024]];
-L.tileLayer(BASE+'/tiles/night/{z}/{z},{y},{x}.webp',{tileSize:256,minZoom:0,maxNativeZoom:5,maxZoom:7,noWrap:true,bounds,attribution:'Map data © Open GTA 6 Map · CC BY 4.0'}).addTo(map);map.fitBounds(bounds);
+(()=>{const BASE='https://fbritoferreira.github.io/gta6';const map=L.map('map',{crs:L.CRS.Simple,minZoom:0,maxZoom:7,zoomSnap:.25,zoomDelta:.5,preferCanvas:true});const bounds=[[-1024,0],[0,1024]];
+const tiles=L.tileLayer(BASE+'/tiles/night/{z}/{z},{y},{x}.webp',{tileSize:256,minZoom:0,maxNativeZoom:5,maxZoom:7,noWrap:true,attribution:'Map data © Open GTA 6 Map · CC BY 4.0'}).addTo(map);tiles.on('tileerror',()=>{$('status').textContent='Le fond de carte rencontre un problème de chargement ; les repères restent disponibles.'});tiles.on('load',()=>{$('status').textContent='Fond de carte chargé · chargement des lieux…'});map.fitBounds(bounds);map.setMaxBounds(bounds.pad(0.08));
 const layer=L.layerGroup().addTo(map);let records=[],filtered=[],active='all';const $=id=>document.getElementById(id);const clean=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function kindOf(x){const s=String(x.kind||x.type||x.category||'').toLowerCase();if(/collect|weapon|card|scan|flamingo|package|hidden|stunt|jump|treasure|clothing/.test(s))return 'collectible';if(/activit|mission|race|event|challenge|sport/.test(s))return 'activity';if(/service|shop|store|garage|food|hotel|transport|hospital|police/.test(s))return 'service';return 'place'}
 function titleOf(x){return x.name||x.title||x.label||'Lieu sans nom'}
