@@ -100,7 +100,19 @@ button:disabled { opacity: .6; cursor: wait; }
   font-weight: 700;
   text-decoration: none;
 }
-.hidden { display: none; }
+#member-area > p {
+  padding: 10px 13px;
+  margin: 10px 0;
+  background: #f8f0ff;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+#member-area > p strong {
+  color: var(--purple);
+  overflow-wrap: anywhere;
+}
+  .hidden { display: none; }
 @media(max-width:560px) {
   main { margin: 30px auto; }
   .panel { padding: 22px; }
@@ -147,9 +159,12 @@ button:disabled { opacity: .6; cursor: wait; }
       <button id="login-button">Me connecter</button>
     </div>
 
-    <div id="member-area" class="hidden">
-      <h2>Bienvenue dans la communauté !</h2>
-      <p>Tu es connecté en tant que <strong id="member-pseudo"></strong>.</p>
+<div id="member-area" class="hidden">
+  <h2>MON PROFIL PIXEL</h2>
+  <p>Bienvenue dans la communauté !</p>
+  <p>Ton pseudo : <strong id="member-pseudo"></strong></p>
+  <p>Ton adresse e-mail : <strong id="member-email"></strong></p>
+  <p>Membre depuis le : <strong id="member-date"></strong></p>
 
       <label for="profile-pseudo">Ton pseudo public</label>
       <input id="profile-pseudo" maxlength="30">
@@ -194,8 +209,17 @@ function renderMember(user) {
     user.user_metadata?.name ||
     'Membre PIXEL';
 
-  document.getElementById('member-pseudo').textContent = pseudo;
-  document.getElementById('profile-pseudo').value = pseudo;
+document.getElementById('member-pseudo').textContent = pseudo;
+
+document.getElementById('member-email').textContent =
+  user.email || 'Non renseigné';
+
+document.getElementById('member-date').textContent =
+  user.created_at
+    ? new Date(user.created_at).toLocaleDateString('fr-FR')
+    : 'Non disponible';
+
+document.getElementById('profile-pseudo').value = pseudo;
 }
 
 document.getElementById('google-login').addEventListener('click', async () => {
