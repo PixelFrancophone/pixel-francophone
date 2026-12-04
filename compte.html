@@ -149,7 +149,21 @@ button:disabled { opacity: .6; cursor: wait; }
   text-align: center;
 }
   .hidden { display: none; }
-@media(max-width:560px) {
+.notification-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 25px;
+  height: 25px;
+  padding: 0 8px;
+  margin-left: 7px;
+  border-radius: 20px;
+  background: var(--purple);
+  color: white;
+  font: 700 15px Inter, sans-serif;
+  vertical-align: middle;
+}
+  @media(max-width:560px) {
   main { margin: 30px auto; }
   .panel { padding: 22px; }
 }
@@ -296,14 +310,14 @@ async function loadNotifications(user) {
     return;
   }
 
-  section.innerHTML = '<h2>MES NOTIFICATIONS</h2>';
+  const safeNotifications = notifications || []; const unreadCount = safeNotifications.filter(notification => !notification.read_at).length;  section.innerHTML = '<h2>MES NOTIFICATIONS <span class="notification-count">' + unreadCount + '</span></h2>';
 
-  if (!notifications || notifications.length === 0) {
+  if (safeNotifications.length === 0) {
     section.innerHTML += '<p>Tu n’as pas encore de notification.</p>';
     return;
   }
 
-  notifications.forEach(notification => {
+  safeNotifications.forEach(notification => {
     const item = document.createElement('div');
     item.className = 'comment-item';
 
