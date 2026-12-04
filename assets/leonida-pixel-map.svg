@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">Carte illustrée de Leonida — PixelFrancophone</title><desc id="desc">Carte stylisée de Leonida et Vice City avec routes et points d'intérêt colorés.</desc>
+<defs>
+ <linearGradient id="sea" x2="1" y2="1"><stop stop-color="#071b35"/><stop offset="1" stop-color="#102e50"/></linearGradient>
+ <linearGradient id="land" x2="1" y2="1"><stop stop-color="#294c42"/><stop offset=".48" stop-color="#52704b"/><stop offset="1" stop-color="#263d4a"/></linearGradient>
+ <linearGradient id="city" x2="1" y2="1"><stop stop-color="#ff58d4"/><stop offset="1" stop-color="#7c38ff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#6b8eb2" stroke-opacity=".13" stroke-width="1"/></pattern>
+</defs>
+<rect width="1200" height="760" fill="url(#sea)"/><rect width="1200" height="760" fill="url(#grid)"/>
+<g fill="url(#land)" stroke="#77d9bd" stroke-width="4" stroke-linejoin="round">
+ <path d="M425 60 510 42 580 72 650 58 700 100 775 112 824 164 890 180 926 238 900 292 935 345 906 404 862 444 843 510 786 548 720 542 670 588 592 575 540 620 460 605 410 564 348 575 302 536 250 525 224 470 250 416 222 367 264 322 252 265 294 218 316 157 365 129Z"/>
+ <path d="M140 550 190 525 242 548 278 592 258 635 206 654 150 628 118 590Z"/>
+ <path d="M505 620 570 596 630 615 690 600 760 625 810 670 780 704 710 690 650 710 590 680 540 687Z"/>
+ <path d="M950 86 990 68 1035 93 1050 132 1020 158 980 142Z"/>
+</g>
+<g fill="none" stroke="#e8d7a2" stroke-width="8" stroke-linecap="round" opacity=".8">
+ <path d="M310 245Q450 180 575 220T840 220Q880 300 825 420T690 560"/>
+ <path d="M265 460Q390 385 520 420T760 390Q845 350 900 280"/>
+ <path d="M430 100Q470 260 500 390T610 650"/>
+ <path d="M290 330Q470 300 610 320T870 350"/>
+</g>
+<g fill="none" stroke="#fff0fc" stroke-width="3" stroke-linecap="round" opacity=".85">
+ <path d="M310 245Q450 180 575 220T840 220Q880 300 825 420T690 560"/>
+ <path d="M265 460Q390 385 520 420T760 390Q845 350 900 280"/>
+ <path d="M430 100Q470 260 500 390T610 650"/>
+ <path d="M290 330Q470 300 610 320T870 350"/>
+</g>
+<g stroke="#ff6edb" stroke-width="2" opacity=".75" fill="none">
+ <path d="M700 170 850 190 900 270 875 440 760 500 660 440 680 300Z"/>
+ <path d="M725 185V480M765 175V500M805 185V480M845 200V450M680 240H890M670 285H900M670 330H895M680 375H885M700 420H860"/>
+</g>
+<g fill="#f3c7ff" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle">
+ <text x="790" y="350" font-size="32" fill="#fff" stroke="#26123d" stroke-width="5" paint-order="stroke">VICE CITY</text>
+ <text x="450" y="500" font-size="24" fill="#fff" stroke="#26123d" stroke-width="4" paint-order="stroke">LEONIDA KEYS</text>
+ <text x="520" y="160" font-size="17">GRASSRIVERS</text>
+ <text x="340" y="360" font-size="17">AMBROSIA</text>
+</g>
+<g font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle" filter="url(#glow)">
+ <g transform="translate(780 255)"><circle r="23" fill="#ec00c8"/><text y="8" font-size="24">★</text></g>
+ <g transform="translate(850 390)"><circle r="21" fill="#8d42ff"/><text y="8" font-size="23">🏠</text></g>
+ <g transform="translate(680 440)"><circle r="21" fill="#ff783d"/><text y="8" font-size="22">🚗</text></g>
+ <g transform="translate(520 300)"><circle r="21" fill="#00b8ff"/><text y="8" font-size="22">🛍</text></g>
+ <g transform="translate(420 420)"><circle r="21" fill="#ff3d9b"/><text y="8" font-size="22">📷</text></g>
+ <g transform="translate(600 190)"><circle r="21" fill="#ffc247"/><text y="8" font-size="22">🍸</text></g>
+ <g transform="translate(350 530)"><circle r="21" fill="#52e58a"/><text y="8" font-size="22">⛽</text></g>
+ <g transform="translate(930 290)"><circle r="21" fill="#31b7ff"/><text y="8" font-size="22">🏖</text></g>
+ <g transform="translate(730 555)"><circle r="21" fill="#ff6b45"/><text y="8" font-size="22">⚓</text></g>
+ <g transform="translate(490 570)"><circle r="21" fill="#b9f45b"/><text y="8" font-size="22">🏁</text></g>
+ <g transform="translate(910 480)"><circle r="21" fill="#e84aff"/><text y="8" font-size="22">💀</text></g>
+ <g transform="translate(560 390)"><circle r="21" fill="#f5d44e"/><text y="8" font-size="22">⭐</text></g>
+</g>
+<g font-family="Arial,sans-serif" font-size="15" font-weight="700">
+ <rect x="28" y="28" width="255" height="172" rx="18" fill="#100c1e" fill-opacity=".92" stroke="#d83cff" stroke-width="2"/>
+ <text x="52" y="62" fill="#ff8ae8" font-size="19">POINTS D’INTÉRÊT</text>
+ <text x="52" y="96" fill="#fff">★ Activité · 🏠 Propriété</text>
+ <text x="52" y="126" fill="#fff">🚗 Garage · 🛍 Boutique</text>
+ <text x="52" y="156" fill="#fff">🍸 Bar · 📷 Point de vue</text>
+ <text x="52" y="184" fill="#fff">⛽ Services · ⚓ Port</text>
+ <g transform="translate(1110 85)" fill="#fff"><path d="M0 -38 16 24 0 12 -16 24Z"/><text x="0" y="-50" text-anchor="middle" font-size="20">N</text></g>
+</g>
+<rect x="28" y="710" width="1144" height="2" fill="#df39f3" opacity=".65"/>
+<text x="38" y="742" fill="#f2d5ff" font-family="Arial,sans-serif" font-size="15">PIXELFRANCOPHONE · ATLAS ILLUSTRÉ DE LEONIDA · CARTE NON OFFICIELLE</text>
+</svg>
