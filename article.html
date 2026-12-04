@@ -430,7 +430,35 @@ h1, h2, h3 {
   color: var(--muted);
   font-size: 13px;
 }
+/* PIXEL — Avatars de la communauté */
+.comment-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 5px;
+}
 
+.comment-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #eee5ff;
+  flex-shrink: 0;
+}
+
+.comment-avatar-fallback {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #f8f0ff;
+  color: var(--purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
 @media(max-width:560px) {
   .comments-section {
     padding: 19px;
@@ -640,11 +668,27 @@ async function loadComments(user) {
 
   commentList.innerHTML = '';
 
-  if (!comments.length) {
+  if (!comments || comments.length === 0) {
     commentList.textContent = 'Aucun commentaire pour le moment. Lance la discussion !';
     return;
   }
+// PIXEL — Récupérer les profils des membres
+const memberIds = [...new Set(
+  comments.map(comment => comment.user_id)
+)];
 
+const avatarUrls = {};
+
+if (memberIds.length > 0) {
+  const { data: profiles } = await supabase
+    .from('profiles')
+    .select('id, avatar_url')
+    .in('id', memberIds);
+
+  (profiles || []).forEach(profile => {
+    avatarUrls[profile.id] = profile.avatar_url;
+  });
+}
   const mainComments = comments.filter(
   comment => comment.parent_id === null
 );
@@ -656,19 +700,41 @@ const replies = comments.filter(
     const item = document.createElement('div');
     item.className = 'comment-item';
 
-    const author = document.createElement('strong');
-    author.textContent = comment.author_name || 'Membre PIXEL';
+const author = document.createElement('strong');
+author.textContent = comment.author_name || 'Membre PIXEL';
 
-    const date = document.createElement('span');
+// PIXEL — Photo et pseudo du membre
+const authorRow = document.createElement('div');
+authorRow.className = 'comment-author';
+
+const avatarUrl = avatarUrls[comment.user_id];
+
+if (avatarUrl) {
+  const avatar = document.createElement('img');
+  avatar.className = 'comment-avatar';
+  avatar.src = avatarUrl;
+  avatar.alt = '';
+  avatar.loading = 'lazy';
+  authorRow.appendChild(avatar);
+} else {
+  const fallback = document.createElement('div');
+  fallback.className = 'comment-avatar-fallback';
+  fallback.textContent = (comment.author_name || 'M').trim().charAt(0).toUpperCase();
+  authorRow.appendChild(fallback);
+}
+
+authorRow.appendChild(author);
+
+const date = document.createElement('span');
     date.className = 'comment-date';
     date.textContent = new Date(comment.created_at).toLocaleString('fr-FR');
 
     const content = document.createElement('p');
     content.textContent = comment.content;
 
-    item.appendChild(author);
-    item.appendChild(date);
-    item.appendChild(content);
+  item.appendChild(authorRow);
+item.appendChild(date);
+item.appendChild(content);
 // PIXEL — Signaler un commentaire
 if (user && comment.user_id !== user.id) {
   const reportButton = document.createElement('button');
@@ -867,17 +933,39 @@ commentReplies.forEach(reply => {
   replyItem.style.paddingLeft = '15px';
   replyItem.style.borderLeft = '3px solid var(--purple)';
 
-  const replyAuthor = document.createElement('strong');
-  replyAuthor.textContent = reply.author_name || 'Membre PIXEL';
+const replyAuthor = document.createElement('strong');
+replyAuthor.textContent = reply.author_name || 'Membre PIXEL';
 
-  const replyDate = document.createElement('span');
+// PIXEL — Photo et pseudo de la réponse
+const replyAuthorRow = document.createElement('div');
+replyAuthorRow.className = 'comment-author';
+
+const replyAvatarUrl = avatarUrls[reply.user_id];
+
+if (replyAvatarUrl) {
+  const replyAvatar = document.createElement('img');
+  replyAvatar.className = 'comment-avatar';
+  replyAvatar.src = replyAvatarUrl;
+  replyAvatar.alt = '';
+  replyAvatar.loading = 'lazy';
+  replyAuthorRow.appendChild(replyAvatar);
+} else {
+  const replyFallback = document.createElement('div');
+  replyFallback.className = 'comment-avatar-fallback';
+  replyFallback.textContent = (reply.author_name || 'M').trim().charAt(0).toUpperCase();
+  replyAuthorRow.appendChild(replyFallback);
+}
+
+replyAuthorRow.appendChild(replyAuthor);
+
+const replyDate = document.createElement('span');
   replyDate.className = 'comment-date';
   replyDate.textContent = new Date(reply.created_at).toLocaleString('fr-FR');
 
   const replyContent = document.createElement('p');
   replyContent.textContent = reply.content;
 
-replyItem.appendChild(replyAuthor);
+replyItem.appendChild(replyAuthorRow);
 replyItem.appendChild(replyDate);
 replyItem.appendChild(replyContent);
 
