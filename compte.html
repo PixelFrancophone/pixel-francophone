@@ -311,7 +311,31 @@ async function loadNotifications(user) {
   }
 
   const safeNotifications = notifications || []; const unreadCount = safeNotifications.filter(notification => !notification.read_at).length;  section.innerHTML = '<h2>MES NOTIFICATIONS <span class="notification-count">' + unreadCount + '</span></h2>';
+if (unreadCount > 0) {
+  const readAllButton = document.createElement('button');
+  readAllButton.textContent = 'Tout marquer comme lu';
+  readAllButton.id = 'mark-all-read';
+  readAllButton.addEventListener('click', async () => {
+    readAllButton.disabled = true;
+    readAllButton.textContent = 'Mise à jour...';
 
+    const { error } = await supabase
+      .from('notifications')
+      .update({ read_at: new Date().toISOString() })
+      .eq('recipient_id', user.id)
+      .is('read_at', null);
+
+    if (error) {
+      readAllButton.disabled = false;
+      readAllButton.textContent = 'Réessayer';
+      return;
+    }
+
+    loadNotifications(user);
+  });
+
+  section.appendChild(readAllButton);
+}
   if (safeNotifications.length === 0) {
     section.innerHTML += '<p>Tu n’as pas encore de notification.</p>';
     return;
