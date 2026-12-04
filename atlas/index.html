@@ -127,10 +127,10 @@
 <section class="discoveries" id="reperes-waink">
 <span class="eyebrow">COLLECTION · WAiNK</span>
 <h2>Premiers repères à scanner</h2>
-<p>Huit lieux nommés dans une carte communautaire. Leur présence dans cette liste est documentée, mais les positions exactes et les conditions de scan restent à vérifier en jeu. Ils ne sont pas présentés comme des emplacements GPS confirmés.</p>
+<p>Quinze lieux nommés dans une carte communautaire. Leur présence dans cette liste est documentée, mais les positions exactes et les conditions de scan restent à vérifier en jeu. Ils ne sont pas présentés comme des emplacements GPS confirmés.</p>
 <div class="discovery-tools"><input class="search" id="wainkSearch" type="search" placeholder="Rechercher un lieu ou une région…" aria-label="Rechercher un repère WAiNK"><div class="discovery-filters" id="wainkFilters"><button class="filter active" data-waink-filter="all">Tous</button><button class="filter" data-waink-filter="ambrosia">Ambrosia</button><button class="filter" data-waink-filter="keys">Keys & îles</button></div></div>
 <div class="weapon-grid" id="wainkGrid"></div>
-<p class="weapon-progress"><b id="wainkCount">0 / 8 scannés</b><div class="progress"><i id="wainkBar"></i></div><span>Suivi enregistré sur cet appareil.</span></p>
+<p class="weapon-progress"><b id="wainkCount">0 / 15 scannés</b><div class="progress"><i id="wainkBar"></i></div><span>Suivi enregistré sur cet appareil.</span></p>
 <p style="font-size:11px">Source communautaire : <a href="https://maps.tildrix.dev/en/gta-6/waink-scans" target="_blank" rel="noopener" style="color:#d7a5ff">carte des scans WAiNK de Tildrix ↗</a>. Les repères et leur classement peuvent évoluer.</p>
 </section>
 <section class="resources"><h2>Explorer par type de découverte</h2><div class="resource-grid">
@@ -186,7 +186,14 @@ const wainkItems=[
 {id:"halloween-house",name:"Halloween House",area:"Capri",group:"keys",hint:"Maison thématique signalée sur l’île de Capri. Examine la façade et ses décorations."},
 {id:"grand-turkey",name:"The Grand Turkey of Capri",area:"Capri",group:"keys",hint:"Curiosité nommée sur Capri. Cherche la grande décoration évoquée par son nom."},
 {id:"aqua-stadium",name:"Aqua Stadium",area:"Gloriana Key",group:"keys",hint:"Lieu signalé sur Gloriana Key. Inspecte les abords du stade aquatique."},
-{id:"mermaid-display",name:"Mermaid Display",area:"Gloriana Key",group:"keys",hint:"Présence signalée sur Gloriana Key. Recherche la présentation de sirène et vérifie le point de scan."}
+{id:"mermaid-display",name:"Mermaid Display",area:"Gloriana Key",group:"keys",hint:"Présence signalée sur Gloriana Key. Recherche la présentation de sirène et vérifie le point de scan."},
+{id:"badger-tower",name:"Badger R&D Tower",area:"Key Lento",group:"keys",hint:"Tour de recherche et développement signalée sur Key Lento. Repère la tour et vérifie les éléments scannables à proximité."},
+{id:"christmas-house",name:"Christmas House",area:"Key Lento",group:"keys",hint:"Maison décorée pour Noël signalée sur Key Lento. Examine les décorations extérieures."},
+{id:"fatal-incursion",name:"Fatal Incursion Plaque",area:"Key Lento",group:"keys",hint:"Plaque commémorative signalée sur Key Lento. Approche-toi de la plaque pour repérer le point de scan."},
+{id:"grassrivers-visitor",name:"Grassrivers Visitor Center Statue",area:"Key Lento",group:"keys",hint:"Statue signalée au centre d’accueil des visiteurs de Grassrivers, sur Key Lento."},
+{id:"plunge-masters",name:"Plunge Masters Deep Sea Chalet",area:"Key Lento",group:"keys",hint:"Bâtiment Plunge Masters Deep Sea Chalet signalé sur Key Lento. Inspecte les abords du chalet."},
+{id:"waink-qr-key-lento",name:"QR Code",area:"Key Lento",group:"keys",hint:"Un QR code signalé sur Key Lento. La carte communautaire indique qu’il déclenche une mission ; scanne-le avec WAiNK."},
+{id:"wonder-whale",name:"The Wonder Whale",area:"Key Lento",group:"keys",hint:"Curiosité nommée The Wonder Whale, signalée sur Key Lento. Repère la structure ou sculpture correspondante."}
 ];
 const wainkGrid=document.getElementById('wainkGrid'),wainkSearch=document.getElementById('wainkSearch'),wainkKey='pixelFrancophoneWainkFound';let wainkFilter='all',wainkFound=readProgress(wainkKey);
 function renderWaink(){const q=wainkSearch.value.trim().toLowerCase();const list=wainkItems.filter(x=>(wainkFilter==='all'||x.group===wainkFilter)&&(!q||(x.name+' '+x.area+' '+x.hint).toLowerCase().includes(q)));wainkGrid.innerHTML=list.map(x=>'<article class="weapon"><span class="kind">SCAN WAiNK · À VÉRIFIER</span><h3>'+x.name+'</h3><span class="where">'+x.area+'</span><p>'+x.hint+'</p><label class="weapon-found"><input type="checkbox" data-waink-found="'+x.id+'" '+(wainkFound[x.id]?'checked':'')+'> Scanné en jeu</label></article>').join('')||'<p class="empty">Aucun repère ne correspond à la recherche.</p>';wainkGrid.querySelectorAll('[data-waink-found]').forEach(c=>c.addEventListener('change',()=>{wainkFound[c.dataset.wainkFound]=c.checked;const ok=saveProgress(wainkKey,wainkFound);wainkProgress();if(!ok)storageNotice()}));wainkProgress()}
