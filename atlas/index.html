@@ -124,6 +124,15 @@
 </div>
 <p style="font-size:11px">Les catégories sont regroupées pour le suivi du joueur ; elles ne représentent pas un total officiel de progression à 100 %.</p>
 </section>
+<section class="discoveries" id="reperes-waink">
+<span class="eyebrow">COLLECTION · WAiNK</span>
+<h2>Premiers repères à scanner</h2>
+<p>Huit lieux nommés dans une carte communautaire. Leur présence dans cette liste est documentée, mais les positions exactes et les conditions de scan restent à vérifier en jeu. Ils ne sont pas présentés comme des emplacements GPS confirmés.</p>
+<div class="discovery-tools"><input class="search" id="wainkSearch" type="search" placeholder="Rechercher un lieu ou une région…" aria-label="Rechercher un repère WAiNK"><div class="discovery-filters" id="wainkFilters"><button class="filter active" data-waink-filter="all">Tous</button><button class="filter" data-waink-filter="ambrosia">Ambrosia</button><button class="filter" data-waink-filter="keys">Keys & îles</button></div></div>
+<div class="weapon-grid" id="wainkGrid"></div>
+<p class="weapon-progress"><b id="wainkCount">0 / 8 scannés</b><div class="progress"><i id="wainkBar"></i></div><span>Suivi enregistré sur cet appareil.</span></p>
+<p style="font-size:11px">Source communautaire : <a href="https://maps.tildrix.dev/en/gta-6/waink-scans" target="_blank" rel="noopener" style="color:#d7a5ff">carte des scans WAiNK de Tildrix ↗</a>. Les repères et leur classement peuvent évoluer.</p>
+</section>
 <section class="resources"><h2>Explorer par type de découverte</h2><div class="resource-grid">
 <article class="resource"><b>Armes uniques & équipements</b><p>Consulte une carte communautaire dédiée aux armes uniques, caches et équipements. Les points sont indiqués par leurs auteurs et peuvent être révisés.</p><a href="https://www.gtabase.com/gta-6/map/?feature=unique-weapon" target="_blank" rel="noopener">Voir les armes uniques ↗</a></article>
 <article class="resource"><b>Collectibles & secrets</b><p>Retrouve les objets à collectionner, curiosités, découvertes sous-marines et lieux cachés.</p><a href="https://gtafieldguide.com/map/" target="_blank" rel="noopener">Voir la carte des découvertes ↗</a></article>
@@ -168,4 +177,20 @@ function collectibleProgress(){const n=Array.from(collectibleChecks).filter(x=>c
 collectibleChecks.forEach(x=>{x.checked=!!collectibleFound[x.dataset.collectible];x.addEventListener('change',()=>{collectibleFound[x.dataset.collectible]=x.checked;const saved=saveProgress(collectibleKey,collectibleFound);collectibleProgress();if(!saved)storageNotice()})});collectibleProgress();
 const collectibleSearch=document.getElementById('collectibleSearch');let collectibleFilter='all';function filterCollectibles(){const q=collectibleSearch.value.trim().toLowerCase();document.querySelectorAll('#collectibleGrid .resource').forEach(card=>{const group=card.dataset.group||'explore';const matchGroup=collectibleFilter==='all'||group===collectibleFilter;const matchText=card.textContent.toLowerCase().includes(q);card.hidden=!(matchGroup&&matchText)})}collectibleSearch.addEventListener('input',filterCollectibles);document.querySelectorAll('#collectibleFilters .filter').forEach(b=>b.addEventListener('click',()=>{collectibleFilter=b.dataset.collectibleFilter;document.querySelectorAll('#collectibleFilters .filter').forEach(x=>x.classList.toggle('active',x===b));filterCollectibles()}));
 render();renderWeapons();
+
+const wainkItems=[
+{id:"anti-sugar",name:"Anti Sugar Residence",area:"Ambrosia",group:"ambrosia",hint:"Résidence signalée dans la liste des scans WAiNK d’Ambrosia. Repère le bâtiment et vérifie l’objet à scanner à proximité."},
+{id:"dino-golf",name:"Dino Golf",area:"Ambrosia",group:"ambrosia",hint:"Lieu de golf signalé à Ambrosia. Inspecte l’entrée et les éléments distinctifs autour du site."},
+{id:"old-goliath",name:"Old Goliath",area:"Ambrosia",group:"ambrosia",hint:"Point d’intérêt nommé dans la liste communautaire. Recherche le monument ou l’élément signalé sur place."},
+{id:"spaceship-house",name:"Spaceship House",area:"Ambrosia",group:"ambrosia",hint:"Maison à l’architecture inhabituelle signalée parmi les scans WAiNK d’Ambrosia."},
+{id:"halloween-house",name:"Halloween House",area:"Capri",group:"keys",hint:"Maison thématique signalée sur l’île de Capri. Examine la façade et ses décorations."},
+{id:"grand-turkey",name:"The Grand Turkey of Capri",area:"Capri",group:"keys",hint:"Curiosité nommée sur Capri. Cherche la grande décoration évoquée par son nom."},
+{id:"aqua-stadium",name:"Aqua Stadium",area:"Gloriana Key",group:"keys",hint:"Lieu signalé sur Gloriana Key. Inspecte les abords du stade aquatique."},
+{id:"mermaid-display",name:"Mermaid Display",area:"Gloriana Key",group:"keys",hint:"Présence signalée sur Gloriana Key. Recherche la présentation de sirène et vérifie le point de scan."}
+];
+const wainkGrid=document.getElementById('wainkGrid'),wainkSearch=document.getElementById('wainkSearch'),wainkKey='pixelFrancophoneWainkFound';let wainkFilter='all',wainkFound=readProgress(wainkKey);
+function renderWaink(){const q=wainkSearch.value.trim().toLowerCase();const list=wainkItems.filter(x=>(wainkFilter==='all'||x.group===wainkFilter)&&(!q||(x.name+' '+x.area+' '+x.hint).toLowerCase().includes(q)));wainkGrid.innerHTML=list.map(x=>'<article class="weapon"><span class="kind">SCAN WAiNK · À VÉRIFIER</span><h3>'+x.name+'</h3><span class="where">'+x.area+'</span><p>'+x.hint+'</p><label class="weapon-found"><input type="checkbox" data-waink-found="'+x.id+'" '+(wainkFound[x.id]?'checked':'')+'> Scanné en jeu</label></article>').join('')||'<p class="empty">Aucun repère ne correspond à la recherche.</p>';wainkGrid.querySelectorAll('[data-waink-found]').forEach(c=>c.addEventListener('change',()=>{wainkFound[c.dataset.wainkFound]=c.checked;const ok=saveProgress(wainkKey,wainkFound);wainkProgress();if(!ok)storageNotice()}));wainkProgress()}
+function wainkProgress(){const n=wainkItems.filter(x=>wainkFound[x.id]).length;document.getElementById('wainkCount').textContent=n+' / '+wainkItems.length+' scannés';document.getElementById('wainkBar').style.width=(n/wainkItems.length*100)+'%'}
+wainkSearch.addEventListener('input',renderWaink);document.querySelectorAll('#wainkFilters .filter').forEach(b=>b.addEventListener('click',()=>{wainkFilter=b.dataset.wainkFilter;document.querySelectorAll('#wainkFilters .filter').forEach(x=>x.classList.toggle('active',x===b));renderWaink()}));renderWaink();
+
 </script></body></html>
