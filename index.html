@@ -630,6 +630,30 @@ body::after {
 @media(max-width:680px){.characters-section{padding-top:50px;padding-bottom:56px}.characters-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.character-photo{height:150px}.character-info{padding:12px}.character-info h3{font-size:22px}.character-info p{min-height:0;font-size:11px}}
 @media(max-width:390px){.characters-grid{grid-template-columns:1fr}.character-photo{height:205px}}
 @media(prefers-reduced-motion:reduce){.character-card,.character-photo img{transition:none}}
+
+/* PIXEL — chat communautaire flottant */
+.px-chat-launch{position:fixed;right:24px;bottom:24px;z-index:9998;border:0;border-radius:999px;padding:14px 19px;background:linear-gradient(105deg,#ec00c8,#922bff 60%,#ff7135);color:#fff;font:700 15px Rajdhani,sans-serif;letter-spacing:.5px;box-shadow:0 10px 32px #6b20a655;cursor:pointer;display:flex;align-items:center;gap:10px}
+.px-chat-launch:hover{transform:translateY(-2px);box-shadow:0 14px 36px #6b20a677}
+.px-chat-dot{width:9px;height:9px;border-radius:50%;background:#55f0a8;box-shadow:0 0 0 4px #55f0a82b}
+.px-chat-panel{position:fixed;right:24px;bottom:88px;z-index:9999;width:min(370px,calc(100vw - 28px));height:min(540px,calc(100dvh - 120px));display:none;flex-direction:column;overflow:hidden;border:1px solid #bd8be6;border-radius:17px;background:#100d19;color:#f8f2ff;box-shadow:0 24px 80px #08041080}
+.px-chat-panel.is-open{display:flex}
+.px-chat-head{padding:16px 17px;background:linear-gradient(105deg,#24102e,#24143b 60%,#172b3b);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff20}
+.px-chat-head strong{font:700 20px Rajdhani,sans-serif;letter-spacing:1px}
+.px-chat-head small{display:block;color:#c5b4d7;font:11px Arial,sans-serif;margin-top:3px}
+.px-chat-close{border:0;background:#ffffff16;color:#fff;width:32px;height:32px;border-radius:50%;font-size:20px;cursor:pointer}
+.px-chat-messages{padding:14px;flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.px-chat-message{max-width:88%;padding:9px 11px;border-radius:11px;background:#21182d;border:1px solid #ffffff12;align-self:flex-start;overflow-wrap:anywhere}
+.px-chat-message.mine{align-self:flex-end;background:#54206a;border-color:#c64bea55}
+.px-chat-message b{display:block;color:#f2b5ff;font:700 12px Rajdhani,sans-serif;margin-bottom:4px}
+.px-chat-message p{margin:0;color:#f5effa;font:13px/1.5 Arial,sans-serif;white-space:pre-wrap}
+.px-chat-message time{display:block;margin-top:5px;color:#a99bb5;font:10px Arial,sans-serif;text-align:right}
+.px-chat-state{padding:10px 14px;color:#c7b9d5;font:12px/1.5 Arial,sans-serif}
+.px-chat-form{padding:12px;display:flex;gap:8px;border-top:1px solid #ffffff18;background:#171221}
+.px-chat-form input{min-width:0;flex:1;border:1px solid #ffffff2a;border-radius:9px;padding:11px 12px;background:#0e0b15;color:#fff;font:13px Arial,sans-serif}
+.px-chat-form button{border:0;border-radius:9px;padding:0 15px;background:linear-gradient(105deg,#ec00c8,#922bff);color:white;font:700 13px Rajdhani,sans-serif;cursor:pointer}
+.px-chat-form button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:520px){.px-chat-launch{right:14px;bottom:14px;padding:12px 15px}.px-chat-panel{right:8px;bottom:72px;width:calc(100vw - 16px);height:min(560px,calc(100dvh - 90px))}}
+
 </style>
   
   
@@ -689,6 +713,15 @@ body::after {
 
 <section class="section" id="apropos"><div class="wrap about"><div><div class="kicker">PIXEL FRANCOPHONE</div><h2>Le gaming, autrement.</h2><p>Un média indépendant francophone dédié aux jeux vidéo : des informations vérifiées, des analyses accessibles et une passion commune. Nous commençons avec GTA VI avant d'élargir notre couverture à tous les univers gaming.</p></div><a class="btn primary" href="#actualites">Nous découvrir ↗</a></div></section></main>
 <footer><div class="wrap foot"><div><strong>PIXEL FRANCOPHONE</strong><br>Le média gaming francophone.</div><div><a href="#apropos">À propos</a> · <a href="#guides">Guides</a> · <a href="/pixel-francophone/mentions-legales.html">Mentions légales & crédits</a> · <a href="mailto:contact@pixel-francophone.example">Contact à configurer</a></div><div>© <span id="year"></span> PIXEL FRANCOPHONE<br>Indépendant · Non affilié à Rockstar Games.</div></div></footer>
+
+<button class="px-chat-launch" id="pxChatLaunch" type="button" aria-expanded="false" aria-controls="pxChatPanel"><span class="px-chat-dot"></span> Chat communautaire</button>
+<aside class="px-chat-panel" id="pxChatPanel" aria-label="Chat communautaire" aria-hidden="true">
+ <div class="px-chat-head"><div><strong>PIXEL CHAT</strong><small>La communauté en direct</small></div><button class="px-chat-close" id="pxChatClose" type="button" aria-label="Fermer le chat">×</button></div>
+ <div class="px-chat-state" id="pxChatState" role="status">Connecte-toi pour rejoindre la discussion.</div>
+ <div class="px-chat-messages" id="pxChatMessages" aria-live="polite"></div>
+ <form class="px-chat-form" id="pxChatForm"><input id="pxChatInput" maxlength="500" placeholder="Écris un message…" autocomplete="off" aria-label="Ton message"><button id="pxChatSend" type="submit">Envoyer</button></form>
+</aside>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
 document.getElementById('year').textContent=new Date().getFullYear();const root=document.getElementById('articleCards'); const search=document.getElementById('searchInput'); const categoryFilter=document.getElementById('categoryFilter'); const universeFilter=document.getElementById('universeFilter');let articles=[];const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -767,6 +800,73 @@ const supabaseClient = window.supabase.createClient(
   'https://gucodzwgpwkpdjggmqlx.supabase.co',
   'sb_publishable_ghnFjAbQiBCD7WHjUJe72Q_xJ7mWRn0'
 );
+
+
+/* PIXEL — chat Supabase temps réel (membres connectés) */
+const pxChatLaunch=document.getElementById('pxChatLaunch');
+const pxChatPanel=document.getElementById('pxChatPanel');
+const pxChatClose=document.getElementById('pxChatClose');
+const pxChatState=document.getElementById('pxChatState');
+const pxChatMessages=document.getElementById('pxChatMessages');
+const pxChatForm=document.getElementById('pxChatForm');
+const pxChatInput=document.getElementById('pxChatInput');
+const pxChatSend=document.getElementById('pxChatSend');
+let pxChatUser=null;
+let pxChatChannel=null;
+function pxChatOpen(open){
+ pxChatPanel.classList.toggle('is-open',open);
+ pxChatPanel.setAttribute('aria-hidden',String(!open));
+ pxChatLaunch.setAttribute('aria-expanded',String(open));
+ if(open) pxChatInput.focus();
+}
+pxChatLaunch.addEventListener('click',()=>pxChatOpen(!pxChatPanel.classList.contains('is-open')));
+pxChatClose.addEventListener('click',()=>pxChatOpen(false));
+function pxChatRender(rows){
+ pxChatMessages.replaceChildren();
+ rows.forEach(row=>{
+  const item=document.createElement('article');item.className='px-chat-message'+(pxChatUser&&row.user_id===pxChatUser.id?' mine':'');
+  const name=document.createElement('b');name.textContent=row.pseudo;
+  const body=document.createElement('p');body.textContent=row.message;
+  const time=document.createElement('time');time.textContent=new Date(row.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  item.append(name,body,time);pxChatMessages.appendChild(item);
+ });
+ pxChatMessages.scrollTop=pxChatMessages.scrollHeight;
+}
+async function pxChatLoad(){
+ const {data,error}=await supabaseClient.from('chat_messages').select('id,user_id,pseudo,message,created_at').order('created_at',{ascending:false}).limit(50);
+ if(error){pxChatState.textContent='Chat pas encore configuré. Active la table chat_messages dans Supabase avec le script fourni.';return;}
+ pxChatRender((data||[]).reverse());
+}
+async function pxChatInit(){
+ const {data:{user}}=await supabaseClient.auth.getUser();
+ pxChatUser=user;
+ if(!user){pxChatState.textContent='Connecte-toi à ton compte PixelFrancophone pour lire et envoyer des messages.';pxChatForm.style.display='none';return;}
+ pxChatState.textContent='Connecté en tant que '+(user.user_metadata?.display_name||user.email?.split('@')[0]||'membre')+'. Respecte les autres membres !';
+ pxChatForm.style.display='flex';
+ await pxChatLoad();
+ if(pxChatChannel) await supabaseClient.removeChannel(pxChatChannel);
+ pxChatChannel=supabaseClient.channel('pixel-chat-live').on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages'},payload=>{
+  const row=payload.new;
+  const item=document.createElement('article');item.className='px-chat-message'+(row.user_id===pxChatUser.id?' mine':'');
+  const name=document.createElement('b');name.textContent=row.pseudo;
+  const body=document.createElement('p');body.textContent=row.message;
+  const time=document.createElement('time');time.textContent=new Date(row.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  item.append(name,body,time);pxChatMessages.appendChild(item);pxChatMessages.scrollTop=pxChatMessages.scrollHeight;
+ }).subscribe();
+}
+pxChatForm.addEventListener('submit',async event=>{
+ event.preventDefault();
+ const message=pxChatInput.value.trim();
+ if(!message||!pxChatUser)return;
+ pxChatSend.disabled=true;
+ const pseudo=String(pxChatUser.user_metadata?.display_name||pxChatUser.email?.split('@')[0]||'Membre').slice(0,30);
+ const {error}=await supabaseClient.from('chat_messages').insert({user_id:pxChatUser.id,pseudo,message});
+ pxChatSend.disabled=false;
+ if(error){pxChatState.textContent='Envoi impossible. Vérifie la configuration du chat dans Supabase.';return;}
+ pxChatInput.value='';pxChatInput.focus();
+});
+pxChatInit();
+supabaseClient.auth.onAuthStateChange(()=>pxChatInit());
 
 const accountButton = document.getElementById('accountButton');
 
