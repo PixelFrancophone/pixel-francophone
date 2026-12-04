@@ -293,50 +293,40 @@ h1,h2,h3,.thumb{font-family:'Teko',sans-serif}nav,.tag,.kicker,.eyebrow,.btn,.na
     display: none;
   }
 }
-/* PIXEL — Mosaïques en dégradé et tailles variées */
-body {
-  position: relative;
-  isolation: isolate;
-}
 
+@media (max-width: 850px) {
+  body::before,
+  body::after {
+    display: none;
+  }
+}
+ /* PIXEL — Petites touches décoratives */
 body::before,
 body::after {
   content: '';
   position: absolute;
-  width: 80px;
-  height: 110px;
+  width: 44px;
+  height: 44px;
   pointer-events: none;
-  opacity: .42;
-  z-index: -1;
+  opacity: .55;
+  z-index: 0;
+  background:
+    linear-gradient(135deg, #922bff, #ec00c8) 0 0 / 8px 8px,
+    linear-gradient(135deg, #ec00c8, #ff8a35) 16px 8px / 6px 6px,
+    linear-gradient(135deg, #b34bff, #922bff) 8px 20px / 12px 12px,
+    linear-gradient(135deg, #ff8a35, #f4b52b) 28px 28px / 8px 8px;
   background-repeat: no-repeat;
 }
 
 body::before {
-  top: 340px;
+  top: 420px;
   left: 18px;
-  background:
-    linear-gradient(#922bff 0 0) 0 0 / 6px 6px,
-    linear-gradient(#b34bff 0 0) 16px 0 / 12px 12px,
-    linear-gradient(#ec00c8 0 0) 36px 2px / 8px 8px,
-    linear-gradient(#d66bff 0 0) 2px 18px / 14px 14px,
-    linear-gradient(#ec00c8 0 0) 22px 20px / 7px 7px,
-    linear-gradient(#ff7135 0 0) 38px 20px / 16px 16px,
-    linear-gradient(#b34bff 0 0) 15px 40px / 9px 9px,
-    linear-gradient(#ff7135 0 0) 34px 43px / 6px 6px,
-    linear-gradient(#ffc400 0 0) 49px 42px / 11px 11px;
 }
 
 body::after {
-  top: 850px;
+  top: 1050px;
   right: 18px;
-  background:
-    linear-gradient(#ffc400 0 0) 48px 0 / 7px 7px,
-    linear-gradient(#ff7135 0 0) 28px 14px / 15px 15px,
-    linear-gradient(#ec00c8 0 0) 48px 18px / 9px 9px,
-    linear-gradient(#b34bff 0 0) 12px 34px / 11px 11px,
-    linear-gradient(#ec00c8 0 0) 30px 35px / 6px 6px,
-    linear-gradient(#922bff 0 0) 46px 36px / 16px 16px,
-    linear-gradient(#ff7135 0 0) 28px 58px / 8px 8px;
+  transform: rotate(90deg);
 }
 
 @media (max-width: 850px) {
