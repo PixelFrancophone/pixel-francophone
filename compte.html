@@ -268,6 +268,78 @@ avatar.src =
   user.user_metadata?.avatar_url ||
   user.user_metadata?.picture ||
   '';
+  loadNotifications(user);
+}
+// PIXEL — Affichage des notifications
+async function loadNotifications(user) {
+  let section = document.getElementById('member-notifications');
+
+  if (!section) {
+    section = document.createElement('section');
+    section.id = 'member-notifications';
+    section.className = 'comments-section';
+    section.style.marginTop = '25px';
+
+    document.getElementById('member-area').appendChild(section);
+  }
+
+  section.innerHTML = '<h2>MES NOTIFICATIONS</h2><p>Chargement...</p>';
+
+  const { data: notifications, error } = await supabase
+    .from('notifications')
+    .select('id, article_slug, message, created_at, read_at')
+    .eq('recipient_id', user.id)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    section.textContent = 'Impossible de charger les notifications.';
+    return;
+  }
+
+  section.innerHTML = '<h2>MES NOTIFICATIONS</h2>';
+
+  if (!notifications || notifications.length === 0) {
+    section.innerHTML += '<p>Tu n’as pas encore de notification.</p>';
+    return;
+  }
+
+  notifications.forEach(notification => {
+    const item = document.createElement('div');
+    item.className = 'comment-item';
+
+    const message = document.createElement('p');
+    message.textContent = notification.message;
+
+    const date = document.createElement('span');
+    date.className = 'comment-date';
+    date.textContent = new Date(notification.created_at).toLocaleString('fr-FR');
+
+    const link = document.createElement('a');
+    link.href = 'article.html?slug=' + encodeURIComponent(notification.article_slug);
+    link.textContent = 'Voir la discussion';
+    link.style.color = 'var(--purple)';
+    link.style.fontWeight = '700';
+
+    if (!notification.read_at) {
+      item.style.background = '#f8f0ff';
+      item.style.padding = '15px';
+      item.style.borderRadius = '10px';
+    }
+
+    link.addEventListener('click', async () => {
+      if (!notification.read_at) {
+        await supabase
+          .from('notifications')
+          .update({ read_at: new Date().toISOString() })
+          .eq('id', notification.id);
+      }
+    });
+
+    item.appendChild(message);
+    item.appendChild(date);
+    item.appendChild(link);
+    section.appendChild(item);
+  });
 }
 
 document.getElementById('google-login').addEventListener('click', async () => {
