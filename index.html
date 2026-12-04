@@ -287,56 +287,64 @@ h1,h2,h3,.thumb{font-family:'Teko',sans-serif}nav,.tag,.kicker,.eyebrow,.btn,.na
   z-index: 3;
 }
 
-/* PIXEL — Décorations en petits carrés */
-body::before,
-body::after {
-  content: '';
-  position: fixed;
-  width: 8px;
-  height: 8px;
-  pointer-events: none;
-  z-index: 10;
-  opacity: .65;
-}
-
-body::before {
-  top: 38%;
-  left: 18px;
-  background: #922bff;
-  box-shadow:
-    12px 0 #ec00c8,
-    24px 0 #ff7135,
-    0 12px #c66bff,
-    24px 12px #ffc400,
-    36px 12px #ec00c8,
-    12px 24px #922bff,
-    24px 24px #c66bff,
-    36px 36px #ff7135;
-}
-
-body::after {
-  top: 58%;
-  right: 18px;
-  background: #ec00c8;
-  box-shadow:
-    -12px 0 #922bff,
-    -24px 0 #ff7135,
-    0 12px #ffc400,
-    -24px 12px #c66bff,
-    -36px 12px #922bff,
-    -12px 24px #ec00c8,
-    -24px 24px #ff7135,
-    -36px 36px #c66bff;
-}
-
-/* Masquer les décorations sur les petits écrans */
 @media (max-width: 850px) {
   body::before,
   body::after {
     display: none;
   }
 }
+/* PIXEL — Mosaïques en dégradé et tailles variées */
+body {
+  position: relative;
+  isolation: isolate;
+}
 
+body::before,
+body::after {
+  content: '';
+  position: absolute;
+  width: 80px;
+  height: 110px;
+  pointer-events: none;
+  opacity: .42;
+  z-index: -1;
+  background-repeat: no-repeat;
+}
+
+body::before {
+  top: 340px;
+  left: 18px;
+  background:
+    linear-gradient(#922bff 0 0) 0 0 / 6px 6px,
+    linear-gradient(#b34bff 0 0) 16px 0 / 12px 12px,
+    linear-gradient(#ec00c8 0 0) 36px 2px / 8px 8px,
+    linear-gradient(#d66bff 0 0) 2px 18px / 14px 14px,
+    linear-gradient(#ec00c8 0 0) 22px 20px / 7px 7px,
+    linear-gradient(#ff7135 0 0) 38px 20px / 16px 16px,
+    linear-gradient(#b34bff 0 0) 15px 40px / 9px 9px,
+    linear-gradient(#ff7135 0 0) 34px 43px / 6px 6px,
+    linear-gradient(#ffc400 0 0) 49px 42px / 11px 11px;
+}
+
+body::after {
+  top: 850px;
+  right: 18px;
+  background:
+    linear-gradient(#ffc400 0 0) 48px 0 / 7px 7px,
+    linear-gradient(#ff7135 0 0) 28px 14px / 15px 15px,
+    linear-gradient(#ec00c8 0 0) 48px 18px / 9px 9px,
+    linear-gradient(#b34bff 0 0) 12px 34px / 11px 11px,
+    linear-gradient(#ec00c8 0 0) 30px 35px / 6px 6px,
+    linear-gradient(#922bff 0 0) 46px 36px / 16px 16px,
+    linear-gradient(#ff7135 0 0) 28px 58px / 8px 8px;
+}
+
+@media (max-width: 850px) {
+  body::before,
+  body::after {
+    display: none;
+  }
+}
   </style>
 </head>
 <body><div class="topline"></div><header><div class="wrap nav"><a class="brand" href="index.html" aria-label="PIXEL FRANCOPHONE, accueil"><img src="./assets/pixel-logo-final.png" alt="PIXEL FRANCOPHONE"></a><nav class="links" id="navLinks"><a href="#actualites">Actualités</a><a href="#tests">Tests</a><a href="#guides">Guides</a><a href="#dossiers">Dossiers</a><a href="#univers">Univers</a><a href="#apropos">À propos</a><a href="compte.html">Espace membre</a></nav><a class="nav-cta" id="accountButton" href="compte.html">Se connecter / Créer un compte</a><button class="menu" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">☰</button></div></header>
