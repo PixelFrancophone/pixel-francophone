@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 420" width="100%" height="auto">
+  <defs>
+    <linearGradient id="pixelGradientVertical" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9B26D8" />
+      <stop offset="35%" stop-color="#F22B8A" />
+      <stop offset="72%" stop-color="#FF6B2B" />
+      <stop offset="100%" stop-color="#FFB800" />
+    </linearGradient>
+    <linearGradient id="lineGradientHorizontal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9B26D8" />
+      <stop offset="100%" stop-color="#FFB800" />
+    </linearGradient>
+  </defs>
+  <g fill="#fff">
+    <path d="M92 310V110h112c74 0 116 38 116 101s-42 99-116 99h-42v0h-70zm70-59h38c32 0 49-13 49-40s-17-41-49-41h-38v81z"/>
+  </g>
+  <path fill="#fff" d="M345 110h70v200h-70z"/>
+  <path fill="#fff" d="M470 110h80l47 64 47-64h80l-87 100 93 100h-84l-49-65-49 65h-84l93-100z"/>
+  <path fill="url(#pixelGradientVertical)" d="M765 110h205v58H835v20h124v52H835v20h135v50H765z"/>
+  <path fill="#fff" d="M1010 110h70v142h115v58h-185z"/>
+  <g fill="url(#lineGradientHorizontal)">
+    <rect x="1220" y="110" width="28" height="28" rx="3"/>
+    <rect x="1260" y="150" width="28" height="28" rx="3"/>
+    <rect x="1300" y="110" width="28" height="28" rx="3"/>
+    <rect x="1260" y="230" width="28" height="28" rx="3"/>
+    <rect x="1300" y="270" width="28" height="28" rx="3"/>
+  </g>
+</svg>
