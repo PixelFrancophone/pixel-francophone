@@ -1,11 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 420" width="100%" height="auto">
   <defs>
+    
     <linearGradient id="pixelGradientVertical" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#9B26D8" />
       <stop offset="35%" stop-color="#F22B8A" />
       <stop offset="72%" stop-color="#FF6B2B" />
       <stop offset="100%" stop-color="#FFB800" />
     </linearGradient>
+
+    
     <linearGradient id="lineGradientHorizontal" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#4A148C" stop-opacity="0.15" />
       <stop offset="15%" stop-color="#9C27B0" />
@@ -15,20 +18,34 @@
       <stop offset="100%" stop-color="#FFB300" stop-opacity="0.15" />
     </linearGradient>
   </defs>
-  <path fill="#FFFFFF" d="M80,95 H265 Q335,95 335,165 V180 Q335,250 265,250 H145 V320 H80 Z M145,148 V197 H255 Q270,197 270,180 V165 Q270,148 255,148 Z" />
-  <rect fill="#FFFFFF" x="372" y="95" width="65" height="225" />
-  <polygon fill="#FFFFFF" points="478,95 556,95 628,162 700,95 778,95 674,202 786,320 706,320 628,242 550,320 470,320 582,202" />
+
+  
+  <path fill="#000000" d="M80,95 H265 Q335,95 335,165 V180 Q335,250 265,250 H145 V320 H80 Z M145,148 V197 H255 Q270,197 270,180 V165 Q270,148 255,148 Z" />
+
+  
+  <rect fill="#000000" x="372" y="95" width="65" height="225" />
+
+  
+  <polygon fill="#000000" points="478,95 556,95 628,162 700,95 778,95 674,202 786,320 706,320 628,242 550,320 470,320 582,202" />
+
+  
   <g fill="url(#pixelGradientVertical)">
     <rect x="802" y="95" width="218" height="46" />
     <polygon points="802,182 1034,182 1002,228 802,228" />
     <rect x="802" y="274" width="218" height="46" />
   </g>
-  <polygon fill="#FFFFFF" points="1058,95 1123,95 1123,267 1266,267 1266,320 1058,320" />
+
+  
+  <polygon fill="#000000" points="1058,95 1123,95 1123,267 1266,267 1266,320 1058,320" />
+
+  
   <g fill="url(#pixelGradientVertical)">
     <rect x="1256" y="64" width="42" height="42" />
     <rect x="1202" y="118" width="42" height="42" />
     <rect x="1310" y="118" width="42" height="42" />
     <rect x="1256" y="172" width="42" height="42" />
   </g>
+
+  
   <polygon fill="url(#lineGradientHorizontal)" points="72,356 1338,355 72,358" />
 </svg>
