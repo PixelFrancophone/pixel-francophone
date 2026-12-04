@@ -694,7 +694,7 @@ body::after {
 .guides-hub-card p{margin:0;color:#d0c5dc;font-size:14px;line-height:1.7}
 .guides-hub-icon{color:#ff75dc;font-size:22px}
 @media(max-width:620px){.guides-hub-card{align-items:flex-start;flex-direction:column;padding:22px}}
-</style>
+\n/* Évite que les rubriques passent sous l’en-tête lors de l’ancrage */\n#actualites,#guides,#cartes,#personnages,#apropos{scroll-margin-top:110px}\n</style>
   
   
   
@@ -939,9 +939,15 @@ menuBtn.addEventListener('click', () => {
     isOpen ? 'Fermer le menu' : 'Ouvrir le menu'
   );
 });
-// PIXEL — Fermeture automatique après sélection d'une rubrique
-nav.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
+// PIXEL — Navigation fiable vers les rubriques, sans saut en bas de page
+nav.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', event => {
+    const target = document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)));
+    if (target) {
+      event.preventDefault();
+      history.replaceState(null, '', link.getAttribute('href'));
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
     nav.classList.remove('menu-open');
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.setAttribute('aria-label', 'Ouvrir le menu');
