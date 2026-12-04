@@ -347,6 +347,27 @@ body::after {
   background: var(--grad);
 }
 
+/* PIXEL — Soulignement animé du menu */
+.links a {
+  position: relative;
+}
+
+.links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -9px;
+  width: 0;
+  height: 3px;
+  border-radius: 10px;
+  background: var(--grad);
+  transition: width .25s ease;
+}
+
+.links a:hover::after {
+  width: 100%;
+}
+
   </style>
   
   
