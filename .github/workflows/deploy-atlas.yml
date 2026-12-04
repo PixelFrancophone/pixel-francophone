@@ -61,9 +61,13 @@ jobs:
 
       - name: Add Atlas to PixelFrancophone
         run: |
+          test -f atlas-source/dist/index.html
           mkdir -p _site/atlas
           cp -a atlas-source/dist/. _site/atlas/
-          touch _site/.nojekyll
+          touch _site/.nojekyll _site/atlas/.nojekyll
+          test -f _site/atlas/index.html
+          echo "Atlas entry point installed at _site/atlas/index.html"
+          find _site/atlas -maxdepth 2 -type f | head -40
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
