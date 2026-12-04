@@ -1033,4 +1033,24 @@ nav.querySelectorAll('a[href^="#"]').forEach(link => {
     menuBtn.setAttribute('aria-label', 'Ouvrir le menu');
   });
 });
+
+// Fermer le menu mobile après sélection d'une rubrique
+nav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    nav.classList.remove('menu-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', 'Ouvrir le menu');
+  });
+});
+
+// Fermer le menu avec la touche Échap
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('menu-open')) {
+    nav.classList.remove('menu-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', 'Ouvrir le menu');
+    menuBtn.focus();
+  }
+});
+}
 </script></body></html>
