@@ -1,0 +1,75 @@
+name: Build and deploy PixelFrancophone with Leonida Atlas
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PixelFrancophone
+        uses: actions/checkout@v4
+
+      - name: Prepare website files
+        run: |
+          mkdir -p _site
+          tar --exclude='./.git' --exclude='./.github' --exclude='./_site' -cf - . | tar -xf - -C _site
+
+      - name: Checkout Leonida Atlas
+        uses: actions/checkout@v4
+        with:
+          repository: lmdatech/gta6-leonida-atlas
+          ref: main
+          path: atlas-source
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.6.5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.13.1
+          cache: pnpm
+          cache-dependency-path: atlas-source/pnpm-lock.yaml
+
+      - name: Install Atlas dependencies
+        working-directory: atlas-source
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Atlas for its subdirectory
+        working-directory: atlas-source
+        env:
+          ATLAS_BASE_PATH: /pixel-francophone/atlas/
+          ATLAS_OUT_DIR: dist
+        run: pnpm run build
+
+      - name: Add Atlas to PixelFrancophone
+        run: |
+          mkdir -p _site/atlas
+          cp -a atlas-source/dist/. _site/atlas/
+          touch _site/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
