@@ -68,12 +68,7 @@ body.light .detail{background:#f5edff}
 </aside></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
-const supabase = createClient(
-  'https://gucodzwgpwkpdjggmqlx.supabase.co',
-  'sb_publishable_ghnFjAbQiBCD7WHjUJe72Q_xJ7mWRn0'
-);
+let supabase = null;
 let mapUser = null;
 let cloudSyncReady = false;
 let cloudSaveTimer = null;
@@ -102,7 +97,7 @@ function setCloudMessage(message) {
   if (node) node.textContent = message;
 }
 async function saveCloudMapState() {
-  if (!mapUser || !cloudSyncReady) return;
+  if (!mapUser || !cloudSyncReady || !supabase) return;
   const state = readLocalMapState();
   setCloudMessage('Synchronisation de ta progression…');
   const { error } = await supabase.from('leonida_user_state').upsert({
@@ -125,38 +120,53 @@ function scheduleCloudMapSave() {
   clearTimeout(cloudSaveTimer);
   cloudSaveTimer = setTimeout(saveCloudMapState, 500);
 }
-const { data: sessionResult } = await supabase.auth.getSession();
-mapUser = sessionResult.session?.user || null;
-if (mapUser) {
-  const { data: cloudState, error } = await supabase
-    .from('leonida_user_state')
-    .select('progress, favorites, weapons, waink')
-    .eq('user_id', mapUser.id)
-    .maybeSingle();
-  if (error) {
-    console.warn('Pixel Francophone — lecture de la sauvegarde Leonida:', error);
-    setCloudMessage('Compte connecté, mais la sauvegarde cloud n’est pas encore configurée. Tes données restent locales.');
-  } else if (cloudState) {
-    // Conserve les éléments présents uniquement sur cet appareil.
-    // En cas de conflit sur une même clé, la sauvegarde du compte fait foi.
-    const localState = readLocalMapState();
-    const mergedState = {};
-    Object.keys(localMapKeys).forEach(key => {
-      mergedState[key] = { ...(localState[key] || {}), ...(cloudState[key] || {}) };
-    });
-    writeLocalMapState(mergedState);
-    cloudSyncReady = true;
-    const hasLocalOnlyData = Object.keys(localMapKeys).some(key =>
-      Object.keys(localState[key] || {}).some(item => !Object.prototype.hasOwnProperty.call(cloudState[key] || {}, item))
+
+// Le démarrage de la carte ne dépend plus du chargement de Supabase.
+async function initCloudSync() {
+  try {
+    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+    supabase = createClient(
+      'https://gucodzwgpwkpdjggmqlx.supabase.co',
+      'sb_publishable_ghnFjAbQiBCD7WHjUJe72Q_xJ7mWRn0'
     );
-    if (hasLocalOnlyData) await saveCloudMapState();
-    else setCloudMessage('Progression de ton compte chargée.');
-  } else {
-    cloudSyncReady = true;
-    await saveCloudMapState();
+    const { data: sessionResult, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError) throw sessionError;
+    mapUser = sessionResult.session?.user || null;
+    if (!mapUser) {
+      setCloudMessage('Connecte-toi pour synchroniser ta progression sur plusieurs appareils.');
+      return;
+    }
+    const { data: cloudState, error } = await supabase
+      .from('leonida_user_state')
+      .select('progress, favorites, weapons, waink')
+      .eq('user_id', mapUser.id)
+      .maybeSingle();
+    if (error) {
+      console.warn('Pixel Francophone — lecture de la sauvegarde Leonida:', error);
+      setCloudMessage('Compte connecté, mais la sauvegarde cloud est indisponible. Tes données restent locales.');
+      return;
+    }
+    if (cloudState) {
+      const localState = readLocalMapState();
+      const mergedState = {};
+      Object.keys(localMapKeys).forEach(key => {
+        mergedState[key] = { ...(localState[key] || {}), ...(cloudState[key] || {}) };
+      });
+      writeLocalMapState(mergedState);
+      cloudSyncReady = true;
+      const hasLocalOnlyData = Object.keys(localMapKeys).some(key =>
+        Object.keys(localState[key] || {}).some(item => !Object.prototype.hasOwnProperty.call(cloudState[key] || {}, item))
+      );
+      if (hasLocalOnlyData) await saveCloudMapState();
+      else setCloudMessage('Progression de ton compte chargée.');
+    } else {
+      cloudSyncReady = true;
+      await saveCloudMapState();
+    }
+  } catch (error) {
+    console.warn('Pixel Francophone — synchronisation cloud non disponible:', error);
+    setCloudMessage('Synchronisation cloud indisponible. La carte et la sauvegarde locale restent utilisables.');
   }
-} else {
-  setCloudMessage('Connecte-toi pour synchroniser ta progression sur plusieurs appareils.');
 }
 
 (()=>{const $=id=>document.getElementById(id);const BASE='https://fbritoferreira.github.io/gta6';const map=L.map('map',{crs:L.CRS.Simple,minZoom:0,maxZoom:7,zoomSnap:.25,zoomDelta:.5,preferCanvas:true});const bounds=[[-1024,0],[0,1024]];
@@ -214,4 +224,6 @@ const renderWaink=setupChecklist(waink,"wainkList","wainkCount","wainkBar","pfMa
 $("search").addEventListener("input",()=>{renderWeapons();renderWaink()});
 
 })();
+
+initCloudSync();
 </script></body></html>
