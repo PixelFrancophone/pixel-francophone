@@ -508,6 +508,45 @@ body::after {
 .gta-preview-open{position:absolute;z-index:4;right:12px;bottom:12px;padding:9px 13px;border-radius:8px;background:#fff;color:#17283a;font:700 13px Rajdhani,sans-serif;box-shadow:0 4px 16px #0005}
 .gta-preview-open:hover{background:#f0dfff;color:#7021b5}
 @media(max-width:700px){.gta-atlas-visual{grid-template-columns:1fr;gap:22px;padding:28px 22px 22px}.gta-atlas-preview{height:240px;transform:none}.gta-atlas-preview:hover{transform:translateY(-2px)}}
+
+/* PIXEL FRANCOPHONE — identité graphique de la carte */
+.gta-feature-section{position:relative;padding-top:68px;padding-bottom:72px}
+.gta-feature-section:before{content:"";position:absolute;inset:20px 0 0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 35%,#922bff0b,transparent 34%),radial-gradient(ellipse at 88% 75%,#ec00c808,transparent 32%)}
+.gta-feature-section .section-head{align-items:center;margin-bottom:12px}
+.gta-feature-section .kicker{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:2.4px}
+.gta-feature-section .kicker:before{content:"";width:9px;height:9px;background:var(--grad);box-shadow:4px 4px 0 #922bff25}
+.gta-feature-section .section-head h2{font-size:clamp(42px,5vw,58px);letter-spacing:.3px}
+.gta-feature-section .section-head h2:after{content:"";display:block;width:68px;height:4px;margin-top:12px;border-radius:0;background:var(--grad);clip-path:polygon(0 0,100% 0,100% 55%,88% 55%,88% 100%,0 100%)}
+.gta-atlas-intro{max-width:720px;margin:0 0 25px;font-size:15px;line-height:1.8}
+.gta-atlas-shell{border:1px solid #e8def2;border-radius:24px;padding:13px;background:linear-gradient(145deg,#fff 15%,#fbf8ff 100%);box-shadow:0 20px 55px #29123e12;position:relative}
+.gta-atlas-shell:before,.gta-atlas-shell:after{content:"";position:absolute;width:9px;height:9px;pointer-events:none;z-index:5}
+.gta-atlas-shell:before{top:-4px;left:28px;background:#ec00c8;box-shadow:13px 0 #922bff,26px 0 #ff7135}
+.gta-atlas-shell:after{right:25px;bottom:-4px;background:#ffc400;box-shadow:-13px 0 #ec00c8,-26px 0 #922bff}
+.gta-atlas-top{padding:10px 12px 14px}
+.gta-atlas-status{font-size:12px;letter-spacing:1.6px}
+.gta-atlas-community{font:600 11px Rajdhani,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#8b7b9b}
+.gta-atlas-visual{min-height:385px;grid-template-columns:.92fr 1.08fr;gap:clamp(20px,3vw,42px);padding:clamp(26px,4vw,48px);border:1px solid #ffffff20;border-radius:17px;background:radial-gradient(ellipse at 76% 48%,#4a2d68 0%,transparent 42%),linear-gradient(125deg,#15101f 0%,#1d2037 52%,#172b3b 100%)}
+.gta-atlas-visual:before{opacity:.23;background-image:linear-gradient(#c6a8ff22 1px,transparent 1px),linear-gradient(90deg,#c6a8ff22 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(90deg,transparent,#000)}
+.gta-atlas-copy{max-width:470px}
+.gta-atlas-overline{padding:6px 10px;border-left:3px solid #ec00c8;background:#ffffff0d;color:#dcb4ff;font-size:12px;letter-spacing:2px}
+.gta-atlas-copy h3{font:700 clamp(42px,5vw,61px)/.88 Teko,sans-serif;letter-spacing:.2px;margin:18px 0 16px;text-shadow:3px 3px 0 #922bff26}
+.gta-atlas-copy p{font-size:14px;line-height:1.8;color:#d1d1e0;max-width:420px}
+.gta-atlas-cta{position:relative;overflow:hidden;gap:18px;padding:14px 19px;border-radius:8px;background:var(--grad);font:700 19px/1 Rajdhani,sans-serif;letter-spacing:.55px;text-transform:uppercase;box-shadow:4px 4px 0 #ffffff20,0 12px 26px #a52bdb40}
+.gta-atlas-cta:before{content:"";position:absolute;inset:0 auto 0 -45%;width:35%;transform:skewX(-22deg);background:#ffffff35;transition:left .4s ease}
+.gta-atlas-cta:hover:before{left:120%}
+.gta-atlas-cta:hover{transform:translateY(-3px);box-shadow:4px 7px 0 #ffffff20,0 16px 30px #a52bdb55}
+.gta-atlas-hint{font:600 10px Rajdhani,sans-serif;letter-spacing:1.15px;text-transform:uppercase;color:#aaa5bd}
+.gta-atlas-preview{height:310px;border:2px solid #a68cc5;border-radius:10px;box-shadow:7px 7px 0 #922bff38,0 20px 45px #050c1666;transform:none}
+.gta-atlas-preview:hover{transform:translateY(-4px);box-shadow:7px 11px 0 #922bff38,0 24px 48px #050c1666}
+.gta-preview-label{top:9px;left:9px;right:9px;border-radius:5px;border:1px solid #ffffff35;background:#15101fe8;font:700 10px Rajdhani,sans-serif;letter-spacing:1.4px}
+.gta-preview-open{right:10px;bottom:10px;border-radius:5px;background:#fff;color:#6d21a9;font:700 15px Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:.5px;box-shadow:3px 3px 0 #ec00c8}
+.gta-atlas-bottom{padding:17px 12px 5px;font:600 12px Rajdhani,sans-serif;letter-spacing:.35px}
+.gta-atlas-bottom>span{color:#655b70}
+.gta-atlas-bottom a{color:#8424c7;text-transform:uppercase;letter-spacing:.5px}
+.gta-atlas-note{border-top:1px solid #eee8f4;padding:12px 12px 2px;margin:12px 0 0;font-size:10px;color:#928b99}
+@media(max-width:700px){.gta-feature-section{padding-top:45px;padding-bottom:48px}.gta-feature-section .section-head{align-items:flex-start;flex-direction:column;gap:7px}.gta-atlas-visual{grid-template-columns:1fr;gap:24px;min-height:0;padding:27px 22px 23px}.gta-atlas-copy h3{font-size:48px}.gta-atlas-preview{height:245px;transform:none}.gta-atlas-bottom{gap:8px}.gta-atlas-note{line-height:1.7}}
+@media(prefers-reduced-motion:reduce){.gta-atlas-cta:before{display:none}.gta-atlas-preview,.gta-atlas-cta{transition:none}}
+
 </style>
   
   
