@@ -371,7 +371,29 @@ body::after {
 .links a:hover::after {
   width: 100%;
 }
+/* PIXEL — Apparition progressive des articles */
+.card.reveal-ready {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity .6s ease,
+    transform .6s ease;
+}
 
+.card.reveal-ready.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect des préférences d'accessibilité */
+@media (prefers-reduced-motion: reduce) {
+  .card.reveal-ready,
+  .card.reveal-ready.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
   </style>
   
   
@@ -457,8 +479,29 @@ const matchesCategory =
 
   document.getElementById('emptyState').style.display =
     items.length ? 'none' : 'block';
+
+  // PIXEL — Déclenchement de l'apparition des cartes
+  const cards = root.querySelectorAll('.card');
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    cards.forEach(card => {
+      card.classList.add('reveal-ready');
+      observer.observe(card);
+    });
+  } else {
+    cards.forEach(card => card.classList.add('is-visible'));
+  }
 }
-    
+
     fetch('content/articles.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{articles=Array.isArray(d)?d:[];render()}).catch(()=>{document.getElementById('emptyState').textContent='Les publications seront bientôt disponibles.'});
 search.addEventListener('input',render);
     categoryFilter.addEventListener('change', render);
