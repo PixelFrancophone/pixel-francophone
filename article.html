@@ -548,7 +548,7 @@ const articleNavigation =
     new Date(a.date+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})+
     '</p>'+
     '<p class="lead">'+esc(a.excerpt)+'</p>'+
-    `<img class="article-visual" src="${esc(a.image || './assets/Jason_and_Lucia_Robbery_landscape.jpg')}" alt="${esc(a.title)}">`+
+    `<img class="article-visual" loading="eager" referrerpolicy="no-referrer" src="${esc(a.image || './assets/Jason_and_Lucia_Robbery_landscape.jpg')}" alt="${esc(a.title)}">`+
 '<div class="content">'+paras+'</div>'+
 '<div class="article-share">'+
   '<strong>PARTAGER CET ARTICLE</strong>'+
