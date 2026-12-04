@@ -241,6 +241,52 @@ h1,h2,h3,.thumb{font-family:'Teko',sans-serif}nav,.tag,.kicker,.eyebrow,.btn,.na
     display: none;
   }
 }
+  
+/* PIXEL — Bannière d'accueil premium */
+.controller-stage {
+  isolation: isolate;
+  border: 1px solid rgba(146, 43, 255, .18);
+  box-shadow:
+    0 25px 65px rgba(30, 15, 50, .14),
+    0 0 0 5px rgba(146, 43, 255, .025);
+  transition: box-shadow .35s ease, transform .35s ease;
+}
+
+.controller-stage::before {
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(9, 6, 17, .45),
+    transparent 75%
+  );
+}
+
+.controller-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.controller-stage > img {
+  transition: transform .7s ease;
+}
+
+.controller-stage:hover > img {
+  transform: scale(1.045);
+}
+
+.controller-stage:hover {
+  box-shadow: 0 30px 75px rgba(30, 15, 50, .20);
+}
+
+.stage-label {
+  z-index: 3;
+}
+
   </style>
 </head>
 <body><div class="topline"></div><header><div class="wrap nav"><a class="brand" href="index.html" aria-label="PIXEL FRANCOPHONE, accueil"><img src="./assets/pixel-logo-final.png" alt="PIXEL FRANCOPHONE"></a><nav class="links" id="navLinks"><a href="#actualites">Actualités</a><a href="#tests">Tests</a><a href="#guides">Guides</a><a href="#dossiers">Dossiers</a><a href="#univers">Univers</a><a href="#apropos">À propos</a><a href="compte.html">Espace membre</a></nav><a class="nav-cta" id="accountButton" href="compte.html">Se connecter / Créer un compte</a><button class="menu" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">☰</button></div></header>
