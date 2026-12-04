@@ -112,6 +112,42 @@ button:disabled { opacity: .6; cursor: wait; }
   color: var(--purple);
   overflow-wrap: anywhere;
 }
+  .avatar-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 25px;
+}
+
+#member-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--purple);
+  background: #f8f0ff;
+}
+
+.avatar-area label {
+  padding: 11px 22px;
+  border-radius: 25px;
+  background: var(--grad);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#avatar-upload {
+  max-width: 100%;
+  font-size: 13px;
+}
+
+#avatar-message {
+  color: var(--purple);
+  font-size: 13px;
+  text-align: center;
+}
   .hidden { display: none; }
 @media(max-width:560px) {
   main { margin: 30px auto; }
@@ -161,6 +197,12 @@ button:disabled { opacity: .6; cursor: wait; }
 
 <div id="member-area" class="hidden">
   <h2>MON PROFIL PIXEL</h2>
+  <div class="avatar-area">
+  <img id="member-avatar" src="" alt="Photo de profil">
+  <label for="avatar-upload">Choisir ma photo</label>
+  <input id="avatar-upload" type="file" accept="image/png,image/jpeg,image/webp">
+  <p id="avatar-message"></p>
+</div>
   <p>Bienvenue dans la communauté !</p>
   <p>Ton pseudo : <strong id="member-pseudo"></strong></p>
   <p>Ton adresse e-mail : <strong id="member-email"></strong></p>
