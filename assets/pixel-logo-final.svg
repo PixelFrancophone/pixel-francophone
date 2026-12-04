@@ -7,22 +7,28 @@
       <stop offset="100%" stop-color="#FFB800" />
     </linearGradient>
     <linearGradient id="lineGradientHorizontal" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#9B26D8" />
-      <stop offset="100%" stop-color="#FFB800" />
+      <stop offset="0%" stop-color="#4A148C" stop-opacity="0.15" />
+      <stop offset="15%" stop-color="#9C27B0" />
+      <stop offset="38%" stop-color="#F5278B" />
+      <stop offset="68%" stop-color="#FF6D24" />
+      <stop offset="90%" stop-color="#FFC107" />
+      <stop offset="100%" stop-color="#FFB300" stop-opacity="0.15" />
     </linearGradient>
   </defs>
-  <g fill="#fff">
-    <path d="M92 310V110h112c74 0 116 38 116 101s-42 99-116 99h-42v0h-70zm70-59h38c32 0 49-13 49-40s-17-41-49-41h-38v81z"/>
+  <path fill="#FFFFFF" d="M80,95 H265 Q335,95 335,165 V180 Q335,250 265,250 H145 V320 H80 Z M145,148 V197 H255 Q270,197 270,180 V165 Q270,148 255,148 Z" />
+  <rect fill="#FFFFFF" x="372" y="95" width="65" height="225" />
+  <polygon fill="#FFFFFF" points="478,95 556,95 628,162 700,95 778,95 674,202 786,320 706,320 628,242 550,320 470,320 582,202" />
+  <g fill="url(#pixelGradientVertical)">
+    <rect x="802" y="95" width="218" height="46" />
+    <polygon points="802,182 1034,182 1002,228 802,228" />
+    <rect x="802" y="274" width="218" height="46" />
   </g>
-  <path fill="#fff" d="M345 110h70v200h-70z"/>
-  <path fill="#fff" d="M470 110h80l47 64 47-64h80l-87 100 93 100h-84l-49-65-49 65h-84l93-100z"/>
-  <path fill="url(#pixelGradientVertical)" d="M765 110h205v58H835v20h124v52H835v20h135v50H765z"/>
-  <path fill="#fff" d="M1010 110h70v142h115v58h-185z"/>
-  <g fill="url(#lineGradientHorizontal)">
-    <rect x="1220" y="110" width="28" height="28" rx="3"/>
-    <rect x="1260" y="150" width="28" height="28" rx="3"/>
-    <rect x="1300" y="110" width="28" height="28" rx="3"/>
-    <rect x="1260" y="230" width="28" height="28" rx="3"/>
-    <rect x="1300" y="270" width="28" height="28" rx="3"/>
+  <polygon fill="#FFFFFF" points="1058,95 1123,95 1123,267 1266,267 1266,320 1058,320" />
+  <g fill="url(#pixelGradientVertical)">
+    <rect x="1256" y="64" width="42" height="42" />
+    <rect x="1202" y="118" width="42" height="42" />
+    <rect x="1310" y="118" width="42" height="42" />
+    <rect x="1256" y="172" width="42" height="42" />
   </g>
+  <polygon fill="url(#lineGradientHorizontal)" points="72,356 1338,355 72,358" />
 </svg>
