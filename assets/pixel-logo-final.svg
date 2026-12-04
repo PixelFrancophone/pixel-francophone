@@ -10,12 +10,12 @@
 
     
     <linearGradient id="lineGradientHorizontal" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#4A148C" stop-opacity="0.15" />
-      <stop offset="15%" stop-color="#9C27B0" />
-      <stop offset="38%" stop-color="#F5278B" />
-      <stop offset="68%" stop-color="#FF6D24" />
-      <stop offset="90%" stop-color="#FFC107" />
-      <stop offset="100%" stop-color="#FFB300" stop-opacity="0.15" />
+      <stop offset="0%" stop-color="#6A1B9A" stop-opacity="0.1" />
+      <stop offset="14%" stop-color="#9C27B0" stop-opacity="0.95" />
+      <stop offset="36%" stop-color="#F5278B" />
+      <stop offset="66%" stop-color="#FF6D24" />
+      <stop offset="88%" stop-color="#FFC107" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#FFB300" stop-opacity="0.1" />
     </linearGradient>
   </defs>
 
@@ -47,5 +47,5 @@
   </g>
 
   
-  <polygon fill="url(#lineGradientHorizontal)" points="72,356 1338,355 72,358" />
+  <path fill="url(#lineGradientHorizontal)" d="M65,356 Q710,352 1355,356 Q710,360 65,356 Z" />
 </svg>
