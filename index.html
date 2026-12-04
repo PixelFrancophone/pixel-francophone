@@ -772,6 +772,16 @@ body::after {
 .home-category-grid b{margin-top:auto;color:#8424c7;font-size:13px}
 @media(max-width:900px){.home-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.home-category-grid{grid-template-columns:1fr}.home-category-grid a{min-height:160px}}
+
+/* PIXEL — Cartes illustrées des rubriques de l'accueil */
+.home-category-grid a{padding:0;overflow:hidden;gap:0;min-height:0}
+.home-category-grid .home-category-image{display:block;width:100%;height:155px;object-fit:cover;object-position:center 30%;background:#17121f}
+.home-category-grid .home-category-copy{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:18px 20px 20px;min-height:170px}
+.home-category-grid .home-category-copy b{margin-top:auto}
+.home-category-grid a:hover .home-category-image{transform:scale(1.035)}
+.home-category-grid .home-category-image{transition:transform .35s ease}
+@media(max-width:560px){.home-category-grid .home-category-image{height:185px}.home-category-grid .home-category-copy{min-height:150px}}
+
 </style>
   
   
@@ -809,10 +819,10 @@ body::after {
 </section>
 <section class="section" id="actualites"><div class="wrap"><div class="section-head"><div><div class="kicker">À lire maintenant</div><h2>Dernières publications</h2></div><input class="search" id="searchInput" type="search" placeholder="Rechercher un article…" aria-label="Rechercher un article">  <div class="search-filters">   <select id="categoryFilter" aria-label="Filtrer par catégorie">     <option value="">Toutes les catégories</option>     <option value="actualités">Actualités</option>     <option value="tests">Tests</option>     <option value="guide">Guides</option>     <option value="carte">Cartes</option>   </select>    <select id="universeFilter" aria-label="Filtrer par univers">     <option value="">Tous les univers</option>     <option value="playstation">PlayStation</option>     <option value="xbox">Xbox</option>     <option value="nintendo">Nintendo</option>     <option value="pc">PC Gaming</option>     <option value="gta vi">GTA VI</option>   </select> </div> </div> <p class="results-count" id="resultsCount" aria-live="polite"></p> <div class="cards" id="articleCards"></div><p class="empty" id="emptyState">Les premières publications arrivent bientôt.</p></div></section>
 <section class="section home-categories" id="rubriques"><div class="wrap"><div class="section-head"><div><div class="kicker">Explorez le média</div><h2>Choisissez votre univers</h2></div><p>Retrouvez chaque contenu dans sa rubrique dédiée.</p></div><div class="home-category-grid">
-<a href="actualites.html"><span>01 / À LA UNE</span><strong>Actualités</strong><small>Les dernières infos du jeu vidéo</small><b>Explorer ↗</b></a>
-<a href="/pixel-francophone/guides.html"><span>02 / PROGRESSER</span><strong>Guides & astuces</strong><small>Conseils, tutoriels et dossiers pratiques</small><b>Explorer ↗</b></a>
-<a href="/pixel-francophone/cartes.html"><span>03 / EXPLORER</span><strong>Cartes</strong><small>Atlas et repères pour vos aventures</small><b>Explorer ↗</b></a>
-<a href="/pixel-francophone/personnages.html"><span>04 / EN savoir PLUS</span><strong>Personnages</strong><small>Portraits et fiches des protagonistes</small><b>Explorer ↗</b></a>
+<a href="actualites.html"><img class="home-category-image" src="https://www.rockstargames.com/VI/_next/static/static/media/Jason_and_Lucia_Robbery_landscape.09c8a~do21h4p.jpg?akim=1&amp;imdensity=1&amp;imwidth=1200" alt="Jason et Lucia dans une scène d'action de GTA VI" loading="eager" referrerpolicy="no-referrer"><div class="home-category-copy"><span>01 / À LA UNE</span><strong>Actualités</strong><small>Les dernières infos du jeu vidéo</small><b>Explorer ↗</b></div></a>
+<a href="/pixel-francophone/guides.html"><img class="home-category-image" src="https://www.rockstargames.com/VI/_next/static/media/Cal_Hampton_01.0xlil231_osh4.jpg?akim=1&amp;imdensity=1&amp;imwidth=1200" alt="Cal Hampton dans GTA VI, illustration de la rubrique guides" loading="eager" referrerpolicy="no-referrer"><div class="home-category-copy"><span>02 / PROGRESSER</span><strong>Guides & astuces</strong><small>Conseils, tutoriels et dossiers pratiques</small><b>Explorer ↗</b></div></a>
+<a href="/pixel-francophone/cartes.html"><img class="home-category-image" src="./assets/leonida-pixel-map.svg" alt="Carte illustrée de Leonida" loading="eager"><div class="home-category-copy"><span>03 / EXPLORER</span><strong>Cartes</strong><small>Atlas et repères pour vos aventures</small><b>Explorer ↗</b></div></a>
+<a href="/pixel-francophone/personnages.html"><img class="home-category-image" src="https://www.rockstargames.com/VI/_next/static/media/Boobie_Ike_01.0-wji2pg5anfs.jpg?akim=1&amp;imdensity=1&amp;imwidth=1200" alt="Boobie Ike, personnage de GTA VI" loading="eager" referrerpolicy="no-referrer"><div class="home-category-copy"><span>04 / EN SAVOIR PLUS</span><strong>Personnages</strong><small>Portraits et fiches des protagonistes</small><b>Explorer ↗</b></div></a>
 </div></div></section>
 <section class="section" id="apropos"><div class="wrap about"><div><div class="kicker">PIXEL FRANCOPHONE</div><h2>Le gaming, autrement.</h2><p>Un média indépendant francophone dédié aux jeux vidéo : des informations vérifiées, des analyses accessibles et une passion commune. Nous commençons avec GTA VI avant d'élargir notre couverture à tous les univers gaming.</p></div><a class="btn primary" href="apropos.html">Découvrir le média ↗</a></div></section></main></main>
 <footer><div class="wrap foot"><div><strong>PIXEL FRANCOPHONE</strong><br>Le média gaming francophone.</div><div><a href="apropos.html">À propos</a> · <a href="/pixel-francophone/guides.html">Guides</a> · <a href="/pixel-francophone/mentions-legales.html">Mentions légales & crédits</a> · <a href="mailto:contact@pixel-francophone.example">Contact à configurer</a></div><div>© <span id="year"></span> PIXEL FRANCOPHONE<br>Indépendant · Non affilié à Rockstar Games.</div></div></footer>
