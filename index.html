@@ -343,12 +343,9 @@ const selectedUniverse = universeFilter.value.toLocaleLowerCase('fr');
 
     const matchesSearch = text.includes(q);
 
-    const category = (a.category || '').toLocaleLowerCase('fr');
-    const matchesCategory =
-      !selectedCategory ||
-      (selectedCategory === 'guide'
-        ? category.includes('guide')
-        : category.includes(selectedCategory));
+const type = (a.type || '').toLocaleLowerCase('fr');
+const matchesCategory =
+  !selectedCategory || type === selectedCategory;
     const universe = (a.universe || 'gta vi').toLocaleLowerCase('fr');
     const matchesUniverse =
       !selectedUniverse || universe.includes(selectedUniverse);
