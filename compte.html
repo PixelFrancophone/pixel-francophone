@@ -262,6 +262,12 @@ document.getElementById('member-date').textContent =
     : 'Non disponible';
 
 document.getElementById('profile-pseudo').value = pseudo;
+  const avatar = document.getElementById('member-avatar');
+
+avatar.src =
+  user.user_metadata?.avatar_url ||
+  user.user_metadata?.picture ||
+  '';
 }
 
 document.getElementById('google-login').addEventListener('click', async () => {
@@ -355,6 +361,64 @@ document.getElementById('save-profile').addEventListener('click', async () => {
 
   renderMember(data.user);
   showMessage('Ton pseudo a bien été modifié !');
+});
+
+// PIXEL — Importation de la photo de profil
+document.getElementById('avatar-upload').addEventListener('change', async (event) => {
+  const file = event.target.files[0];
+  const avatarMessage = document.getElementById('avatar-message');
+
+  if (!file) return;
+
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+    avatarMessage.textContent = 'Format non accepté. Choisis JPG, PNG ou WEBP.';
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    avatarMessage.textContent = 'Ta photo ne doit pas dépasser 5 Mo.';
+    return;
+  }
+
+  avatarMessage.textContent = 'Envoi de ta photo en cours...';
+
+  const { data: { user }, error: userError } = await supabase.auth.getUser();
+
+  if (userError || !user) {
+    avatarMessage.textContent = 'Connecte-toi pour importer une photo.';
+    return;
+  }
+
+  const extension = file.type.split('/')[1].replace('jpeg', 'jpg');
+  const filePath = user.id + '/' + Date.now() + '.' + extension;
+
+  const { error: uploadError } = await supabase.storage
+    .from('avatars')
+    .upload(filePath, file, {
+      contentType: file.type,
+      cacheControl: '3600'
+    });
+
+  if (uploadError) {
+    avatarMessage.textContent = 'Erreur pendant l’envoi de la photo.';
+    return;
+  }
+
+  const { data: publicData } = supabase.storage
+    .from('avatars')
+    .getPublicUrl(filePath);
+
+  const { error: updateError } = await supabase.auth.updateUser({
+    data: { avatar_url: publicData.publicUrl }
+  });
+
+  if (updateError) {
+    avatarMessage.textContent = 'Photo envoyée, mais profil non actualisé.';
+    return;
+  }
+
+  document.getElementById('member-avatar').src = publicData.publicUrl;
+  avatarMessage.textContent = 'Ta photo de profil a bien été enregistrée !';
 });
 
 document.getElementById('logout-button').addEventListener('click', async () => {
