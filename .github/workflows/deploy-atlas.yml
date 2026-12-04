@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout PixelFrancophone
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Prepare website files
         run: |
@@ -30,19 +30,19 @@ jobs:
           tar --exclude='./.git' --exclude='./.github' --exclude='./_site' -cf - . | tar -xf - -C _site
 
       - name: Checkout Leonida Atlas
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: lmdatech/gta6-leonida-atlas
           ref: main
           path: atlas-source
 
       - name: Set up pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v5
         with:
           version: 10.6.5
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22.13.1
           cache: pnpm
@@ -70,10 +70,10 @@ jobs:
           find _site/atlas -maxdepth 2 -type f | head -40
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
