@@ -33,7 +33,7 @@ body.light .filters button,body.light .legend-actions button,body.light .detail 
 body.light .detail{background:#f5edff}
 @media(max-width:800px){.legend-grid{grid-template-columns:1fr 1fr}.legend{margin-top:12px}}
 </style></head><body>
-<header class="top"><div class="brand">PIXEL <em>FRANCOPHONE</em> · CARTOGRAPHIE</div><a href="cartes.html">← Retour aux cartes</a></header>
+<header class="top"><div class="brand">PIXEL <em>FRANCOPHONE</em> · CARTOGRAPHIE</div><div style="display:flex;gap:14px;align-items:center"><a href="compte.html">Espace membre</a><a href="cartes.html">← Retour aux cartes</a></div></header>
 <div class="shell"><div class="mapwrap"><div id="map" role="application" aria-label="Carte interactive de Leonida"></div></div>
 <aside class="side"><a class="back" href="cartes.html">← Rubrique Cartes</a><h1>Leonida, à explorer</h1><p class="muted">Notre carte intégrée : déplacez-vous, zoomez, recherchez un lieu et sélectionnez un résultat pour afficher son emplacement.</p>
 <input id="search" class="search" type="search" placeholder="Rechercher un lieu, quartier, activité…">
@@ -47,7 +47,7 @@ body.light .detail{background:#f5edff}
   <label class="legend-option"><input type="checkbox" data-category="weapon" checked><i class="legend-dot" style="background:#ef4444"></i> Armes <span id="legend-weapon">(0)</span></label>
  </div>
  <div class="legend-actions"><button type="button" id="showAllCategories">Tout afficher</button><button type="button" id="hideAllCategories">Tout masquer</button><button type="button" id="favoritesOnly" aria-pressed="false">★ Favoris</button><button type="button" id="historyOnly" aria-pressed="false">◷ Récents</button><select id="rarityFilter" aria-label="Filtrer par rareté" style="border:1px solid var(--line);border-radius:8px;background:#222641;color:#eee8ff;padding:7px;font:11px Inter"><option value="all">Toutes raretés</option><option value="common">Commun</option><option value="uncommon">Peu commun</option><option value="rare">Rare</option><option value="epic">Épique</option><option value="legendary">Légendaire</option></select><button type="button" id="clearMapProgress">Réinitialiser le suivi</button></div>
- <div class="global-progress" id="mapProgress">Progression : 0 / 0 repère(s) validé(s)</div>
+ <div class="global-progress" id="mapProgress">Progression : 0 / 0 repère(s) validé(s)</div><div class="status" id="cloudSyncStatus" role="status" aria-live="polite">Vérification du compte…</div>
 </section>
 <section class="detail" id="markerDetail" aria-live="polite">
  <div class="detail-head"><h2 id="detailTitle">Détail du repère</h2><button type="button" id="closeDetail">Fermer</button></div>
@@ -67,7 +67,89 @@ body.light .detail{background:#f5edff}
 <div class="notice"><strong>Sources & crédits</strong><br>Fond cartographique et données de lieux : Open GTA 6 Map, fbritoferreira et contributeurs, licence CC BY 4.0. Données chargées depuis leur dépôt public ; cette carte et son interface sont adaptées par Pixel Francophone. <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Voir la source et la licence</a>.<br><br>Projet communautaire non affilié à Rockstar Games. Les positions et descriptions proviennent de contributions communautaires et peuvent être approximatives ou évoluer.</div>
 </aside></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const supabase = createClient(
+  'https://gucodzwgpwkpdjggmqlx.supabase.co',
+  'sb_publishable_ghnFjAbQiBCD7WHjUJe72Q_xJ7mWRn0'
+);
+let mapUser = null;
+let cloudSyncReady = false;
+let cloudSaveTimer = null;
+let cloudSyncMessage = 'Progression enregistrée sur cet appareil.';
+const localMapKeys = {
+  progress: 'pfLeonidaProgress',
+  favorites: 'pfLeonidaFavorites',
+  weapons: 'pfMapWeapons',
+  waink: 'pfMapWaink'
+};
+function readLocalMapState() {
+  const read = key => { try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (_) { return {}; } };
+  return {
+    progress: read(localMapKeys.progress),
+    favorites: read(localMapKeys.favorites),
+    weapons: read(localMapKeys.weapons),
+    waink: read(localMapKeys.waink)
+  };
+}
+function writeLocalMapState(state) {
+  Object.keys(localMapKeys).forEach(key => {
+    try { localStorage.setItem(localMapKeys[key], JSON.stringify(state[key] || {})); } catch (_) {}
+  });
+}
+function setCloudMessage(message) {
+  cloudSyncMessage = message;
+  const node = document.getElementById('cloudSyncStatus');
+  if (node) node.textContent = message;
+}
+async function saveCloudMapState() {
+  if (!mapUser || !cloudSyncReady) return;
+  const state = readLocalMapState();
+  setCloudMessage('Synchronisation de ta progression…');
+  const { error } = await supabase.from('leonida_user_state').upsert({
+    user_id: mapUser.id,
+    progress: state.progress,
+    favorites: state.favorites,
+    weapons: state.weapons,
+    waink: state.waink,
+    updated_at: new Date().toISOString()
+  }, { onConflict: 'user_id' });
+  if (error) {
+    console.warn('Pixel Francophone — synchronisation Leonida:', error);
+    setCloudMessage('Synchronisation indisponible : tes données restent enregistrées sur cet appareil. Vérifie la configuration Supabase.');
+    return;
+  }
+  setCloudMessage('Progression synchronisée avec ton compte PIXEL.');
+}
+function scheduleCloudMapSave() {
+  if (!mapUser || !cloudSyncReady) return;
+  clearTimeout(cloudSaveTimer);
+  cloudSaveTimer = setTimeout(saveCloudMapState, 500);
+}
+const { data: sessionResult } = await supabase.auth.getSession();
+mapUser = sessionResult.session?.user || null;
+if (mapUser) {
+  const { data: cloudState, error } = await supabase
+    .from('leonida_user_state')
+    .select('progress, favorites, weapons, waink')
+    .eq('user_id', mapUser.id)
+    .maybeSingle();
+  if (error) {
+    console.warn('Pixel Francophone — lecture de la sauvegarde Leonida:', error);
+    setCloudMessage('Compte connecté, mais la sauvegarde cloud n’est pas encore configurée. Tes données restent locales.');
+  } else if (cloudState) {
+    writeLocalMapState(cloudState);
+    cloudSyncReady = true;
+    setCloudMessage('Progression de ton compte chargée.');
+  } else {
+    cloudSyncReady = true;
+    await saveCloudMapState();
+  }
+} else {
+  setCloudMessage('Connecte-toi pour synchroniser ta progression sur plusieurs appareils.');
+}
+
 (()=>{const $=id=>document.getElementById(id);const BASE='https://fbritoferreira.github.io/gta6';const map=L.map('map',{crs:L.CRS.Simple,minZoom:0,maxZoom:7,zoomSnap:.25,zoomDelta:.5,preferCanvas:true});const bounds=[[-1024,0],[0,1024]];
 const tiles=L.tileLayer(BASE+'/tiles/night/{z}/{z},{y},{x}.webp',{tileSize:256,minZoom:0,maxNativeZoom:5,maxZoom:7,noWrap:true,attribution:'Map data © Open GTA 6 Map · CC BY 4.0'}).addTo(map);tiles.on('tileerror',()=>{$('status').textContent='Le fond de carte rencontre un problème de chargement ; les repères restent disponibles.'});tiles.on('load',()=>{$('status').textContent='Fond de carte chargé · chargement des lieux…'});map.fitBounds(bounds);map.setMaxBounds(bounds.pad(0.08));
 const layer=L.layerGroup().addTo(map);let records=[],filtered=[],active='all';const clean=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -80,7 +162,7 @@ let selectedRecord=null;let favoritesFilter=false;let historyFilter=false;let re
 const categoryLabel={place:'Lieu',activity:'Activité',service:'Service',collectible:'Collectible',weapon:'Arme'};
 const categoryColor={place:'#2389ff',activity:'#20bd78',service:'#ff9d32',collectible:'#a855f7',weapon:'#ef4444'};
 function categoryOf(x){const raw=String(x.kind||x.type||x.category||'').toLowerCase();if(/weapon|arme/.test(raw))return 'weapon';return kindOf(x)}
-function persistMapState(){try{localStorage.setItem('pfLeonidaProgress',JSON.stringify(mapProgress));localStorage.setItem('pfLeonidaFavorites',JSON.stringify(mapFavorites))}catch(e){$('status').textContent='Stockage local indisponible : la progression ne pourra pas être conservée.'}}
+function persistMapState(){try{localStorage.setItem('pfLeonidaProgress',JSON.stringify(mapProgress));localStorage.setItem('pfLeonidaFavorites',JSON.stringify(mapFavorites));scheduleCloudMapSave()}catch(e){$('status').textContent='Stockage local indisponible : la progression ne pourra pas être conservée.'}}
 function refreshMapProgress(){const valid=records.filter(x=>Number.isFinite(+x.x)&&Number.isFinite(+x.y));const done=valid.filter(x=>mapProgress[x.id||x.name||titleOf(x)]==='obtained').length;$('mapProgress').textContent='Progression : '+done+' / '+valid.length+' repère(s) obtenu(s) · '+(valid.length?Math.round(done/valid.length*100):0)+' %';for(const cat of Object.keys(categoryLabel)){const count=valid.filter(x=>categoryOf(x)===cat).length;const el=$('legend-'+cat);if(el)el.textContent='('+count+')'}}
 function showRecord(x){selectedRecord=x;const historyKey=x.id||x.name||titleOf(x);recentHistory=[historyKey,...recentHistory.filter(k=>k!==historyKey)].slice(0,30);try{localStorage.setItem('pfLeonidaHistory',JSON.stringify(recentHistory))}catch(e){}$('markerDetail').classList.add('open');$('detailTitle').textContent=titleOf(x);$('detailBody').textContent=[categoryLabel[categoryOf(x)]||'Repère',x.district||x.area||x.location||'Leonida',x.description||x.details||'Aucune description supplémentaire fournie.',x.rarity?'Rareté : '+x.rarity:'',x.reward?'Récompense : '+x.reward:''].filter(Boolean).join(' · ');const key=x.id||x.name||titleOf(x);$('detailObtained').setAttribute('aria-pressed',String(mapProgress[key]==='obtained'));$('detailToFind').setAttribute('aria-pressed',String(mapProgress[key]!=='obtained'));$('detailFavorite').setAttribute('aria-pressed',String(!!mapFavorites[key]));}
 function render(){const q=$('search').value.trim().toLocaleLowerCase('fr');filtered=records.filter(x=>visibleCategories.has(categoryOf(x))&&(active==='all'||categoryOf(x)===active)&&(!favoritesFilter||!!mapFavorites[x.id||x.name||titleOf(x)])&&(!historyFilter||recentHistory.includes(x.id||x.name||titleOf(x)))&&($('rarityFilter').value==='all'||String(x.rarity||'').toLowerCase()===$('rarityFilter').value)&&(!q||[x.name,x.type,x.kind,x.category,x.district,x.area,x.description,x.location].join(' ').toLocaleLowerCase('fr').includes(q)));layer.clearLayers();const shown=filtered.slice(0,2000);for(const x of shown){if(!Number.isFinite(+x.x)||!Number.isFinite(+x.y))continue;const cat=categoryOf(x);const key=x.id||x.name||titleOf(x);const marker=L.circleMarker([-Number(x.y),Number(x.x)],{radius:mapProgress[key]==='obtained'?7:5,weight:1,color:'#fff',fillColor:categoryColor[cat]||'#2389ff',fillOpacity:.96});marker.bindPopup('<strong>'+clean(titleOf(x))+'</strong><br>'+clean(categoryLabel[cat]||'Repère')+' · '+clean(x.district||x.area||x.type||x.kind||'Leonida')+(x.description?'<p>'+clean(x.description).slice(0,260)+'</p>':''));marker.on('click',()=>showRecord(x));marker.addTo(layer);x._marker=marker}
@@ -117,7 +199,7 @@ const weapons=[
 const waink=[
 ["anti-sugar","Anti Sugar Residence","Ambrosia"],["dino-golf","Dino Golf","Ambrosia"],["old-goliath","Old Goliath","Ambrosia"],["spaceship-house","Spaceship House","Ambrosia"],["halloween-house","Halloween House","Capri"],["grand-turkey","The Grand Turkey of Capri","Capri"],["aqua-stadium","Aqua Stadium","Gloriana Key"],["mermaid-display","Mermaid Display","Gloriana Key"],["badger-tower","Badger R&D Tower","Key Lento"],["christmas-house","Christmas House","Key Lento"],["fatal-incursion","Fatal Incursion Plaque","Key Lento"],["grassrivers-visitor","Grassrivers Visitor Center Statue","Key Lento"],["plunge-masters","Plunge Masters Deep Sea Chalet","Key Lento"],["waink-qr","QR Code","Key Lento"],["wonder-whale","The Wonder Whale","Key Lento"]
 ];
-function setupChecklist(items,listId,countId,barId,storageKey,verb){let saved={};try{saved=JSON.parse(localStorage.getItem(storageKey)||"{}")||{}}catch(e){}const list=document.getElementById(listId);let filter="all";const filterBox=document.getElementById(listId==="weaponList"?"weaponFilters":"wainkFilters");function draw(){const q=$("search").value.trim().toLocaleLowerCase("fr");const shown=items.filter(x=>(filter==="all"||(listId==="weaponList"?x[5]===filter:x[2]===filter))&&(x[1]+" "+x[2]+" "+(x[3]||"")).toLocaleLowerCase("fr").includes(q));list.innerHTML=shown.map(x=>'<article class="collect-card"><strong>'+clean(x[1])+'</strong><small>'+clean(x[2])+(listId==='weaponList'?' · '+(x[5]==='melee'?'Corps à corps':'À distance'):'')+'</small>'+(x[3]?'<p>'+clean(x[3])+'</p>':'')+'<label><input type="checkbox" data-id="'+clean(x[0])+'" '+(saved[x[0]]?'checked':'')+'> '+verb+'</label></article>').join("")||'<p class="muted">'+(listId==='weaponList'&&filter==='unlockable'?'Aucune arme à débloquer confirmée dans la liste actuelle.':listId==='weaponList'&&filter==='equipment'?'Aucun équipement ou accessoire recensé dans la liste actuelle.':'Aucun résultat.')+'</p>';list.querySelectorAll("input").forEach(box=>box.addEventListener("change",()=>{saved[box.dataset.id]=box.checked;try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch(e){}progress()}));progress()}function progress(){const n=items.filter(x=>saved[x[0]]).length;document.getElementById(countId).textContent=n+" / "+items.length;document.getElementById(barId).style.width=(n/items.length*100)+"%"}draw();filterBox.addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;filter=b.dataset.filter;filterBox.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));draw()});return draw}
+function setupChecklist(items,listId,countId,barId,storageKey,verb){let saved={};try{saved=JSON.parse(localStorage.getItem(storageKey)||"{}")||{}}catch(e){}const list=document.getElementById(listId);let filter="all";const filterBox=document.getElementById(listId==="weaponList"?"weaponFilters":"wainkFilters");function draw(){const q=$("search").value.trim().toLocaleLowerCase("fr");const shown=items.filter(x=>(filter==="all"||(listId==="weaponList"?x[5]===filter:x[2]===filter))&&(x[1]+" "+x[2]+" "+(x[3]||"")).toLocaleLowerCase("fr").includes(q));list.innerHTML=shown.map(x=>'<article class="collect-card"><strong>'+clean(x[1])+'</strong><small>'+clean(x[2])+(listId==='weaponList'?' · '+(x[5]==='melee'?'Corps à corps':'À distance'):'')+'</small>'+(x[3]?'<p>'+clean(x[3])+'</p>':'')+'<label><input type="checkbox" data-id="'+clean(x[0])+'" '+(saved[x[0]]?'checked':'')+'> '+verb+'</label></article>').join("")||'<p class="muted">'+(listId==='weaponList'&&filter==='unlockable'?'Aucune arme à débloquer confirmée dans la liste actuelle.':listId==='weaponList'&&filter==='equipment'?'Aucun équipement ou accessoire recensé dans la liste actuelle.':'Aucun résultat.')+'</p>';list.querySelectorAll("input").forEach(box=>box.addEventListener("change",()=>{saved[box.dataset.id]=box.checked;try{localStorage.setItem(storageKey,JSON.stringify(saved));scheduleCloudMapSave()}catch(e){}progress()}));progress()}function progress(){const n=items.filter(x=>saved[x[0]]).length;document.getElementById(countId).textContent=n+" / "+items.length;document.getElementById(barId).style.width=(n/items.length*100)+"%"}draw();filterBox.addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;filter=b.dataset.filter;filterBox.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));draw()});return draw}
 const renderWeapons=setupChecklist(weapons,"weaponList","weaponCount","weaponBar","pfMapWeapons","Trouvée en jeu");
 const renderWaink=setupChecklist(waink,"wainkList","wainkCount","wainkBar","pfMapWaink","Scanné en jeu");
 $("search").addEventListener("input",()=>{renderWeapons();renderWaink()});
