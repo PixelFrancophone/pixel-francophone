@@ -758,12 +758,23 @@ body::after {
 .guides-footnote{font-size:11px;color:#898191;margin-top:18px;line-height:1.6}
 @media(max-width:850px){.guides-tips-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.guides-hub{padding-top:48px;padding-bottom:54px}.guides-feature{padding:24px 21px}.guides-feature-mark{font-size:100px;padding:0}.guides-tips-grid{grid-template-columns:1fr}.guide-tip{min-height:0}}
+
+/* Accueil épuré : les rubriques vivent sur leurs propres pages */
+.home-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.home-category-grid a{display:flex;flex-direction:column;gap:12px;min-height:205px;padding:22px;border:1px solid #e8def2;border-radius:16px;background:linear-gradient(145deg,#fff,#faf7ff);box-shadow:0 10px 28px #24123809;transition:.2s;text-decoration:none}
+.home-category-grid a:hover{transform:translateY(-4px);border-color:#b985ff;box-shadow:0 16px 34px #922bff18}
+.home-category-grid span{font:800 10px Rajdhani,sans-serif;letter-spacing:1.6px;color:#922bff}
+.home-category-grid strong{font:700 25px Rajdhani,sans-serif;color:#21152c}
+.home-category-grid small{font-size:13px;line-height:1.5;color:#716879}
+.home-category-grid b{margin-top:auto;color:#8424c7;font-size:13px}
+@media(max-width:900px){.home-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.home-category-grid{grid-template-columns:1fr}.home-category-grid a{min-height:160px}}
 </style>
   
   
   
 </head>
-<body><div class="topline"></div><header><div class="wrap nav"><a class="brand" href="index.html" aria-label="PIXEL FRANCOPHONE, accueil"><img src="./assets/pixel-logo-final.svg" alt="PIXEL FRANCOPHONE"></a><nav class="links" id="navLinks"><a href="#actualites">Actualités</a><a href="#guides">Guides</a><a href="#cartes">Cartes</a><a href="#personnages">Personnages</a><a href="#apropos">À propos</a><a href="compte.html">Espace membre</a></nav><a class="nav-cta" id="accountButton" href="compte.html">Se connecter / Créer un compte</a><button class="menu" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">☰</button></div></header>
+<body><div class="topline"></div><header><div class="wrap nav"><a class="brand" href="index.html" aria-label="PIXEL FRANCOPHONE, accueil"><img src="./assets/pixel-logo-final.svg" alt="PIXEL FRANCOPHONE"></a><nav class="links" id="navLinks"><a href="index.html">Accueil</a><a href="actualites.html">Actualités</a><a href="guides.html">Guides</a><a href="cartes.html">Cartes</a><a href="personnages.html">Personnages</a><a href="apropos.html">À propos</a><a href="compte.html">Espace membre</a></nav><a class="nav-cta" id="accountButton" href="compte.html">Se connecter / Créer un compte</a><button class="menu" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">☰</button></div></header>
 <main><section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Jeux vidéo · Actualités · Passion</div><h1>PIXEL<br><span>FRANCOPHONE</span></h1><p>L'actualité gaming, tout simplement. Actualités, tests, guides et analyses pour tous les passionnés de jeux vidéo.</p><div class="hero-actions"><a class="btn primary" href="#actualites">Découvrir nos actualités ↗</a></div><div class="hero-note">UN MÉDIA INDÉPENDANT · 100 % PASSION GAMING</div></div><div class="controller-stage"><img src="./assets/Jason_and_Lucia_01_With_Logos_landscape.jpg" alt="Jason et Lucia devant une voiture dans une scène d’action de GTA VI" loading="eager"><span class="stage-label">VICE CITY · LEONIDA</span></div></div></section>
 
 <section class="wrap quick" aria-label="Rubriques">
@@ -794,136 +805,14 @@ body::after {
   </a>
 </section>
 <section class="section" id="actualites"><div class="wrap"><div class="section-head"><div><div class="kicker">À lire maintenant</div><h2>Dernières publications</h2></div><input class="search" id="searchInput" type="search" placeholder="Rechercher un article…" aria-label="Rechercher un article">  <div class="search-filters">   <select id="categoryFilter" aria-label="Filtrer par catégorie">     <option value="">Toutes les catégories</option>     <option value="actualités">Actualités</option>     <option value="tests">Tests</option>     <option value="guide">Guides</option>     <option value="carte">Cartes</option>   </select>    <select id="universeFilter" aria-label="Filtrer par univers">     <option value="">Tous les univers</option>     <option value="playstation">PlayStation</option>     <option value="xbox">Xbox</option>     <option value="nintendo">Nintendo</option>     <option value="pc">PC Gaming</option>     <option value="gta vi">GTA VI</option>   </select> </div> </div> <p class="results-count" id="resultsCount" aria-live="polite"></p> <div class="cards" id="articleCards"></div><p class="empty" id="emptyState">Les premières publications arrivent bientôt.</p></div></section>
-<section class="section guides-hub" id="guides"><div class="wrap">
- <div class="section-head"><div><div class="kicker">Pour progresser et découvrir</div><h2>Guides & astuces</h2></div><p>Les bons réflexes pour profiter de Leonida, éviter les pièges et préparer vos prochaines missions.</p></div>
- <div class="guides-feature"><div><span class="guides-eyebrow">DOSSIER DU MOMENT · GTA VI</span><h3>Bien débuter à Leonida</h3><p>Une sélection de conseils sans révéler l’intrigue. Les mécaniques et menus peuvent varier selon les mises à jour : vérifiez les indications en jeu.</p><a class="guides-main-link" href="https://www.redbull.com/fr-fr/gta-6-conseils-debuter" target="_blank" rel="noopener noreferrer">Lire le guide débutant ↗</a></div><div class="guides-feature-mark" aria-hidden="true">VI</div></div>
- <div class="guides-tips-grid">
-  <article class="guide-tip"><span class="guide-tip-icon">＄</span><span class="guide-tip-tag">ARGENT</span><h3>Mettez votre argent à l’abri</h3><p>Déposez régulièrement vos liquidités à la banque ou au distributeur plutôt que de garder tout votre butin sur vous.</p><a href="https://www.xboxygen.com/News/gta-6-16-astuces-indispensables-temps-argent-voitures-voyage" target="_blank" rel="noopener noreferrer">Voir les conseils argent ↗</a></article>
-  <article class="guide-tip"><span class="guide-tip-icon">▣</span><span class="guide-tip-tag">SAUVEGARDE</span><h3>Multipliez les sauvegardes</h3><p>Créez des sauvegardes manuelles à différents moments importants. C’est une précaution utile avant une mission ou une longue session d’exploration.</p><a href="https://www.gta6walk.com/fr/guides/astuces-debutant-conseils/" target="_blank" rel="noopener noreferrer">Voir les astuces débutant ↗</a></article>
-  <article class="guide-tip"><span class="guide-tip-icon">🚘</span><span class="guide-tip-tag">VÉHICULES</span><h3>Gardez vos véhicules préférés</h3><p>Repérez les garages et les options d’enregistrement pour retrouver plus facilement vos véhicules personnalisés.</p><a href="https://www.xboxygen.com/News/gta-6-16-astuces-indispensables-temps-argent-voitures-voyage" target="_blank" rel="noopener noreferrer">Conseils véhicules ↗</a></article>
-  <article class="guide-tip"><span class="guide-tip-icon">👕</span><span class="guide-tip-tag">DISCRÉTION</span><h3>Préparez une tenue de rechange</h3><p>Gardez des vêtements supplémentaires à portée de main : changer d’apparence et de véhicule fait partie des réflexes conseillés après une poursuite.</p><a href="https://www.redbull.com/fr-fr/gta-6-conseils-debuter" target="_blank" rel="noopener noreferrer">Conseils pour débuter ↗</a></article>
-  <article class="guide-tip"><span class="guide-tip-icon">⌖</span><span class="guide-tip-tag">EXPLORATION</span><h3>Consultez l’index de la carte</h3><p>Utilisez les catégories et la liste des objectifs pour repérer les activités disponibles, puis explorez les environs à votre rythme.</p><a href="https://www.jeuxvideo.com/news/2116091/gta-6-nos-5-meilleures-astuces-pour-profiter-de-la-carte-a-100.htm" target="_blank" rel="noopener noreferrer">Astuces pour explorer la carte ↗</a></article>
-  <article class="guide-tip"><span class="guide-tip-icon">⚙</span><span class="guide-tip-tag">CONFORT</span><h3>Adaptez les mini-jeux</h3><p>Si certaines manipulations vous gênent, vérifiez les options d’accessibilité et de gameplay : des réglages simplifiés peuvent rendre certaines activités plus confortables.</p><a href="https://www.gta6.fr/guide/astuces.html" target="_blank" rel="noopener noreferrer">Voir les réglages utiles ↗</a></article>
- </div>
- <div class="guides-footnote">Conseils compilés à partir de guides publiés après la sortie. Ils proviennent de sources tierces et peuvent évoluer avec les mises à jour du jeu.</div>
- </div></section>
-
-<section class="section gta-feature-section" id="cartes"><div class="wrap"><div class="section-head"><div><div class="kicker">La carte à la une</div><h2>Explorez Leonida · GTA VI</h2></div><p>Votre prochain terrain d’exploration.</p></div><p class="gta-atlas-intro">Vice City, ses quartiers, ses routes et les secrets de Leonida : préparez votre exploration grâce à la carte communautaire interactive.</p><div class="gta-atlas-shell" id="carte-gta6"><div class="gta-atlas-top"><span class="gta-atlas-status">Atlas communautaire interactif</span><span class="gta-atlas-community">✨ Créé par la communauté</span></div><div class="gta-atlas-visual"><div class="gta-atlas-copy"><span class="gta-atlas-overline">GTA VI · LEONIDA</span><h3>Leonida n’attend que vous.</h3><p>Parcourez la carte, repérez les lieux emblématiques et découvrez les points d’intérêt partagés par la communauté.</p><a class="gta-atlas-cta" href="/pixel-francophone/atlas/">Explorer la carte interactive <span aria-hidden="true">↗</span></a><span class="gta-atlas-hint">S’ouvre directement sur PixelFrancophone</span></div><div class="gta-atlas-preview"><div class="gta-preview-label"><span>APERÇU DE LA CARTE</span><span>↗</span></div><svg class="gta-map-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-label="Carte illustrée de Leonida aux couleurs PixelFrancophone avec des icônes de points d’intérêt" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;min-height:0;display:block;z-index:0;">
-<title id="t">Leonida — carte illustrée PixelFrancophone</title><desc id="d">Carte stylisée de Leonida sur un fond de coucher de soleil tropical, avec une île principale mieux définie, Vice City, les Keys et des points d’intérêt.</desc>
-<defs>
- <linearGradient id="sky" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#f05bb9"/><stop offset=".38" stop-color="#713a91"/><stop offset=".72" stop-color="#172b55"/><stop offset="1" stop-color="#06172d"/></linearGradient>
- <radialGradient id="sun"><stop stop-color="#ffcf83" stop-opacity=".95"/><stop offset=".35" stop-color="#ff8d8a" stop-opacity=".48"/><stop offset="1" stop-color="#ff5ac8" stop-opacity="0"/></radialGradient>
- <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b4261"/><stop offset=".5" stop-color="#092b4d"/><stop offset="1" stop-color="#07182f"/></linearGradient>
- <linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a1a66b"/><stop offset=".38" stop-color="#557d68"/><stop offset=".72" stop-color="#315f61"/><stop offset="1" stop-color="#24475b"/></linearGradient>
- <linearGradient id="city" x2="1" y2="1"><stop stop-color="#ff9bdc"/><stop offset="1" stop-color="#873bff"/></linearGradient>
- <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M46 0H0V46" fill="none" stroke="#9cc9e6" stroke-opacity=".13"/></pattern>
- <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- <filter id="shadow"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#020713" flood-opacity=".65"/></filter>
-</defs>
-<!-- nouveau fond : ciel tropical et océan -->
-<rect width="1200" height="760" fill="url(#sky)"/><circle cx="330" cy="145" r="290" fill="url(#sun)"/>
-<path d="M0 245Q180 205 360 245T720 230T1200 240V760H0Z" fill="url(#sea)"/>
-<path d="M0 310Q200 280 390 315T780 300T1200 315M0 570Q220 535 430 575T850 555T1200 570" fill="none" stroke="#53c8d6" stroke-opacity=".17" stroke-width="3"/>
-<rect width="1200" height="760" fill="url(#grid)"/>
-<!-- silhouette de Leonida : péninsule allongée, côte atlantique et golfe découpés -->
-<g filter="url(#shadow)">
- <path d="M360 94
- C425 78 500 91 554 112
- C606 93 665 105 714 133
- C772 145 816 179 848 220
- C884 260 905 302 895 345
- C889 382 868 413 858 445
- C846 478 825 510 795 536
- C770 560 741 578 714 605
- C687 632 657 651 628 649
- C600 648 580 624 563 606
- C545 585 523 574 496 576
- C470 580 452 600 426 598
- C397 597 379 576 358 559
- C334 539 307 531 279 521
- C249 509 224 488 211 461
- C196 432 200 404 216 378
- C231 354 233 332 221 307
- C209 279 214 252 234 230
- C256 205 279 185 299 159
- C318 133 335 108 360 94Z"
- fill="url(#land)" stroke="#a3f1d5" stroke-width="5"/>
- <path d="M360 94C425 78 500 91 554 112C606 93 665 105 714 133C772 145 816 179 848 220C884 260 905 302 895 345C889 382 868 413 858 445" fill="none" stroke="#ffe0bd" stroke-opacity=".5" stroke-width="3"/>
-</g>
-<!-- zones naturelles -->
-<path d="M280 205Q410 135 535 190T760 202L817 286Q690 315 580 284T330 320Z" fill="#9acb85" opacity=".14"/>
-<path d="M245 390Q365 330 485 382T690 410L815 465Q710 540 590 500T350 530Z" fill="#e1cf85" opacity=".12"/>
-<!-- réseau routier organique -->
-<g fill="none" stroke-linecap="round">
- <path d="M280 280Q390 235 500 270T720 280Q795 295 850 340" stroke="#493f4a" stroke-width="15"/>
- <path d="M280 280Q390 235 500 270T720 280Q795 295 850 340" stroke="#ffe4bd" stroke-width="5"/>
- <path d="M245 405Q365 365 470 395T675 410Q770 405 855 365" stroke="#493f4a" stroke-width="14"/>
- <path d="M245 405Q365 365 470 395T675 410Q770 405 855 365" stroke="#fff0d0" stroke-width="4"/>
- <path d="M310 500Q405 445 510 475T690 510Q755 500 810 465" stroke="#493f4a" stroke-width="13"/>
- <path d="M310 500Q405 445 510 475T690 510Q755 500 810 465" stroke="#ffe4bd" stroke-width="4"/>
- <path d="M475 120Q460 230 510 330T570 570" stroke="#493f4a" stroke-width="12"/><path d="M475 120Q460 230 510 330T570 570" stroke="#fff0d0" stroke-width="4"/>
- <path d="M745 175Q700 270 735 360T690 555" stroke="#493f4a" stroke-width="10"/><path d="M745 175Q700 270 735 360T690 555" stroke="#fff0d0" stroke-width="3"/>
-</g>
-<!-- trame urbaine de Vice City -->
-<path d="M650 220L825 235 862 315 835 410 760 458 660 415 625 320Z" fill="url(#city)" opacity=".16" stroke="#ff8de1" stroke-width="3" stroke-dasharray="8 7"/>
-<g stroke="#ffb5eb" stroke-opacity=".65" stroke-width="2" fill="none"><path d="M665 245L835 270M645 285L850 310M640 330L845 350M660 375L830 395M690 225L675 425M735 225L730 445M780 230L785 440M820 245L825 415"/></g>
-<!-- Keys : archipel en chapelet, séparé du continent -->
-<g fill="url(#land)" stroke="#9debd1" stroke-width="4"><path d="M510 600Q545 580 580 595L608 620 590 642 545 646 510 625Z"/><path d="M610 625Q650 605 683 625L710 650 690 670 642 670 610 650Z"/><path d="M720 640Q755 620 785 640L806 660 790 678 748 680 720 660Z"/><path d="M830 620Q855 605 880 620L895 638 878 652 846 650Z"/></g>
-<!-- toponymes -->
-<g font-family="Arial,sans-serif" font-weight="800" letter-spacing="3" fill="#fff" paint-order="stroke" stroke="#122039" stroke-width="6">
- <text x="740" y="335" font-size="31" text-anchor="middle">VICE CITY</text>
- <text x="420" y="225" font-size="19" text-anchor="middle">GRASSRIVERS</text>
- <text x="330" y="450" font-size="20" text-anchor="middle">AMBROSIA</text>
- <text x="650" y="625" font-size="21" text-anchor="middle">LEONIDA KEYS</text>
-</g>
-<!-- points d'intérêt -->
-<g filter="url(#glow)">
- <g transform="translate(735 275)"><circle r="20" fill="#f000c8"/><path d="M0-12L4-3 14-3 6 4 9 14 0 8-9 14-6 4-14-3-4-3Z" fill="#fff"/></g>
- <g transform="translate(820 365)"><circle r="19" fill="#20c8ff"/><path d="M-11 5V-5H-5L0-10 5-5H11V5Z" fill="#08213a"/></g>
- <g transform="translate(515 390)"><circle r="19" fill="#ffb83d"/><path d="M-10 5L0-10 10 5Z" fill="#37203a"/></g>
- <g transform="translate(360 490)"><circle r="19" fill="#43e5a5"/><path d="M-9-8H9V9H-9Z" fill="#123d3b"/></g>
- <g transform="translate(635 520)"><circle r="19" fill="#a5ef4d"/><path d="M-9-9H9V9H-9Z" fill="none" stroke="#153c39" stroke-width="3"/><path d="M-9 0H9M0-9V9" stroke="#153c39" stroke-width="3"/></g>
- <g transform="translate(780 475)"><circle r="19" fill="#ff6d55"/><path d="M-10 4L0-10 10 4 0 10Z" fill="#421b38"/></g>
- <g transform="translate(445 320)"><circle r="18" fill="#28c9ff"/><path d="M-9-5H9V7H-9Z" fill="#10223c"/></g>
- <g transform="translate(865 430)"><circle r="19" fill="#d64cff"/><path d="M0-11C-9-11-11-3-7 3L0 12 7 3C11-3 9-11 0-11Z" fill="#29143b"/></g>
-</g>
-<!-- légende -->
-<g transform="translate(30 28)"><rect width="270" height="126" rx="14" fill="#100d20" fill-opacity=".92" stroke="#d64cff" stroke-width="2"/><text x="18" y="29" fill="#fff" font-family="Arial,sans-serif" font-size="13" font-weight="800" letter-spacing="2">POINTS D’INTÉRÊT</text><g font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#f7efff"><circle cx="24" cy="54" r="7" fill="#f000c8"/><text x="42" y="59">Lieux emblématiques</text><circle cx="24" cy="79" r="7" fill="#20c8ff"/><text x="42" y="84">Garages & véhicules</text><circle cx="24" cy="104" r="7" fill="#ffb83d"/><text x="42" y="109">Activités & commerces</text></g></g>
-<g transform="translate(875 680)"><rect width="285" height="48" rx="11" fill="#100d20" stroke="#ed35d4" stroke-width="2"/><circle cx="22" cy="24" r="6" fill="#52f2b1"/><text x="40" y="30" fill="#fff" font-family="Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="1.5">LEONIDA • À EXPLORER</text></g>
-<text x="30" y="730" fill="#f3d9ff" opacity=".85" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">PIXELFRANCOPHONE / ATLAS ILLUSTRÉ / FAN-MADE</text>
-</svg><a class="gta-preview-hitbox" href="/pixel-francophone/atlas/" aria-label="Découvrir la carte interactive de Leonida"></a><span class="gta-map-pin pin-vice">★ <b>VICE CITY</b></span><span class="gta-map-pin pin-garage">🚘 <b>GARAGES</b></span><span class="gta-map-pin pin-secret">✦ <b>SECRETS</b></span><span class="gta-map-pin pin-activity">⚑ <b>ACTIVITÉS</b></span><span class="gta-map-live"><i></i> CARTE À EXPLORER</span><a class="gta-preview-open" href="/pixel-francophone/atlas/" aria-label="Ouvrir la carte interactive">Explorer la carte ↗</a></div></div><div class="gta-atlas-bottom"><span>🧭 Recherche · Points d’intérêt · Exploration</span><a href="/pixel-francophone/mentions-legales.html">Crédits & mentions légales ↗</a></div><p class="gta-atlas-note">Carte non officielle réalisée par la communauté. Les positions sont indicatives et peuvent évoluer. Données cartographiques issues de GTADB / Map GTA contributors — CC BY 4.0. Code de Leonida Atlas sous licence AGPL-3.0.</p></div></div></section>
-
-<section class="section characters-section" id="personnages">
- <div class="wrap">
-  <div class="section-head"><div><div class="kicker">Le casting de Leonida</div><h2>Les personnages de GTA VI</h2></div><p>Les visages déjà dévoilés de Vice City et de Leonida.</p></div>
-  <p class="characters-intro">Découvrez les personnages présentés officiellement par Rockstar : leur histoire, leurs activités et leur place dans l’univers de GTA VI. La galerie sera enrichie au fil des révélations.</p>
-  <div class="characters-grid">
-   <article class="character-card"><a class="character-photo" href="https://www.rockstargames.com/VI/only-in-leonida/jason" target="_blank" rel="noopener noreferrer"><img src="https://www.rockstargames.com/VI/_next/static/media/Jason_Duval_01.07m377xeb6jhq.jpg?akim=1&imdensity=1&imwidth=1600" alt="Jason Duval et Lucia Caminos" loading="lazy"></a><div class="character-info"><span class="character-tag">Personnage principal</span><h3>Jason Duval</h3><p>Ancien militaire installé dans les Keys, Jason travaille pour des trafiquants locaux. Il espère une vie plus simple, mais sa rencontre avec Lucia pourrait tout bouleverser.</p><a href="https://www.rockstargames.com/VI/only-in-leonida/jason" target="_blank" rel="noopener noreferrer">Portrait officiel ↗</a></div></article>
-   <article class="character-card"><a class="character-photo" href="https://www.rockstargames.com/VI/only-in-leonida/lucia" target="_blank" rel="noopener noreferrer"><img src="https://www.rockstargames.com/VI/_next/static/media/Lucia_Caminos_01.0a7yqvewctkfp.jpg?akim=1&imdensity=1&imwidth=1600" alt="Lucia Caminos et Jason Duval" loading="lazy"></a><div class="character-info"><span class="character-tag">Personnage principal</span><h3>Lucia Caminos</h3><p>Fraîchement sortie du pénitencier de Leonida, Lucia veut offrir une vie meilleure à sa famille. Déterminée, elle compte prendre son destin en main.</p><a href="https://www.rockstargames.com/VI/only-in-leonida/lucia" target="_blank" rel="noopener noreferrer">Portrait officiel ↗</a></div></article>
-   <article class="character-card"><a class="character-photo" href="https://www.rockstargames.com/VI/only-in-leonida" target="_blank" rel="noopener noreferrer"><img src="https://www.rockstargames.com/VI/_next/static/media/Cal_Hampton_01.0xlil231_osh4.jpg?akim=1&imdensity=1&imwidth=1600" alt="Cal Hampton" loading="lazy"></a><div class="character-info"><span class="character-tag">Entourage de Jason</span><h3>Cal Hampton</h3><p>Ami de Jason et associé de Brian, Cal préfère rester chez lui à surveiller les communications des garde-côtes et à nourrir ses théories.</p><a href="https://www.rockstargames.com/VI/only-in-leonida" target="_blank" rel="noopener noreferrer">Présentation officielle ↗</a></div></article>
-   <article class="character-card"><a class="character-photo" href="https://www.rockstargames.com/VI/only-in-leonida" target="_blank" rel="noopener noreferrer"><img src="https://www.rockstargames.com/VI/_next/static/media/Boobie_Ike_01.0-wji2pg5anfs.jpg?akim=1&imdensity=1&imwidth=1600" alt="Boobie Ike" loading="lazy"></a><div class="character-info"><span class="character-tag">Homme d’affaires</span><h3>Boobie Ike</h3><p>Figure incontournable de Vice City, Boobie a bâti un empire mêlant immobilier, club et studio d’enregistrement. Il est associé à Dre’Quan dans Only Raw Records.</p><a href="https://www.rockstargames.com/VI/only-in-leonida" target="_blank" rel="noopener noreferrer">Présentation officielle ↗</a></div></article>
-   <article class="character-card"><a class="character-photo" href="https://www.rockstargames.com/VI/only-in-leonida" target="_blank" rel="noopener noreferrer"><img src="https://www.rockstargames.com/VI/_next/static/media/DreQuan_Priest_01.0_0~wi-ipdj35.jpg?akim=1&imdensity=1&imwidth=1600" alt="Dre’Quan Priest" loading="lazy"></a><div class="character-info"><span class="character-tag">Musique · Only Raw Records</span><h3>Dre’Quan Priest</h3><p>Ancien débrouillard des rues devenu entrepreneur musical, Dre’Quan veut s’imposer dans l’industrie musicale de Vice City et a signé les Real Dimez.</p><a href="https://www.rockstargames.com/VI/only-in-leonida" target="_blank" rel="noopener noreferrer">Présentation officielle ↗</a></div></article>
-   <article class="character-card"><a class="character-photo" href="https://www.rockstargames.com/VI/only-in-leonida" target="_blank" rel="noopener noreferrer"><img src="https://www.rockstargames.com/VI/_next/static/media/Real_Dimez_01.0djwwboo8-glx.jpg?akim=1&imdensity=1&imwidth=1600" alt="Bae-Luxe et Roxy, les Real Dimez" loading="lazy"></a><div class="character-info"><span class="character-tag">Duo musical</span><h3>Bae-Luxe & Roxy</h3><p>Amies depuis le lycée, les deux rappeuses forment Real Dimez. Elles ont transformé leur présence sur les réseaux et leurs morceaux viraux en carrière musicale.</p><a href="https://www.rockstargames.com/VI/only-in-leonida" target="_blank" rel="noopener noreferrer">Présentation officielle ↗</a></div></article>
-   <article class="character-card"><a class="character-photo" href="https://www.rockstargames.com/VI/only-in-leonida/raul" target="_blank" rel="noopener noreferrer"><img src="https://www.rockstargames.com/VI/_next/static/media/Raul_Bautista_01.0md1ii-yrn96r.jpg?akim=1&imdensity=1&imwidth=1600" alt="Raul Bautista" loading="lazy"></a><div class="character-info"><span class="character-tag">Braqueur expérimenté</span><h3>Raul Bautista</h3><p>Voleur de banques chevronné, Raul recherche des partenaires prêts à prendre des risques pour les gros coups. Son goût du danger fait monter les enjeux.</p><a href="https://www.rockstargames.com/VI/only-in-leonida/raul" target="_blank" rel="noopener noreferrer">Présentation officielle ↗</a></div></article>
-   <article class="character-card"><a class="character-photo" href="https://www.rockstargames.com/VI/only-in-leonida/brian" target="_blank" rel="noopener noreferrer"><img src="https://www.rockstargames.com/VI/_next/static/media/Brian_Heder_01.0r.ute88os9k-.jpg?akim=1&imdensity=1&imwidth=1600" alt="Brian Heder" loading="lazy"></a><div class="character-info"><span class="character-tag">Contrebande</span><h3>Brian Heder</h3><p>Ancien contrebandier des Keys, Brian fait toujours transiter des marchandises depuis son chantier naval. Il héberge Jason en échange de services.</p><a href="https://www.rockstargames.com/VI/only-in-leonida/brian" target="_blank" rel="noopener noreferrer">Présentation officielle ↗</a></div></article>
-  </div>
-  <div class="characters-extra">
-   <div class="characters-extra-head"><div><div class="kicker">Autour du casting principal</div><h3>Les autres visages de Leonida</h3></div><p>Personnages secondaires et figures citées dans les contenus officiels. Leur importance exacte dans l’histoire n’est pas toujours précisée.</p></div>
-   <div class="characters-extra-grid">
-    <article class="character-mini"><a class="character-mini-photo" href="https://gtatown.com/fr/media" target="_blank" rel="noopener noreferrer"><img src="https://media.gtaboom.com/media/images/07/3c/Brian-Heder-4.jpg" alt="Lori Heder aux côtés de Brian Heder et Jason Duval — capture officielle GTA VI" loading="lazy"></a><div><span class="character-tag">Entourage de Brian</span><h4>Lori Heder</h4><p>Troisième épouse de Brian. Elle participe à la vie du chantier naval dans les Keys.</p><a href="https://www.rockstargames.com/VI/only-in-leonida" target="_blank" rel="noopener noreferrer">Source Rockstar ↗</a></div></article>
-    <article class="character-mini"><a class="character-mini-photo" href="https://gtatown.com/fr/media" target="_blank" rel="noopener noreferrer"><img src="https://gtabites.b-cdn.net/images/characters/dwnply.jpg" alt="Illustration de DWNPLY — visuel non officiel" loading="lazy"></a><div><span class="character-tag">Rappeur local</span><h4>DWNPLY</h4><p>Rappeur de Leonida associé aux débuts de Real Dimez, avec qui le duo a connu un premier succès.</p><a href="https://www.rockstargames.com/VI/only-in-leonida" target="_blank" rel="noopener noreferrer">Source Rockstar ↗</a></div></article>
-    <article class="character-mini"><a class="character-mini-photo" href="https://www.gtavice.net/characters" target="_blank" rel="noopener noreferrer"><img src="https://www.gtavice.net/content/images/ultimate-edition-wyman-car-collection-01.jpg?etag=6a3e6ead" alt="Wyman dans son garage automobile — capture GTA VI" loading="lazy"></a><div><span class="character-tag">Collectionneur · édition spéciale</span><h4>Wyman</h4><p>Nom associé à la collection de véhicules de GTA VI. Son rôle précis dans le scénario reste à confirmer.</p><a href="https://www.rockstargames.com/VI" target="_blank" rel="noopener noreferrer">Site officiel GTA VI ↗</a></div></article>
-    <article class="character-mini"><a class="character-mini-photo" href="https://www.gtaboom.com/macca-the-gator-01df/" target="_blank" rel="noopener noreferrer"><img src="https://media.gtaboom.com/variants/1440/media/images/f2/46/macca-the-gator-goodtime-state-artwork-crop.jpg" alt="Macca the Gator — illustration officielle GTA VI" loading="lazy"></a><div><span class="character-tag">Personnage fictif dans le jeu</span><h4>Macca the Gator</h4><p>Personnage d’un programme télévisé fictif de Leonida, également présent dans les produits dérivés officiels.</p><a href="https://www.rockstargames.com/VI" target="_blank" rel="noopener noreferrer">Site officiel GTA VI ↗</a></div></article>
-   </div>
-  </div>
-  <p class="characters-credit">Captures officielles issues des médias Rockstar Games (images du jeu). © Rockstar Games. Portraits et informations : Rockstar Games. Galerie limitée aux personnages disposant actuellement d’une présentation officielle et d’un visuel dédié. <a href="https://www.rockstargames.com/VI/credits" target="_blank" rel="noopener noreferrer">Voir la distribution complète ↗</a></p>
- </div>
-</section>
-
-
-
-<section class="section" id="apropos"><div class="wrap about"><div><div class="kicker">PIXEL FRANCOPHONE</div><h2>Le gaming, autrement.</h2><p>Un média indépendant francophone dédié aux jeux vidéo : des informations vérifiées, des analyses accessibles et une passion commune. Nous commençons avec GTA VI avant d'élargir notre couverture à tous les univers gaming.</p></div><a class="btn primary" href="#actualites">Nous découvrir ↗</a></div></section></main>
-<footer><div class="wrap foot"><div><strong>PIXEL FRANCOPHONE</strong><br>Le média gaming francophone.</div><div><a href="#apropos">À propos</a> · <a href="#guides">Guides</a> · <a href="/pixel-francophone/mentions-legales.html">Mentions légales & crédits</a> · <a href="mailto:contact@pixel-francophone.example">Contact à configurer</a></div><div>© <span id="year"></span> PIXEL FRANCOPHONE<br>Indépendant · Non affilié à Rockstar Games.</div></div></footer>
+<section class="section home-categories" id="rubriques"><div class="wrap"><div class="section-head"><div><div class="kicker">Explorez le média</div><h2>Choisissez votre univers</h2></div><p>Retrouvez chaque contenu dans sa rubrique dédiée.</p></div><div class="home-category-grid">
+<a href="actualites.html"><span>01 / À LA UNE</span><strong>Actualités</strong><small>Les dernières infos du jeu vidéo</small><b>Explorer ↗</b></a>
+<a href="guides.html"><span>02 / PROGRESSER</span><strong>Guides & astuces</strong><small>Conseils, tutoriels et dossiers pratiques</small><b>Explorer ↗</b></a>
+<a href="cartes.html"><span>03 / EXPLORER</span><strong>Cartes</strong><small>Atlas et repères pour vos aventures</small><b>Explorer ↗</b></a>
+<a href="personnages.html"><span>04 / EN savoir PLUS</span><strong>Personnages</strong><small>Portraits et fiches des protagonistes</small><b>Explorer ↗</b></a>
+</div></div></section>
+<section class="section" id="apropos"><div class="wrap about"><div><div class="kicker">PIXEL FRANCOPHONE</div><h2>Le gaming, autrement.</h2><p>Un média indépendant francophone dédié aux jeux vidéo : des informations vérifiées, des analyses accessibles et une passion commune. Nous commençons avec GTA VI avant d'élargir notre couverture à tous les univers gaming.</p></div><a class="btn primary" href="apropos.html">Découvrir le média ↗</a></div></section></main></main>
+<footer><div class="wrap foot"><div><strong>PIXEL FRANCOPHONE</strong><br>Le média gaming francophone.</div><div><a href="apropos.html">À propos</a> · <a href="guides.html">Guides</a> · <a href="/pixel-francophone/mentions-legales.html">Mentions légales & crédits</a> · <a href="mailto:contact@pixel-francophone.example">Contact à configurer</a></div><div>© <span id="year"></span> PIXEL FRANCOPHONE<br>Indépendant · Non affilié à Rockstar Games.</div></div></footer>
 
 <button class="px-chat-launch" id="pxChatLaunch" type="button" aria-expanded="false" aria-controls="pxChatPanel"><span class="px-chat-dot"></span> Chat communautaire</button>
 <aside class="px-chat-panel" id="pxChatPanel" aria-label="Chat communautaire" aria-hidden="true">
