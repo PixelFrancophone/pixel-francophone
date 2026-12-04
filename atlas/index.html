@@ -13,7 +13,90 @@
 <main class="wrap">
 <section class="intro"><span class="eyebrow">OUTIL COMMUNAUTAIRE · GTA VI</span><h1>Atlas interactif de Leonida</h1><p>Explore les six grandes régions et commence ta collection d’armes uniques. Recherche une découverte, affiche sa zone sur la carte et coche chaque objet récupéré.</p></section>
 <section class="layout">
-<div class="mapbox"><div class="maphead"><strong>Carte de Leonida</strong><span>Appuie sur un repère pour afficher sa fiche</span></div><div class="map" id="map"><img src="../assets/leonida-pixel-map.svg" alt="Carte illustrée et schématique de Leonida">
+<div class="mapbox"><div class="maphead"><strong>Carte de Leonida</strong><span>Appuie sur un repère pour afficher sa fiche</span></div><div class="map" id="map"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="t d">
+<title id="t">Leonida — carte illustrée PixelFrancophone</title><desc id="d">Carte stylisée de Leonida sur un fond de coucher de soleil tropical, avec une île principale mieux définie, Vice City, les Keys et des points d’intérêt.</desc>
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#f05bb9"/><stop offset=".38" stop-color="#713a91"/><stop offset=".72" stop-color="#172b55"/><stop offset="1" stop-color="#06172d"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#ffcf83" stop-opacity=".95"/><stop offset=".35" stop-color="#ff8d8a" stop-opacity=".48"/><stop offset="1" stop-color="#ff5ac8" stop-opacity="0"/></radialGradient>
+ <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b4261"/><stop offset=".5" stop-color="#092b4d"/><stop offset="1" stop-color="#07182f"/></linearGradient>
+ <linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a1a66b"/><stop offset=".38" stop-color="#557d68"/><stop offset=".72" stop-color="#315f61"/><stop offset="1" stop-color="#24475b"/></linearGradient>
+ <linearGradient id="city" x2="1" y2="1"><stop stop-color="#ff9bdc"/><stop offset="1" stop-color="#873bff"/></linearGradient>
+ <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M46 0H0V46" fill="none" stroke="#9cc9e6" stroke-opacity=".13"/></pattern>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="shadow"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#020713" flood-opacity=".65"/></filter>
+</defs>
+<!-- nouveau fond : ciel tropical et océan -->
+<rect width="1200" height="760" fill="url(#sky)"/><circle cx="330" cy="145" r="290" fill="url(#sun)"/>
+<path d="M0 245Q180 205 360 245T720 230T1200 240V760H0Z" fill="url(#sea)"/>
+<path d="M0 310Q200 280 390 315T780 300T1200 315M0 570Q220 535 430 575T850 555T1200 570" fill="none" stroke="#53c8d6" stroke-opacity=".17" stroke-width="3"/>
+<rect width="1200" height="760" fill="url(#grid)"/>
+<!-- silhouette de Leonida : péninsule allongée, côte atlantique et golfe découpés -->
+<g filter="url(#shadow)">
+ <path d="M360 94
+ C425 78 500 91 554 112
+ C606 93 665 105 714 133
+ C772 145 816 179 848 220
+ C884 260 905 302 895 345
+ C889 382 868 413 858 445
+ C846 478 825 510 795 536
+ C770 560 741 578 714 605
+ C687 632 657 651 628 649
+ C600 648 580 624 563 606
+ C545 585 523 574 496 576
+ C470 580 452 600 426 598
+ C397 597 379 576 358 559
+ C334 539 307 531 279 521
+ C249 509 224 488 211 461
+ C196 432 200 404 216 378
+ C231 354 233 332 221 307
+ C209 279 214 252 234 230
+ C256 205 279 185 299 159
+ C318 133 335 108 360 94Z"
+ fill="url(#land)" stroke="#a3f1d5" stroke-width="5"/>
+ <path d="M360 94C425 78 500 91 554 112C606 93 665 105 714 133C772 145 816 179 848 220C884 260 905 302 895 345C889 382 868 413 858 445" fill="none" stroke="#ffe0bd" stroke-opacity=".5" stroke-width="3"/>
+</g>
+<!-- zones naturelles -->
+<path d="M280 205Q410 135 535 190T760 202L817 286Q690 315 580 284T330 320Z" fill="#9acb85" opacity=".14"/>
+<path d="M245 390Q365 330 485 382T690 410L815 465Q710 540 590 500T350 530Z" fill="#e1cf85" opacity=".12"/>
+<!-- réseau routier organique -->
+<g fill="none" stroke-linecap="round">
+ <path d="M280 280Q390 235 500 270T720 280Q795 295 850 340" stroke="#493f4a" stroke-width="15"/>
+ <path d="M280 280Q390 235 500 270T720 280Q795 295 850 340" stroke="#ffe4bd" stroke-width="5"/>
+ <path d="M245 405Q365 365 470 395T675 410Q770 405 855 365" stroke="#493f4a" stroke-width="14"/>
+ <path d="M245 405Q365 365 470 395T675 410Q770 405 855 365" stroke="#fff0d0" stroke-width="4"/>
+ <path d="M310 500Q405 445 510 475T690 510Q755 500 810 465" stroke="#493f4a" stroke-width="13"/>
+ <path d="M310 500Q405 445 510 475T690 510Q755 500 810 465" stroke="#ffe4bd" stroke-width="4"/>
+ <path d="M475 120Q460 230 510 330T570 570" stroke="#493f4a" stroke-width="12"/><path d="M475 120Q460 230 510 330T570 570" stroke="#fff0d0" stroke-width="4"/>
+ <path d="M745 175Q700 270 735 360T690 555" stroke="#493f4a" stroke-width="10"/><path d="M745 175Q700 270 735 360T690 555" stroke="#fff0d0" stroke-width="3"/>
+</g>
+<!-- trame urbaine de Vice City -->
+<path d="M650 220L825 235 862 315 835 410 760 458 660 415 625 320Z" fill="url(#city)" opacity=".16" stroke="#ff8de1" stroke-width="3" stroke-dasharray="8 7"/>
+<g stroke="#ffb5eb" stroke-opacity=".65" stroke-width="2" fill="none"><path d="M665 245L835 270M645 285L850 310M640 330L845 350M660 375L830 395M690 225L675 425M735 225L730 445M780 230L785 440M820 245L825 415"/></g>
+<!-- Keys : archipel en chapelet, séparé du continent -->
+<g fill="url(#land)" stroke="#9debd1" stroke-width="4"><path d="M510 600Q545 580 580 595L608 620 590 642 545 646 510 625Z"/><path d="M610 625Q650 605 683 625L710 650 690 670 642 670 610 650Z"/><path d="M720 640Q755 620 785 640L806 660 790 678 748 680 720 660Z"/><path d="M830 620Q855 605 880 620L895 638 878 652 846 650Z"/></g>
+<!-- toponymes -->
+<g font-family="Arial,sans-serif" font-weight="800" letter-spacing="3" fill="#fff" paint-order="stroke" stroke="#122039" stroke-width="6">
+ <text x="740" y="335" font-size="31" text-anchor="middle">VICE CITY</text>
+ <text x="420" y="225" font-size="19" text-anchor="middle">GRASSRIVERS</text>
+ <text x="330" y="450" font-size="20" text-anchor="middle">AMBROSIA</text>
+ <text x="650" y="625" font-size="21" text-anchor="middle">LEONIDA KEYS</text>
+</g>
+<!-- points d'intérêt -->
+<g filter="url(#glow)">
+ <g transform="translate(735 275)"><circle r="20" fill="#f000c8"/><path d="M0-12L4-3 14-3 6 4 9 14 0 8-9 14-6 4-14-3-4-3Z" fill="#fff"/></g>
+ <g transform="translate(820 365)"><circle r="19" fill="#20c8ff"/><path d="M-11 5V-5H-5L0-10 5-5H11V5Z" fill="#08213a"/></g>
+ <g transform="translate(515 390)"><circle r="19" fill="#ffb83d"/><path d="M-10 5L0-10 10 5Z" fill="#37203a"/></g>
+ <g transform="translate(360 490)"><circle r="19" fill="#43e5a5"/><path d="M-9-8H9V9H-9Z" fill="#123d3b"/></g>
+ <g transform="translate(635 520)"><circle r="19" fill="#a5ef4d"/><path d="M-9-9H9V9H-9Z" fill="none" stroke="#153c39" stroke-width="3"/><path d="M-9 0H9M0-9V9" stroke="#153c39" stroke-width="3"/></g>
+ <g transform="translate(780 475)"><circle r="19" fill="#ff6d55"/><path d="M-10 4L0-10 10 4 0 10Z" fill="#421b38"/></g>
+ <g transform="translate(445 320)"><circle r="18" fill="#28c9ff"/><path d="M-9-5H9V7H-9Z" fill="#10223c"/></g>
+ <g transform="translate(865 430)"><circle r="19" fill="#d64cff"/><path d="M0-11C-9-11-11-3-7 3L0 12 7 3C11-3 9-11 0-11Z" fill="#29143b"/></g>
+</g>
+<!-- légende -->
+<g transform="translate(30 28)"><rect width="270" height="126" rx="14" fill="#100d20" fill-opacity=".92" stroke="#d64cff" stroke-width="2"/><text x="18" y="29" fill="#fff" font-family="Arial,sans-serif" font-size="13" font-weight="800" letter-spacing="2">POINTS D’INTÉRÊT</text><g font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#f7efff"><circle cx="24" cy="54" r="7" fill="#f000c8"/><text x="42" y="59">Lieux emblématiques</text><circle cx="24" cy="79" r="7" fill="#20c8ff"/><text x="42" y="84">Garages & véhicules</text><circle cx="24" cy="104" r="7" fill="#ffb83d"/><text x="42" y="109">Activités & commerces</text></g></g>
+<g transform="translate(875 680)"><rect width="285" height="48" rx="11" fill="#100d20" stroke="#ed35d4" stroke-width="2"/><circle cx="22" cy="24" r="6" fill="#52f2b1"/><text x="40" y="30" fill="#fff" font-family="Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="1.5">LEONIDA • À EXPLORER</text></g>
+<text x="30" y="730" fill="#f3d9ff" opacity=".85" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">PIXELFRANCOPHONE / ATLAS ILLUSTRÉ / FAN-MADE</text>
+</svg>
 <button class="pin" data-region="vice-city" aria-label="Vice City">1</button><button class="pin" data-region="keys" aria-label="Leonida Keys">2</button><button class="pin" data-region="grassrivers" aria-label="Grassrivers">3</button><button class="pin" data-region="port-gellhorn" aria-label="Port Gellhorn">4</button><button class="pin" data-region="ambrosia" aria-label="Ambrosia">5</button><button class="pin" data-region="mount-kalaga" aria-label="Mount Kalaga">6</button></div><div class="mapnote">Carte illustrative Pixel Francophone : les marqueurs indiquent les régions, pas des coordonnées GPS ni l’emplacement exact d’un objet. Ils seront affinés à mesure que les sources et découvertes seront vérifiées.</div></div>
 <aside class="panel"><h2>Rechercher & filtrer</h2><input class="search" id="search" type="search" placeholder="Nom d’une région…" aria-label="Rechercher une région"><div class="filters" id="filters"><button class="filter active" data-filter="all">Toutes</button><button class="filter" data-filter="city">Ville</button><button class="filter" data-filter="nature">Nature</button><button class="filter" data-filter="coast">Côte & îles</button></div><div class="results" id="results"></div><div class="detail" id="detail" aria-live="polite"><span class="tag">FICHE RÉGION</span><h3>Sélectionne un repère</h3><p>Les informations et les conseils d’exploration apparaîtront ici.</p></div><div style="margin-top:14px;font-size:12px;color:var(--muted)">Progression des régions <b id="count" style="float:right;color:white">0 / 6</b><div class="progress"><i id="bar"></i></div></div></aside>
 </section>
