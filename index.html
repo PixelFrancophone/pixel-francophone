@@ -805,13 +805,48 @@ body::after {
 @media(max-width:760px){.home-atlas{padding:18px 0 42px}.home-atlas-panel{grid-template-columns:1fr}.home-atlas-copy{padding:29px 25px 14px}.home-atlas-copy h2{font-size:52px}.home-atlas-art{min-height:270px;margin-top:-5px}.home-atlas-island{left:15%;top:0;width:72%;height:100%}.home-atlas-stamp{top:12px;right:12px}}
 @media(max-width:420px){.home-atlas-copy h2{font-size:46px}.home-atlas-art{min-height:235px}.home-atlas-points{gap:6px}.home-atlas-points span{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.home-atlas-button{transition:none}}
-\n/* PIXEL — Accès direct à l’atlas depuis le premier écran */\n.hero-atlas-cta{border-color:#e4d3f5;background:linear-gradient(white,#fbf7ff);color:#7020c8;box-shadow:0 6px 20px rgba(146,43,255,.08)}\n.hero-atlas-cta span{font-size:20px;line-height:0;margin-right:2px}\n.hero-atlas-cta:hover{border-color:#c99bea;background:#f8efff;transform:translateY(-2px)}\n.hero-actions .btn:focus-visible,.home-atlas a:focus-visible,.quick a:focus-visible{outline:3px solid #ec00c8;outline-offset:4px}\n@media(max-width:560px){.hero-actions .btn{width:100%;min-height:46px}.hero-atlas-cta{justify-content:center}}\n@media(prefers-reduced-motion:reduce){.hero-atlas-cta{transition:none}}\n</style>
+
+/* PIXEL — Accès direct à l’atlas depuis le premier écran */
+.hero-atlas-cta{border-color:#e4d3f5;background:linear-gradient(white,#fbf7ff);color:#7020c8;box-shadow:0 6px 20px rgba(146,43,255,.08)}
+.hero-atlas-cta span{font-size:20px;line-height:0;margin-right:2px}
+.hero-atlas-cta:hover{border-color:#c99bea;background:#f8efff;transform:translateY(-2px)}
+.hero-actions .btn:focus-visible,.home-atlas a:focus-visible,.quick a:focus-visible{outline:3px solid #ec00c8;outline-offset:4px}
+@media(max-width:560px){.hero-actions .btn{width:100%;min-height:46px}.hero-atlas-cta{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.hero-atlas-cta{transition:none}}\n
+/* PIXEL — Vitrine éditoriale immersive de Leonida */
+.hero-showcase{isolation:isolate;min-height:390px}
+.hero-showcase:before{z-index:1;background:linear-gradient(180deg,rgba(8,6,16,.22),transparent 38%,rgba(8,6,16,.56))}
+.hero-showcase>img{object-position:center 42%}
+.stage-overline{position:absolute;z-index:3;top:20px;left:20px;display:inline-flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid #ffffff55;border-radius:999px;background:#10101c99;color:#fff;font:700 11px Rajdhani,sans-serif;letter-spacing:1.2px;backdrop-filter:blur(10px)}
+.stage-overline i{width:6px;height:6px;border-radius:50%;background:#a5f2c5;box-shadow:0 0 10px #a5f2c5}
+.stage-atlas-card{position:absolute;z-index:4;right:17px;bottom:17px;left:17px;display:flex;align-items:center;gap:13px;padding:13px 15px;border:1px solid #ffffff55;border-radius:17px;background:rgba(15,13,27,.82);color:#fff;box-shadow:0 12px 35px #08061177;backdrop-filter:blur(14px);transition:transform .25s,border-color .25s,background .25s}
+.stage-atlas-card:hover{transform:translateY(-4px);border-color:#e4aaff;background:rgba(25,17,42,.94)}
+.stage-mini-map{width:70px;height:58px;flex:0 0 70px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,#123f50,#17253d);overflow:hidden}
+.stage-mini-map svg{width:100%;height:100%}
+.stage-atlas-copy{display:grid;gap:2px;min-width:0}
+.stage-atlas-copy small{color:#d8aaff;font:800 9px Rajdhani,sans-serif;letter-spacing:1.4px}
+.stage-atlas-copy strong{font:700 22px/1.05 Teko,sans-serif;letter-spacing:.3px;text-transform:uppercase}
+.stage-atlas-copy em{color:#d5cfdf;font:500 10px Inter,sans-serif;font-style:normal}
+.stage-atlas-arrow{margin-left:auto;color:#f3b4ff;font-size:23px}
+@media(max-width:850px){.hero-showcase{min-height:310px}}
+@media(max-width:560px){.hero-showcase{min-height:245px}.stage-overline{top:12px;left:12px;font-size:9px}.stage-atlas-card{left:10px;right:10px;bottom:10px;padding:10px;gap:10px}.stage-mini-map{width:58px;height:50px;flex-basis:58px}.stage-atlas-copy strong{font-size:20px}.stage-atlas-copy em{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.stage-atlas-card{transition:none}}
+</style>
   
   
   
 </head>
 <body><div class="topline"></div><header><div class="wrap nav"><a class="brand" href="index.html" aria-label="PIXEL FRANCOPHONE, accueil"><img src="./assets/pixel-logo-final.svg" alt="PIXEL FRANCOPHONE"></a><nav class="links" id="navLinks"><a href="index.html">Accueil</a><a href="actualites.html">Actualités</a><a href="guides.html">Guides</a><a href="cartes.html">Cartes</a><a href="personnages.html">Personnages</a><a href="apropos.html">À propos</a><a href="compte.html">Espace membre</a></nav><a class="nav-cta" id="accountButton" href="compte.html">Se connecter / Créer un compte</a><button class="menu" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">☰</button></div></header>
-<main><section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Jeux vidéo · Actualités · Passion</div><h1>PIXEL<br><span>FRANCOPHONE</span></h1><p>L'actualité gaming, tout simplement. Actualités, tests, guides et analyses pour tous les passionnés de jeux vidéo.</p><div class="hero-actions"><a class="btn primary" href="#actualites">Découvrir nos actualités ↗</a><a class="btn secondary hero-atlas-cta" href="carte-leonida.html"><span aria-hidden="true">⌖</span> Explorer l’atlas Leonida ↗</a></div><div class="hero-note">UN MÉDIA INDÉPENDANT · 100 % PASSION GAMING · ATLAS INTERACTIF DISPONIBLE</div></div><div class="controller-stage"><img src="./assets/Jason_and_Lucia_01_With_Logos_landscape.jpg" alt="Jason et Lucia devant une voiture dans une scène d’action de GTA VI" loading="eager"><span class="stage-label">VICE CITY · LEONIDA</span></div></div></section>
+<main><section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Jeux vidéo · Actualités · Passion</div><h1>PIXEL<br><span>FRANCOPHONE</span></h1><p>L'actualité gaming, tout simplement. Actualités, tests, guides et analyses pour tous les passionnés de jeux vidéo.</p><div class="hero-actions"><a class="btn primary" href="#actualites">Découvrir nos actualités ↗</a><a class="btn secondary hero-atlas-cta" href="carte-leonida.html"><span aria-hidden="true">⌖</span> Explorer l’atlas Leonida ↗</a></div><div class="hero-note">UN MÉDIA INDÉPENDANT · 100 % PASSION GAMING · ATLAS INTERACTIF DISPONIBLE</div></div><div class="controller-stage hero-showcase">
+ <img src="./assets/Jason_and_Lucia_01_With_Logos_landscape.jpg" alt="Jason et Lucia dans le décor ensoleillé de Leonida" loading="eager">
+ <span class="stage-label">VICE CITY · LEONIDA</span>
+ <span class="stage-overline">DESTINATION : LEONIDA <i></i> ATLAS INTERACTIF</span>
+ <a class="stage-atlas-card" href="carte-leonida.html" aria-label="Ouvrir l’atlas interactif de Leonida">
+  <span class="stage-mini-map" aria-hidden="true"><svg viewBox="0 0 120 86"><path d="M37 5C52 0 69 9 77 19c16 0 28 12 30 25 3 12-6 19-13 27-8 9-17 12-25 8-8-4-10-13-19-13-10 0-13 9-23 5-10-4-12-13-19-19-7-7-5-15 1-22C14 20 24 10 37 5Z" fill="#80b89a" stroke="#d7f4df" stroke-width="2"/><path d="M24 28Q54 17 89 39M20 53Q53 37 93 58" fill="none" stroke="#f8e3b2" stroke-width="2" opacity=".9"/><g fill="#ec00c8" stroke="#fff" stroke-width="2"><circle cx="75" cy="31" r="4"/><circle cx="42" cy="55" r="4"/><circle cx="86" cy="68" r="4"/></g></svg></span>
+  <span class="stage-atlas-copy"><small>VOTRE TERRAIN DE JEU</small><strong>Explorez Leonida</strong><em>7 381 repères à découvrir</em></span>
+  <span class="stage-atlas-arrow" aria-hidden="true">↗</span>
+ </a>
+</div></div></section>
 
 <section class="wrap quick" aria-label="Rubriques">
   <a href="actualites.html">
