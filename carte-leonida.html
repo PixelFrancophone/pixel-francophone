@@ -42,6 +42,69 @@ body.light .detail{background:#f5edff}
 .popup-coordinates{margin-top:8px;padding-top:7px;border-top:1px solid #ffffff30;font-size:11px;font-weight:600}.copy-popup-coordinates{margin-top:6px;padding:6px 9px;border:1px solid #f044b8;border-radius:7px;background:#7139a5;color:#fff;font:700 11px Inter,Arial,sans-serif;cursor:pointer}.copy-popup-coordinates:hover{filter:brightness(1.15)}body.light .copy-popup-coordinates{background:#7139a5;color:#fff}
 .map-tools{position:absolute;z-index:1000;left:12px;bottom:28px;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100% - 24px)}.map-tools button{border:1px solid #ffffff45;border-radius:9px;padding:10px 12px;background:#111426ed;color:#fff;font:700 12px Inter,Arial,sans-serif;box-shadow:0 2px 10px #0008;cursor:pointer;backdrop-filter:blur(8px)}.map-tools button:hover,.map-tools button:focus-visible{border-color:var(--pink);outline:2px solid #f044b855;outline-offset:2px}.mapwrap:fullscreen{width:100vw;height:100vh;min-height:100vh;max-height:none;background:#102a40}.mapwrap:fullscreen #map{height:100vh}.mapwrap:fullscreen .map-tools{bottom:22px;max-height:calc(100vh - 44px);overflow-y:auto}.mapwrap:fullscreen .map-key{top:12px}.map-grid-label{border:1px solid #9bd4e8;border-radius:4px;padding:3px 5px;background:#102a40ed;color:#e3f7ff;font:800 10px Inter,Arial,sans-serif;white-space:nowrap;box-shadow:0 1px 5px #000b}.nearby-number-wrap{background:transparent;border:0} .nearby-number{display:flex;width:25px;height:25px;align-items:center;justify-content:center;border:2px solid #fff;border-radius:50%;background:#f044b8;color:#fff;font:800 12px Inter,Arial,sans-serif;box-shadow:0 2px 9px #000b;text-shadow:0 1px 2px #0005}.map-tools button[aria-pressed=true]{background:#7139a5;border-color:#f044b8}.measure-label{padding:5px 8px;border:1px solid #f044b8;border-radius:7px;background:#111426ed;color:#fff;font:700 11px Inter,Arial,sans-serif;box-shadow:0 2px 9px #0009;white-space:nowrap}
 @media(max-width:800px){.mapwrap{height:56vh;min-height:340px;max-height:620px}.map-tools{left:10px;bottom:18px;gap:6px}.map-tools button{padding:9px 10px;font-size:11px}.leaflet-control-zoom a{width:38px!important;height:38px!important;line-height:38px!important}}
+
+/* Passe de finition : hiérarchie visuelle, lisibilité et confort tactile */
+:root{--panel-soft:#1d223d;--accent-glow:#f044b855}
+body{background:radial-gradient(ellipse at 12% 0%,#252044 0,transparent 42%),var(--bg);letter-spacing:.01em}
+.top{position:sticky;top:0;z-index:1100;min-height:64px;padding:12px clamp(14px,2.4vw,30px);background:#111426ed;backdrop-filter:blur(14px);box-shadow:0 5px 22px #0003}
+.brand{font-size:clamp(18px,2vw,23px);white-space:nowrap}
+.top a{font-size:12px;font-weight:600;transition:color .18s ease}
+.top a:hover{color:#fff}
+.shell{grid-template-columns:minmax(0,1fr) minmax(320px,380px);height:calc(100dvh - 64px);min-height:560px}
+.side{padding:clamp(16px,2vw,25px);background:linear-gradient(160deg,var(--panel),#13172a 78%);scrollbar-width:thin;scrollbar-color:#7545a5 transparent}
+h1{font-size:clamp(27px,3vw,34px);line-height:1.08;letter-spacing:.01em}
+.muted{font-size:12px}
+.search{padding:13px 14px;border-radius:12px;background:#0b0e1d;transition:border-color .18s,box-shadow .18s}
+.search:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px #54d9e829}
+button,select{transition:background .18s,border-color .18s,transform .18s,filter .18s}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.filters button{padding:8px 13px;font-size:11px}
+.filters button:hover,.legend-actions button:hover,.detail button:hover{filter:brightness(1.2);transform:translateY(-1px)}
+.filters button.active{box-shadow:0 3px 12px #a855f744}
+.legend{padding:14px;border-radius:15px;background:linear-gradient(145deg,#191d35,#11162a);box-shadow:0 8px 24px #0002}
+.legend h2,.collection h2{font-size:21px}
+.legend-grid{gap:10px 8px}
+.legend-option{min-height:28px;font-size:11px}
+.legend-actions{gap:8px}
+.legend-actions button,.detail button,.item-actions button{padding:8px 10px;border-radius:9px}
+.count{font-weight:700;letter-spacing:.02em}
+.results{gap:10px}
+.item{padding:13px;border-radius:13px;background:linear-gradient(145deg,#171c32,#11162a);transition:transform .18s,border-color .18s,box-shadow .18s}
+.item:hover{transform:translateY(-2px);border-color:#f044b8;box-shadow:0 7px 18px #0003}
+.item strong{font-size:13px;line-height:1.35}
+.item small{font-size:11px}
+.item-actions button[aria-pressed=true]{background:#7139a5;border-color:#d58cff}
+.collection{border-radius:15px;box-shadow:0 8px 24px #0002}
+.collect-card{border-radius:11px;transition:border-color .18s,background .18s}
+.collect-card:hover{border-color:#a855f7}
+.map-tools{max-width:min(760px,calc(100% - 24px));max-height:min(38%,230px);overflow-y:auto;align-content:flex-end;padding:8px;border:1px solid #ffffff20;border-radius:14px;background:#111426b8;backdrop-filter:blur(12px);box-shadow:0 5px 20px #0004;scrollbar-width:thin}
+.map-tools button{border-radius:9px;padding:9px 11px;background:#202541eF;font-size:11px}
+.map-tools button[aria-pressed=true]{background:#7139a5}
+.map-key{border-radius:12px;box-shadow:0 5px 18px #0005}
+.leaflet-popup-content-wrapper{border:1px solid #ffffff22;border-radius:12px;box-shadow:0 8px 26px #0005}
+.leaflet-popup-content{line-height:1.5}
+body.light{background:radial-gradient(ellipse at 12% 0%,#e5dcf4 0,transparent 44%),var(--bg)}
+body.light .top{background:#ffffffeb}
+body.light .side{background:linear-gradient(160deg,#fff,#f3f3fb 78%)}
+body.light .legend{background:linear-gradient(145deg,#fff,#f2f1fa)}
+body.light .item{background:linear-gradient(145deg,#fff,#f5f5fb)}
+body.light .map-tools{background:#ffffffc9;border-color:#26304a25}
+body.light .map-tools button{background:#f2effa;color:#20243b;box-shadow:0 2px 7px #26304a16}
+@media(max-width:800px){
+ .top{position:relative;min-height:unset;padding:12px 14px;gap:8px}
+ .top>div:last-child{gap:12px!important;flex-wrap:wrap}
+ .top a{font-size:11px}
+ .shell{height:auto;min-height:0;display:flex;flex-direction:column}
+ .mapwrap{height:58svh;min-height:350px;max-height:620px}
+ .side{padding:18px 14px 28px;border-top:1px solid var(--line)}
+ .map-tools{max-width:calc(100% - 16px);max-height:42%;left:8px;bottom:12px;padding:6px;gap:5px}
+ .map-tools button{padding:8px 9px;font-size:10px}
+ .map-key{top:10px;left:8px}
+ .legend{padding:12px}
+ .results{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style></head><body>
 <header class="top"><div class="brand">PIXEL <em>FRANCOPHONE</em> · CARTOGRAPHIE</div><div style="display:flex;gap:14px;align-items:center"><a href="compte.html">Espace membre</a><a href="cartes.html">← Retour aux cartes</a></div></header>
 <div class="shell"><div class="mapwrap"><div id="map" role="application" aria-label="Carte interactive de Leonida"></div><div id="mapCursorCoords" class="map-cursor-coords" aria-live="off">X : — · Y : —</div><div class="map-key" role="note" aria-label="Légende des repères"><div class="map-key-title">Repères de Leonida</div><div class="map-key-row"><i class="map-key-dot" style="background:#2389ff;color:#2389ff"></i>Lieux</div><div class="map-key-row"><i class="map-key-dot" style="background:#20bd78;color:#20bd78"></i>Activités</div><div class="map-key-row"><i class="map-key-dot" style="background:#ff9d32;color:#ff9d32"></i>Services</div><div class="map-key-row"><i class="map-key-dot" style="background:#a855f7;color:#a855f7"></i>Collectibles</div><div class="map-key-row"><i class="map-key-dot" style="background:#ef4444;color:#ef4444"></i>Armes</div><div class="map-key-note">Contour rose en pointillés : secteur indicatif</div></div><div class="map-tools" aria-label="Raccourcis de la carte"><button type="button" id="mapOverview" title="Revenir à la vue complète de Leonida">⌖ Vue globale</button><button type="button" id="mapFilters" title="Accéder à la recherche et aux filtres">☷ Recherche &amp; filtres</button><button type="button" id="mapNearby" aria-pressed="false" title="Repérer les huit lieux les plus proches du centre de la carte">◎ Lieux proches</button><button type="button" id="mapMeasure" aria-pressed="false" title="Mesurer une distance entre deux points de la carte">↔ Mesurer</button><button type="button" id="mapClearTemporary" title="Effacer les mesures et repères temporaires">✕ Effacer les tracés</button><button type="button" id="mapNextResult" title="Centrer successivement chaque résultat filtré">↪ Résultat suivant</button><button type="button" id="mapReturnView" title="Revenir au cadrage précédent" disabled>↶ Retour à la vue</button><button type="button" id="mapCoordinates" aria-pressed="false" title="Cliquer sur la carte pour copier les coordonnées">⌗ Coordonnées</button><button type="button" id="mapGoCoordinates" title="Centrer la carte sur des coordonnées X/Y">⌖ Aller à X/Y</button><button type="button" id="mapShare" title="Copier un lien qui ouvre cette vue de la carte">↗ Partager la vue</button><button type="button" id="mapFavoriteView" title="Enregistrer cette vue ; Alt+clic pour remplacer la vue mémorisée">★ Enregistrer la vue</button><button type="button" id="mapFullscreen" aria-pressed="false" title="Afficher la carte en plein écran">⛶ Plein écran</button><button type="button" id="mapSectors" aria-pressed="true" title="Afficher ou masquer les contours et noms des secteurs">▧ Secteurs</button></div></div>
