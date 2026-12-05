@@ -249,7 +249,8 @@ button:disabled { opacity: .6; cursor: wait; }
       <label for="profile-pseudo">Ton pseudo public</label>
       <input id="profile-pseudo" maxlength="30">
       <button id="save-profile">Enregistrer mon pseudo</button>
-      <button id="logout-button">Se déconnecter</button>
+      <a class="atlas-link" id="public-profile-link" href="profil.html">Voir mon profil public ↗</a>
+  <button id="logout-button">Se déconnecter</button>
     </div>
 
     <p class="message" id="auth-message" aria-live="polite"></p>
@@ -322,6 +323,20 @@ async function loadLeonidaSummary(user) {
   if (error) console.warn('Pixel Francophone — lecture progression Leonida:', error);
 }
 
+async function syncPublicProfile(user) {
+  const pseudo = user.user_metadata?.display_name || user.user_metadata?.full_name || user.user_metadata?.name || 'Membre PIXEL';
+  const avatarUrl = user.user_metadata?.avatar_url || user.user_metadata?.picture || null;
+  const { error } = await supabase.from('public_profiles').upsert({
+    user_id: user.id,
+    pseudo: pseudo,
+    avatar_url: avatarUrl,
+    updated_at: new Date().toISOString()
+  }, { onConflict: 'user_id' });
+  const link = document.getElementById('public-profile-link');
+  if (link) link.href = 'profil.html?id=' + encodeURIComponent(user.id);
+  if (error) console.warn('Pixel Francophone — synchronisation du profil public :', error);
+}
+
 function renderMember(user) {
   if (!user) {
     authArea.classList.remove('hidden');
@@ -357,6 +372,7 @@ avatar.src =
   '';
   loadNotifications(user);
   loadLeonidaSummary(user);
+  syncPublicProfile(user);
 }
 // PIXEL — Affichage des notifications
 async function loadNotifications(user) {
