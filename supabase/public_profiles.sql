@@ -119,3 +119,67 @@ create policy "Membre efface sa propre activité"
 on public.profile_activity for delete to authenticated
 using (auth.uid() = user_id);
 grant delete on public.profile_activity to authenticated;
+
+
+-- Notifications communautaires automatiques
+-- Les notifications de suivi et de découverte sont créées côté base,
+-- sans droit d'insertion direct accordé au navigateur.
+alter table public.notifications
+  add column if not exists notification_type text not null default 'comment',
+  add column if not exists activity_id bigint references public.profile_activity(id) on delete set null;
+alter table public.notifications
+  drop constraint if exists notifications_notification_type_check;
+alter table public.notifications
+  add constraint notifications_notification_type_check
+  check (notification_type in ('comment', 'new_follower', 'new_discovery'));
+create index if not exists notifications_recipient_created_idx
+  on public.notifications (recipient_id, created_at desc);
+
+create schema if not exists private;
+revoke all on schema private from public, anon, authenticated;
+
+create or replace function private.notify_new_follower()
+returns trigger language plpgsql security definer
+set search_path = pg_catalog, public
+as $$
+declare actor_pseudo text;
+begin
+  select pseudo into actor_pseudo from public.public_profiles where user_id = new.follower_id;
+  insert into public.notifications
+    (recipient_id, actor_id, comment_id, article_slug, message, notification_type)
+  values
+    (new.followed_id, new.follower_id, null, '', coalesce(actor_pseudo, 'Un membre PIXEL') || ' a commencé à te suivre.', 'new_follower');
+  return new;
+end;
+$$;
+
+create or replace function private.notify_new_discovery()
+returns trigger language plpgsql security definer
+set search_path = pg_catalog, public
+as $$
+declare actor_pseudo text;
+begin
+  select pseudo into actor_pseudo
+  from public.public_profiles
+  where user_id = new.user_id and share_activity = true;
+  if actor_pseudo is null then return new; end if;
+  insert into public.notifications
+    (recipient_id, actor_id, comment_id, article_slug, message, notification_type, activity_id)
+  select f.follower_id, new.user_id, null, '',
+    actor_pseudo || ' vient de découvrir : ' || new.record_name,
+    'new_discovery', new.id
+  from public.profile_follows f
+  where f.followed_id = new.user_id and f.follower_id <> new.user_id;
+  return new;
+end;
+$$;
+
+revoke all on function private.notify_new_follower() from public, anon, authenticated;
+revoke all on function private.notify_new_discovery() from public, anon, authenticated;
+
+drop trigger if exists profile_follow_notification on public.profile_follows;
+create trigger profile_follow_notification after insert on public.profile_follows
+for each row execute function private.notify_new_follower();
+drop trigger if exists profile_activity_notification on public.profile_activity;
+create trigger profile_activity_notification after insert on public.profile_activity
+for each row execute function private.notify_new_discovery();
