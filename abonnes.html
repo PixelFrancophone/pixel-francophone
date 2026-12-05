@@ -11,9 +11,9 @@
 header{padding:18px 22px;background:#ffffffd9;border-bottom:1px solid var(--line)}.brand{display:block;width:min(190px,60%);margin:auto}.brand img{display:block;width:100%}
 main{width:min(820px,calc(100% - 32px));margin:45px auto}.panel{padding:28px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 20px 60px #2c183010}
 h1{margin:0;font:700 46px/.95 Teko,sans-serif;text-transform:uppercase}.intro,#status{color:var(--muted)}#list{display:grid;gap:12px;margin-top:22px}
-.member{display:flex;align-items:center;gap:15px;padding:14px;border:1px solid var(--line);border-radius:15px}.avatar{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#f4eaff}.details{flex:1;min-width:0}.details strong{display:block;font-weight:800}.details small{color:var(--muted)}.member a{color:var(--purple);font-weight:800;text-decoration:none;white-space:nowrap}
+.member{display:flex;align-items:center;gap:15px;padding:14px;border:1px solid var(--line);border-radius:15px}.avatar{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#f4eaff}.details{flex:1;min-width:0}.details strong{display:block;font-weight:800}.details small{color:var(--muted)}.member a{color:var(--purple);font-weight:800;text-decoration:none;white-space:nowrap}.remove-follower{border:1px solid #eadcf7;border-radius:20px;background:#fff;color:#8b279f;padding:8px 12px;font:700 12px Inter,Arial,sans-serif;cursor:pointer}.remove-follower:disabled{opacity:.55;cursor:wait}.member .member-link{display:block}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.actions a{padding:11px 16px;border-radius:25px;background:var(--grad);color:#fff;text-decoration:none;font-weight:800;font-size:13px}.actions a.secondary{background:#f3eaff;color:var(--purple)}
-@media(max-width:560px){main{margin:25px auto}.panel{padding:20px}.member{align-items:flex-start}.member a{font-size:12px}}
+@media(max-width:560px){main{margin:25px auto}.panel{padding:20px}.member{align-items:flex-start;flex-wrap:wrap}.member .details{min-width:calc(100% - 78px)}.member a{font-size:12px}.member-link{margin-left:73px}.remove-follower{margin-left:auto}}
 </style></head>
 <body><header><a class="brand" href="index.html"><img src="assets/pixel-logo-final.png" alt="PIXEL FRANCOPHONE"></a></header>
 <main><section class="panel"><p style="color:var(--purple);font-size:11px;font-weight:800;letter-spacing:.14em">COMMUNAUTÉ PIXEL FRANCOPHONE</p><h1>MES ABONNÉS</h1><p class="intro">Découvre les membres qui suivent ton profil et retrouve leur espace public.</p><p id="status" role="status" aria-live="polite">Chargement de tes abonnés…</p><div id="list"></div><div class="actions"><a href="communaute.html">Découvrir la communauté ↗</a><a class="secondary" href="abonnements.html">Mes abonnements</a><a class="secondary" href="compte.html">Mon espace membre</a></div></section></main>
@@ -33,7 +33,7 @@ else{
   if(profileError){status.textContent='Impossible de charger les profils de tes abonnés.';}
   else{
    const byId=new Map((profiles||[]).map(profile=>[profile.user_id,profile]));
-   status.textContent=(profiles||[]).length+' membre(s) te suivent.';
+   let visibleCount=0;
    follows.forEach(follow=>{
     const profile=byId.get(follow.follower_id);if(!profile)return;
     const card=document.createElement('article');card.className='member';
@@ -42,9 +42,21 @@ else{
     const name=document.createElement('strong');name.textContent=profile.pseudo;
     const meta=document.createElement('small');const date=profile.updated_at?new Date(profile.updated_at).toLocaleDateString('fr-FR'):'—';meta.textContent=Number(profile.obtained_count||0).toLocaleString('fr-FR')+' repères · '+Number(profile.completion_percent||0)+' % · profil actualisé le '+date;
     details.append(name,meta);
-    const link=document.createElement('a');link.href='profil.html?id='+encodeURIComponent(profile.user_id);link.textContent='Voir le profil ↗';
-    card.append(avatar,details,link);list.appendChild(card);
+    const link=document.createElement('a');link.className='member-link';link.href='profil.html?id='+encodeURIComponent(profile.user_id);link.textContent='Voir le profil ↗';
+    const remove=document.createElement('button');remove.type='button';remove.className='remove-follower';remove.textContent='Retirer';
+    remove.setAttribute('aria-label','Retirer '+(profile.pseudo||'ce membre')+' de mes abonnés');
+    remove.addEventListener('click',async()=>{
+     if(!window.confirm('Retirer '+(profile.pseudo||'ce membre')+' de tes abonnés ? Cette personne ne te suivra plus, mais pourra te suivre à nouveau plus tard.'))return;
+     remove.disabled=true;remove.textContent='Retrait…';
+     const {data:deleted,error:deleteError}=await supabase.from('profile_follows').delete().eq('followed_id',session.user.id).eq('follower_id',profile.user_id).select('follower_id');
+     if(deleteError||!deleted?.length){remove.disabled=false;remove.textContent='Réessayer';status.textContent='Impossible de retirer cet abonné. Réessaie dans un instant.';return;}
+     card.remove();visibleCount--;
+     status.textContent=visibleCount+' membre(s) te suivent.';
+     if(visibleCount===0)status.textContent='Tu n’as plus d’abonné pour le moment. Partage ton profil pour faire découvrir tes aventures !';
+    });
+    card.append(avatar,details,link,remove);list.appendChild(card);visibleCount++;
    });
+   status.textContent=visibleCount+' membre(s) te suivent.';
   }
  }
 }
