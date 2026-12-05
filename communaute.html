@@ -28,6 +28,7 @@ const supabase=createClient('https://gucodzwgpwkpdjggmqlx.supabase.co','sb_publi
 const list=document.getElementById('members'),status=document.getElementById('status'),search=document.getElementById('search');
 let profiles=[];
 let blockedIds=new Set();
+let blockLoadFailed=false;
 function render(){
  const term=search.value.trim().toLocaleLowerCase('fr');
  const visible=profiles.filter(p=>(p.pseudo||'').toLocaleLowerCase('fr').includes(term));
@@ -47,10 +48,14 @@ search.addEventListener('input',render);
 const {data:{session}}=await supabase.auth.getSession();
 if(session){
  const {data:blocks,error:blockError}=await supabase.from('profile_blocks').select('blocked_id').eq('blocker_id',session.user.id);
- if(blockError){status.textContent='Impossible de charger tes préférences de blocage. Réessaie dans un instant.';}
+ if(blockError){blockLoadFailed=true;}
  else{blockedIds=new Set((blocks||[]).map(item=>item.blocked_id));}
 }
-const {data,error}=await supabase.from('public_profiles').select('user_id,pseudo,avatar_url,obtained_count,completion_percent,updated_at').order('updated_at',{ascending:false}).limit(100);
-if(error){status.textContent='Impossible de charger les membres. Vérifie que la table public_profiles est créée dans Supabase.';}
-else{profiles=(data||[]).filter(profile=>!blockedIds.has(profile.user_id));render();}
+if(blockLoadFailed){
+ status.textContent='Impossible de charger tes préférences de blocage. L’annuaire reste masqué pour protéger ta confidentialité. Réessaie dans un instant.';
+}else{
+ const {data,error}=await supabase.from('public_profiles').select('user_id,pseudo,avatar_url,obtained_count,completion_percent,updated_at').order('updated_at',{ascending:false}).limit(100);
+ if(error){status.textContent='Impossible de charger les membres. Vérifie que la table public_profiles est créée dans Supabase.';}
+ else{profiles=(data||[]).filter(profile=>!blockedIds.has(profile.user_id));render();}
+}
 </script></body></html>
