@@ -40,12 +40,36 @@ if(!id || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]
  if(error) notice('Les profils publics ne sont pas encore configurés. Réessaie après activation de la table communautaire dans Supabase.');
  else if(!profile) notice('Ce profil n’est pas encore publié. Son propriétaire doit se connecter à son espace membre.');
  else{
-  root.innerHTML='<p class="eyebrow">MEMBRE DE LA COMMUNAUTÉ</p><img class="avatar" id="avatar" alt="Avatar du membre"><h1 class="pseudo" id="pseudo"></h1><p class="meta" id="since"></p><div class="stats"><div class="stat"><strong id="obtained">—</strong><span>Repères Leonida obtenus</span></div><div class="stat"><strong id="favorites">—</strong><span>Favoris</span></div></div><div class="track" role="progressbar" aria-label="Progression Leonida" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><span id="fill"></span></div><p class="status" id="progress-label">Progression non publiée.</p><div class="actions"><a href="carte-leonida.html">Explorer Leonida ↗</a><a class="secondary" href="compte.html">Rejoindre la communauté</a><a class="secondary" href="communaute.html">Tous les membres</a></div>';
+  root.innerHTML='<p class="eyebrow">MEMBRE DE LA COMMUNAUTÉ</p><img class="avatar" id="avatar" alt="Avatar du membre"><h1 class="pseudo" id="pseudo"></h1><p class="meta" id="since"></p><div class="stats"><div class="stat"><strong id="obtained">—</strong><span>Repères Leonida obtenus</span></div><div class="stat"><strong id="favorites">—</strong><span>Favoris</span></div><div class="stat"><strong id="followers">—</strong><span>Abonnés</span></div></div><div class="track" role="progressbar" aria-label="Progression Leonida" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><span id="fill"></span></div><p class="status" id="progress-label">Progression non publiée.</p><div class="actions"><button type="button" id="follow-button" style="border:0;cursor:pointer;padding:11px 17px;border-radius:25px;background:var(--grad);color:#fff;font-weight:800;font-size:13px">Suivre ce membre</button><a href="carte-leonida.html">Explorer Leonida ↗</a><a class="secondary" href="compte.html">Rejoindre la communauté</a><a class="secondary" href="communaute.html">Tous les membres</a></div>';
   root.querySelector('#pseudo').textContent=profile.pseudo;
   root.querySelector('#since').textContent='Membre depuis le '+new Date(profile.created_at).toLocaleDateString('fr-FR');
   const avatar=root.querySelector('#avatar');avatar.src=profile.avatar_url||'assets/pixel-logo-final.png';
   // Les statistiques détaillées restent privées tant qu’un partage explicite n’est pas proposé.
   root.querySelector('#obtained').textContent=Number(profile.obtained_count||0).toLocaleString('fr-FR');root.querySelector('#favorites').textContent=Number(profile.favorites_count||0).toLocaleString('fr-FR');\n  const pct=Math.max(0,Math.min(100,Number(profile.completion_percent)||0));root.querySelector('#fill').style.width=pct+'%';root.querySelector('#progress').setAttribute('aria-valuenow',String(pct));root.querySelector('#progress-label').textContent=pct+' % de la carte complétée';
+  const followButton=root.querySelector('#follow-button');
+  const {count:followersCount,error:followersError}=await supabase.from('profile_follows').select('*',{count:'exact',head:true}).eq('followed_id',id);
+  root.querySelector('#followers').textContent=followersError?'—':Number(followersCount||0).toLocaleString('fr-FR');
+  const {data:sessionData}=await supabase.auth.getSession();
+  const viewer=sessionData.session?.user;
+  if(!viewer){followButton.textContent='Connecte-toi pour suivre';followButton.addEventListener('click',()=>location.href='compte.html');}
+  else if(viewer.id===id){followButton.textContent='Ton profil';followButton.disabled=true;followButton.style.opacity='.6';}
+  else{
+    const {data:existingFollow}=await supabase.from('profile_follows').select('follower_id').eq('follower_id',viewer.id).eq('followed_id',id).maybeSingle();
+    let following=!!existingFollow;
+    const paintFollow=()=>{followButton.textContent=following?'Ne plus suivre':'Suivre ce membre';followButton.setAttribute('aria-pressed',String(following));};
+    paintFollow();
+    followButton.addEventListener('click',async()=>{
+      followButton.disabled=true;
+      const result=following
+        ? await supabase.from('profile_follows').delete().eq('follower_id',viewer.id).eq('followed_id',id)
+        : await supabase.from('profile_follows').insert({follower_id:viewer.id,followed_id:id});
+      followButton.disabled=false;
+      if(result.error){followButton.textContent='Réessaie dans un instant';return;}
+      following=!following;paintFollow();
+      const {count}=await supabase.from('profile_follows').select('*',{count:'exact',head:true}).eq('followed_id',id);
+      root.querySelector('#followers').textContent=Number(count||0).toLocaleString('fr-FR');
+    });
+  }
  }
 }
 </script>
