@@ -112,6 +112,18 @@ button:disabled { opacity: .6; cursor: wait; }
   color: var(--purple);
   overflow-wrap: anywhere;
 }
+.atlas-summary{margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#fbf7ff,#fff)}
+.atlas-summary h2{margin:0 0 5px}
+.atlas-summary p{margin:0;color:var(--muted);font-size:13px}
+.atlas-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:15px 0}
+.atlas-stat{padding:12px;border-radius:11px;background:#f4eaff;text-align:center}
+.atlas-stat strong{display:block;color:var(--purple);font:700 25px Rajdhani,sans-serif}
+.atlas-stat span{font-size:11px;color:var(--muted)}
+.atlas-track{height:9px;overflow:hidden;border-radius:99px;background:#e9e2f0}
+.atlas-track span{display:block;width:0;height:100%;border-radius:inherit;background:var(--grad)}
+.atlas-status{margin-top:8px!important;font-size:11px!important}
+.atlas-link{display:block;margin-top:14px;padding:11px 15px;border-radius:25px;background:var(--grad);color:#fff;text-align:center;font-weight:800;text-decoration:none}
+@media(max-width:560px){.atlas-summary{padding:15px}}
   .avatar-area {
   display: flex;
   flex-direction: column;
@@ -222,6 +234,18 @@ button:disabled { opacity: .6; cursor: wait; }
   <p>Ton adresse e-mail : <strong id="member-email"></strong></p>
   <p>Membre depuis le : <strong id="member-date"></strong></p>
 
+  <section class="atlas-summary" id="member-atlas-summary" aria-labelledby="member-atlas-title">
+    <h2 id="member-atlas-title">MA PROGRESSION LEONIDA</h2>
+    <p>Retrouve en un coup d’œil tes découvertes sur la carte interactive.</p>
+    <div class="atlas-stats">
+      <div class="atlas-stat"><strong id="member-atlas-obtained">—</strong><span>Repères obtenus</span></div>
+      <div class="atlas-stat"><strong id="member-atlas-favorites">—</strong><span>Favoris</span></div>
+    </div>
+    <div class="atlas-track" role="progressbar" id="member-atlas-progress" aria-label="Progression de Leonida" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="member-atlas-fill"></span></div>
+    <p class="atlas-status" id="member-atlas-status" role="status" aria-live="polite">Chargement de ta progression…</p>
+    <a class="atlas-link" href="carte-leonida.html">Continuer l’exploration de Leonida ↗</a>
+  </section>
+
       <label for="profile-pseudo">Ton pseudo public</label>
       <input id="profile-pseudo" maxlength="30">
       <button id="save-profile">Enregistrer mon pseudo</button>
@@ -247,6 +271,55 @@ const message = document.getElementById('auth-message');
 
 function showMessage(text) {
   message.textContent = text;
+}
+
+function readLocalObject(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) || '{}');
+    return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+  } catch (_) { return {}; }
+}
+
+async function loadLeonidaSummary(user) {
+  const obtainedNode = document.getElementById('member-atlas-obtained');
+  const favoritesNode = document.getElementById('member-atlas-favorites');
+  const statusNode = document.getElementById('member-atlas-status');
+  const track = document.getElementById('member-atlas-progress');
+  const fill = document.getElementById('member-atlas-fill');
+  statusNode.textContent = 'Chargement de ta progression…';
+
+  let progress = readLocalObject('pfLeonidaProgress');
+  let favorites = readLocalObject('pfLeonidaFavorites');
+  let cloudAvailable = false;
+  const { data: cloudState, error } = await supabase.from('leonida_user_state').select('progress, favorites').eq('user_id', user.id).maybeSingle();
+  if (!error && cloudState) {
+    progress = { ...progress, ...(cloudState.progress || {}) };
+    favorites = { ...favorites, ...(cloudState.favorites || {}) };
+    cloudAvailable = true;
+  }
+
+  let total = 0;
+  try {
+    const response = await fetch('./data/locations.json', { cache: 'no-store' });
+    if (!response.ok) throw new Error('Catalogue indisponible');
+    const records = await response.json();
+    total = records.filter(record => Number.isFinite(Number(record.x)) && Number.isFinite(Number(record.y))).length;
+  } catch (_) {
+    statusNode.textContent = 'Catalogue indisponible pour le moment. Tes données restent enregistrées.';
+  }
+
+  const obtained = Object.values(progress).filter(value => value === 'obtained').length;
+  const favoriteCount = Object.values(favorites).filter(Boolean).length;
+  const percent = total ? Math.min(100, Math.round(obtained / total * 100)) : 0;
+  obtainedNode.textContent = obtained.toLocaleString('fr-FR');
+  favoritesNode.textContent = favoriteCount.toLocaleString('fr-FR');
+  fill.style.width = percent + '%';
+  track.setAttribute('aria-valuemax', String(total || 100));
+  track.setAttribute('aria-valuenow', String(total ? Math.min(obtained, total) : 0));
+  track.setAttribute('aria-valuetext', total ? percent + ' %' : 'Progression indisponible');
+  if (total) statusNode.textContent = percent + ' % de la carte complétée · ' + obtained.toLocaleString('fr-FR') + ' / ' + total.toLocaleString('fr-FR') + ' repères' + (cloudAvailable ? ' · données du compte chargées' : ' · données de cet appareil');
+  else if (!error) statusNode.textContent = cloudAvailable ? 'Données du compte chargées.' : 'Progression locale affichée.';
+  if (error) console.warn('Pixel Francophone — lecture progression Leonida:', error);
 }
 
 function renderMember(user) {
@@ -283,6 +356,7 @@ avatar.src =
   user.user_metadata?.picture ||
   '';
   loadNotifications(user);
+  loadLeonidaSummary(user);
 }
 // PIXEL — Affichage des notifications
 async function loadNotifications(user) {
