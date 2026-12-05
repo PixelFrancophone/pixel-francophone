@@ -66,6 +66,11 @@ drop policy if exists "Membres retirent leurs abonnements" on public.profile_fol
 create policy "Membres retirent leurs abonnements"
 on public.profile_follows for delete to authenticated
 using (auth.uid() = follower_id);
+-- Le propriétaire d'un profil peut aussi retirer un abonné indésirable.
+drop policy if exists "Membres retirent leurs abonnés" on public.profile_follows;
+create policy "Membres retirent leurs abonnés"
+on public.profile_follows for delete to authenticated
+using ((select auth.uid()) = followed_id);
 revoke all privileges on table public.profile_follows from anon, authenticated;
 grant select on public.profile_follows to anon, authenticated;
 grant insert, delete on public.profile_follows to authenticated;
