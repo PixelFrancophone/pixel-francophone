@@ -226,6 +226,40 @@ body.light .collection-toggle{color:#7139a5}
  .detail-primary-actions button{font-size:10px;padding-inline:3px}
 }
 
+
+/* Résultats : cartes compactes et lisibles sur téléphone */
+@media(max-width:520px){
+ .results{grid-template-columns:minmax(0,1fr);gap:8px}
+ .results-panel-content{padding:0 8px 9px}
+ .item{
+  display:grid;grid-template-columns:minmax(0,1fr);
+  gap:0;padding:10px 11px;border-radius:11px;
+ }
+ .item strong{
+  margin:0;font-size:13px;line-height:1.35;
+  display:-webkit-box;-webkit-box-orient:vertical;
+  -webkit-line-clamp:2;overflow:hidden;
+ }
+ .item>small{
+  display:block;margin-top:3px;font-size:10px;
+  line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ }
+ .item-meta{gap:5px;margin-top:7px}
+ .item-status{padding:3px 6px;font-size:9px;white-space:nowrap}
+ .rarity{padding:3px 6px;font-size:9px}
+ .item-actions{display:flex;gap:7px;margin-top:8px}
+ .item-actions button{
+  flex:1;min-width:0;min-height:40px;padding:8px 9px;
+  border-radius:9px;font-size:10px;
+ }
+}
+@media(max-width:360px){
+ .item{padding:9px}
+ .item-meta{gap:4px}
+ .item-status,.rarity{font-size:8px}
+ .item-actions button{font-size:9px}
+}
+
 </style></head><body>
 <header class="top"><div class="brand">PIXEL <em>FRANCOPHONE</em> · CARTOGRAPHIE</div><div style="display:flex;gap:14px;align-items:center"><a href="compte.html">Espace membre</a><a href="cartes.html">← Retour aux cartes</a></div></header>
 <div class="shell"><div class="mapwrap"><div id="map" role="application" aria-label="Carte interactive de Leonida"></div><div id="mapCursorCoords" class="map-cursor-coords" aria-live="off">X : — · Y : —</div><details class="map-key" aria-label="Légende des repères"><summary class="map-key-title">Légende des couleurs</summary><div class="map-key-row"><i class="map-key-dot" style="background:#2389ff;color:#2389ff"></i>Lieux</div><div class="map-key-row"><i class="map-key-dot" style="background:#20bd78;color:#20bd78"></i>Activités</div><div class="map-key-row"><i class="map-key-dot" style="background:#ff9d32;color:#ff9d32"></i>Services</div><div class="map-key-row"><i class="map-key-dot" style="background:#a855f7;color:#a855f7"></i>Collectibles</div><div class="map-key-row"><i class="map-key-dot" style="background:#ef4444;color:#ef4444"></i>Armes</div><div class="map-key-note">Contour rose en pointillés : secteur indicatif</div></details><div class="map-tools" aria-label="Raccourcis de la carte"><button type="button" id="mapOverview" title="Revenir à la vue complète de Leonida">⌖ Vue globale</button><button type="button" id="mapFilters" title="Accéder à la recherche et aux filtres">☷ Recherche &amp; filtres</button><details class="map-tools-more"><summary>⋯ Outils</summary><div class="map-tools-menu"><button type="button" id="mapNearby" aria-pressed="false" title="Repérer les huit lieux les plus proches du centre de la carte">◎ Lieux proches</button><button type="button" id="mapMeasure" aria-pressed="false" title="Mesurer une distance entre deux points de la carte">↔ Mesurer</button><button type="button" id="mapClearTemporary" title="Effacer les mesures et repères temporaires">✕ Effacer les tracés</button><button type="button" id="mapNextResult" title="Centrer successivement chaque résultat filtré">↪ Résultat suivant</button><button type="button" id="mapReturnView" title="Revenir au cadrage précédent" disabled>↶ Retour à la vue</button><button type="button" id="mapCoordinates" aria-pressed="false" title="Cliquer sur la carte pour copier les coordonnées">⌗ Coordonnées</button><button type="button" id="mapGoCoordinates" title="Centrer la carte sur des coordonnées X/Y">⌖ Aller à X/Y</button><button type="button" id="mapShare" title="Copier un lien qui ouvre cette vue de la carte">↗ Partager la vue</button><button type="button" id="mapFavoriteView" title="Enregistrer cette vue ; Alt+clic pour remplacer la vue mémorisée">★ Enregistrer la vue</button><button type="button" id="mapFullscreen" aria-pressed="false" title="Afficher la carte en plein écran">⛶ Plein écran</button><button type="button" id="mapSectors" aria-pressed="true" title="Afficher ou masquer les contours et noms des secteurs">▧ Secteurs</button></div></details></div></div>
