@@ -366,9 +366,13 @@ async function loadActivityPreference(user) {
       console.warn('Pixel Francophone — préférence de partage :', saveError);
       return;
     }
+    if (!enabled) {
+      const { error: clearError } = await supabase.from('profile_activity').delete().eq('user_id', user.id);
+      if (clearError) console.warn('Pixel Francophone — suppression de l’ancien fil :', clearError);
+    }
     status.textContent = enabled
       ? 'Partage activé : tes prochaines découvertes seront visibles par tes abonnés.'
-      : 'Partage désactivé. Tes prochaines découvertes ne seront plus publiées.';
+      : 'Partage désactivé. Tes découvertes déjà publiées ont été effacées.';
   };
 }
 async function syncPublicProfile(user) {
@@ -419,9 +423,8 @@ avatar.src =
   user.user_metadata?.picture ||
   '';
   loadNotifications(user);
-  loadActivityPreference(user);
   loadLeonidaSummary(user);
-  syncPublicProfile(user);
+  syncPublicProfile(user).then(() => loadActivityPreference(user));
 }
 // PIXEL — Affichage des notifications
 async function loadNotifications(user) {
