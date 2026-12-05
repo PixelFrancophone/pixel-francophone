@@ -167,6 +167,7 @@ body.light .detail-coordinate-row button{color:#17616b!important}
   <div class="dashboard-stat"><strong id="dashboardFavorites">0</strong><span>Favoris</span></div>
   <div class="dashboard-stat"><strong id="dashboardViewed">0</strong><span>Consultés récemment</span></div>
  </section>
+ <div class="legend-actions" aria-label="Sauvegarde de la progression"><button type="button" id="exportMapBackup">↓ Exporter ma sauvegarde</button><button type="button" id="importMapBackup">↑ Importer une sauvegarde</button><input type="file" id="mapBackupFile" accept="application/json,.json" hidden></div><div class="muted" id="mapBackupStatus" role="status" aria-live="polite" style="font-size:10px;margin-top:5px">Sauvegarde transférable : progression, favoris, listes, thème et historique.</div>
  <div class="muted" style="font-size:10px;margin-top:10px">Derniers repères consultés</div>
  <div class="dashboard-recent" id="dashboardRecent"><span class="dashboard-empty">Aucun repère consulté pour le moment.</span></div><div class="muted" style="font-size:10px;margin-top:5px">Repères agrandis et renforcés sur la carte · leur taille augmente avec le zoom. Repère plus grand : obtenu · contour rose : favori.</div><div class="status" id="cloudSyncStatus" role="status" aria-live="polite">Vérification du compte…</div>
 </section>
@@ -364,6 +365,45 @@ const waink=[
 function setupChecklist(items,listId,countId,barId,storageKey,verb){let saved={};try{saved=JSON.parse(localStorage.getItem(storageKey)||"{}")||{}}catch(e){}const list=document.getElementById(listId);let filter="all";const filterBox=document.getElementById(listId==="weaponList"?"weaponFilters":"wainkFilters");function draw(){const q=$("search").value.trim().toLocaleLowerCase("fr");const shown=items.filter(x=>(filter==="all"||(listId==="weaponList"?x[5]===filter:x[2]===filter))&&(x[1]+" "+x[2]+" "+(x[3]||"")).toLocaleLowerCase("fr").includes(q));list.innerHTML=shown.map(x=>'<article class="collect-card"><strong>'+clean(x[1])+'</strong><small>'+clean(x[2])+(listId==='weaponList'?' · '+(x[5]==='melee'?'Corps à corps':'À distance'):'')+'</small>'+(x[3]?'<p>'+clean(x[3])+'</p>':'')+'<label><input type="checkbox" data-id="'+clean(x[0])+'" '+(saved[x[0]]?'checked':'')+'> '+verb+'</label></article>').join("")||'<p class="muted">'+(listId==='weaponList'&&filter==='unlockable'?'Aucune arme à débloquer confirmée dans la liste actuelle.':listId==='weaponList'&&filter==='equipment'?'Aucun équipement ou accessoire recensé dans la liste actuelle.':'Aucun résultat.')+'</p>';list.querySelectorAll("input").forEach(box=>box.addEventListener("change",()=>{saved[box.dataset.id]=box.checked;try{localStorage.setItem(storageKey,JSON.stringify(saved));scheduleCloudMapSave()}catch(e){}progress()}));progress()}function progress(){const n=items.filter(x=>saved[x[0]]).length;document.getElementById(countId).textContent=n+" / "+items.length;document.getElementById(barId).style.width=(n/items.length*100)+"%"}draw();filterBox.addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;filter=b.dataset.filter;filterBox.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));draw()});return draw}
 const renderWeapons=setupChecklist(weapons,"weaponList","weaponCount","weaponBar","pfMapWeapons","Trouvée en jeu");
 const renderWaink=setupChecklist(waink,"wainkList","wainkCount","wainkBar","pfMapWaink","Scanné en jeu");
+const backupKeys=['pfLeonidaProgress','pfLeonidaFavorites','pfMapWeapons','pfMapWaink','pfLeonidaHistory','pfLeonidaTheme','pfLeonidaSavedView'];
+const backupStatus=$('mapBackupStatus');
+$('exportMapBackup').addEventListener('click',()=>{
+ try{const payload={format:'pixel-francophone-leonida-backup',version:1,exportedAt:new Date().toISOString(),data:{}};
+ backupKeys.forEach(key=>{const raw=localStorage.getItem(key);if(raw!==null)payload.data[key]=JSON.parse(raw)});
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+ link.href=url;link.download='pixel-francophone-leonida-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+ backupStatus.textContent='Sauvegarde exportée. Transfère ce fichier sur ton autre appareil pour y importer ta progression.';
+ }catch(error){console.warn('Export de sauvegarde impossible',error);backupStatus.textContent='Impossible de créer la sauvegarde sur cet appareil.'}
+});
+$('importMapBackup').addEventListener('click',()=>$('mapBackupFile').click());
+$('mapBackupFile').addEventListener('change',event=>{
+ const file=event.target.files&&event.target.files[0];event.target.value='';if(!file)return;
+ if(file.size>2*1024*1024){backupStatus.textContent='Fichier trop volumineux (maximum 2 Mo).';return}
+ const reader=new FileReader();reader.onerror=()=>{backupStatus.textContent='Lecture du fichier impossible.'};
+ reader.onload=()=>{
+  try{
+   const payload=JSON.parse(String(reader.result||''));
+   if(!payload||payload.format!=='pixel-francophone-leonida-backup'||payload.version!==1||!payload.data||typeof payload.data!=='object'||Array.isArray(payload.data))throw new Error('format');
+   const data=payload.data,objectKeys=['pfLeonidaProgress','pfLeonidaFavorites','pfMapWeapons','pfMapWaink'];
+   objectKeys.forEach(key=>{if(data[key]!==undefined&&(!data[key]||typeof data[key]!=='object'||Array.isArray(data[key])))throw new Error('structure')});
+   if(data.pfLeonidaHistory!==undefined&&(!Array.isArray(data.pfLeonidaHistory)||!data.pfLeonidaHistory.every(x=>typeof x==='string')))throw new Error('historique');
+   if(data.pfLeonidaTheme!==undefined&&!['light','dark'].includes(data.pfLeonidaTheme))throw new Error('thème');
+   if(data.pfLeonidaSavedView!==undefined){const v=data.pfLeonidaSavedView;if(v!==null&&(!v||!Number.isFinite(v.lat)||!Number.isFinite(v.lng)||!Number.isFinite(v.zoom)||v.lat< -1024||v.lat>0||v.lng<0||v.lng>1024||v.zoom<0||v.zoom>7))throw new Error('vue')}
+   if(!confirm('Importer cette sauvegarde remplacera les données locales de la carte. Continuer ?'))return;
+   const previous={};backupKeys.forEach(key=>previous[key]=localStorage.getItem(key));
+   try{backupKeys.forEach(key=>{if(Object.prototype.hasOwnProperty.call(data,key))localStorage.setItem(key,JSON.stringify(data[key]));else localStorage.removeItem(key)})}
+   catch(storageError){backupKeys.forEach(key=>{try{if(previous[key]===null)localStorage.removeItem(key);else localStorage.setItem(key,previous[key])}catch(_){}});throw storageError}
+   const replaceObject=(target,value)=>{Object.keys(target).forEach(key=>delete target[key]);Object.assign(target,value||{})};
+   replaceObject(mapProgress,data.pfLeonidaProgress);replaceObject(mapFavorites,data.pfLeonidaFavorites);
+   recentHistory=(data.pfLeonidaHistory||[]).slice(0,30);savedMapView=data.pfLeonidaSavedView||null;
+   $('mapFavoriteView').textContent=savedMapView?'★ Revenir à ma vue':'★ Enregistrer la vue';
+   const light=data.pfLeonidaTheme==='light';document.body.classList.toggle('light',light);$('themeToggle').textContent=light?'🌙 Mode sombre':'☀️ Mode clair';$('themeToggle').setAttribute('aria-pressed',String(light));
+   renderWeapons();renderWaink();persistMapState();render();if(selectedRecord)showRecord(selectedRecord);
+   backupStatus.textContent='Sauvegarde importée avec succès. Progression restaurée sur cet appareil.';
+  }catch(error){console.warn('Import de sauvegarde refusé',error);backupStatus.textContent='Fichier invalide ou incompatible. Aucune sauvegarde importée.'}
+ };
+ reader.readAsText(file);
+});
 $("search").addEventListener("input",()=>{renderWeapons();renderWaink()});
 
 })();
