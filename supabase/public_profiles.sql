@@ -6,9 +6,17 @@ create table if not exists public.public_profiles (
   user_id uuid primary key references auth.users(id) on delete cascade,
   pseudo text not null check (char_length(pseudo) between 2 and 30),
   avatar_url text,
+  obtained_count integer not null default 0 check (obtained_count >= 0),
+  favorites_count integer not null default 0 check (favorites_count >= 0),
+  completion_percent integer not null default 0 check (completion_percent between 0 and 100),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.public_profiles
+  add column if not exists obtained_count integer not null default 0,
+  add column if not exists favorites_count integer not null default 0,
+  add column if not exists completion_percent integer not null default 0;
 
 alter table public.public_profiles enable row level security;
 
