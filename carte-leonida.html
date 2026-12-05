@@ -520,7 +520,7 @@ $('activeFilterChips').addEventListener('click',e=>{
  if(key==='search')$('search').value='';
  else if(key==='category'){active='all';document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('active',b.dataset.kind==='all'))}
  else if(key.startsWith('hidden:')){const category=key.slice(7);const input=document.querySelector('#legendOptions input[data-category="'+category+'"]');if(input){input.checked=true;visibleCategories.add(category)}}
- else if(key==='area'){$('areaFilter').value='all';highlightSector('all')}
+ else if(key==='area'){$('areaFilter').value='all';$('clearAreaFilter').hidden=true;highlightSector('all')}
  else if(key==='type')$('typeFilter').value='all';
  else if(key==='rarity')$('rarityFilter').value='all';
  else if(key==='favorites'){favoritesFilter=false;$('favoritesOnly').setAttribute('aria-pressed','false')}
