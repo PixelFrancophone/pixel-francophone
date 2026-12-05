@@ -443,7 +443,7 @@ async function loadNotifications(user) {
 
   const { data: notifications, error } = await supabase
     .from('notifications')
-    .select('id, article_slug, message, created_at, read_at')
+    .select('id, article_slug, message, notification_type, actor_id, activity_id, created_at, read_at')
     .eq('recipient_id', user.id)
     .order('created_at', { ascending: false });
 
@@ -495,8 +495,16 @@ if (unreadCount > 0) {
     date.textContent = new Date(notification.created_at).toLocaleString('fr-FR');
 
     const link = document.createElement('a');
-    link.href = 'article.html?slug=' + encodeURIComponent(notification.article_slug);
-    link.textContent = 'Voir la discussion';
+    if (notification.notification_type === 'new_follower' && notification.actor_id) {
+      link.href = 'profil.html?id=' + encodeURIComponent(notification.actor_id);
+      link.textContent = 'Voir son profil';
+    } else if (notification.notification_type === 'new_discovery') {
+      link.href = 'fil-activite.html';
+      link.textContent = 'Voir le fil d’activité';
+    } else {
+      link.href = 'article.html?slug=' + encodeURIComponent(notification.article_slug || '');
+      link.textContent = 'Voir la discussion';
+    }
     link.style.color = 'var(--purple)';
     link.style.fontWeight = '700';
 
