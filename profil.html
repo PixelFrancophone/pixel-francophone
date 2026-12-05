@@ -36,7 +36,7 @@ function notice(text){root.innerHTML='<p class="eyebrow">COMMUNAUTÉ PIXEL FRANC
 if(!id || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)){
  notice('Ce lien de profil est incomplet ou invalide.');
 }else{
- const {data:profile,error}=await supabase.from('public_profiles').select('user_id,pseudo,avatar_url,created_at').eq('user_id',id).maybeSingle();
+ const {data:profile,error}=await supabase.from('public_profiles').select('user_id,pseudo,avatar_url,obtained_count,favorites_count,completion_percent,created_at').eq('user_id',id).maybeSingle();
  if(error) notice('Les profils publics ne sont pas encore configurés. Réessaie après activation de la table communautaire dans Supabase.');
  else if(!profile) notice('Ce profil n’est pas encore publié. Son propriétaire doit se connecter à son espace membre.');
  else{
@@ -45,7 +45,7 @@ if(!id || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]
   root.querySelector('#since').textContent='Membre depuis le '+new Date(profile.created_at).toLocaleDateString('fr-FR');
   const avatar=root.querySelector('#avatar');avatar.src=profile.avatar_url||'assets/pixel-logo-final.png';
   // Les statistiques détaillées restent privées tant qu’un partage explicite n’est pas proposé.
-  root.querySelector('#obtained').textContent='—';root.querySelector('#favorites').textContent='—';
+  root.querySelector('#obtained').textContent=Number(profile.obtained_count||0).toLocaleString('fr-FR');root.querySelector('#favorites').textContent=Number(profile.favorites_count||0).toLocaleString('fr-FR');\n  const pct=Math.max(0,Math.min(100,Number(profile.completion_percent)||0));root.querySelector('#fill').style.width=pct+'%';root.querySelector('#progress').setAttribute('aria-valuenow',String(pct));root.querySelector('#progress-label').textContent=pct+' % de la carte complétée';
  }
 }
 </script>
