@@ -87,12 +87,19 @@ create index if not exists profile_activity_user_created_idx
   on public.profile_activity (user_id, created_at desc);
 alter table public.profile_activity enable row level security;
 drop policy if exists "Activité partagée visible" on public.profile_activity;
-create policy "Activité partagée visible"
-on public.profile_activity for select to anon, authenticated
-using (exists (
-  select 1 from public.public_profiles p
-  where p.user_id = profile_activity.user_id and p.share_activity = true
-));
+create policy "Activité visible aux abonnés"
+on public.profile_activity for select to authenticated
+using (
+  auth.uid() is not null
+  and exists (
+    select 1
+    from public.profile_follows f
+    join public.public_profiles p on p.user_id = profile_activity.user_id
+    where f.follower_id = auth.uid()
+      and f.followed_id = profile_activity.user_id
+      and p.share_activity = true
+  )
+);
 drop policy if exists "Membre publie sa propre activité" on public.profile_activity;
 create policy "Membre publie sa propre activité"
 on public.profile_activity for insert to authenticated
