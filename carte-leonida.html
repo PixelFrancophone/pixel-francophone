@@ -135,6 +135,18 @@ body.light .map-tools button{background:#f2effa;color:#20243b;box-shadow:0 2px 7
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 
+
+/* Fiche de lieu : actions prioritaires, métadonnées à la demande */
+.detail-primary-actions{margin-top:13px}
+.detail-more{margin-top:12px;border-top:1px solid #ffffff20;padding-top:9px}
+.detail-more>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;color:var(--muted);font-size:11px;font-weight:700}
+.detail-more>summary::-webkit-details-marker{display:none}
+.detail-more>summary::after{content:'＋';margin-left:auto;color:var(--cyan);font-size:15px}
+.detail-more[open]>summary::after{content:'−'}
+.detail-more .detail-meta{margin-top:10px}
+.detail-more .detail-coordinate-row{margin-top:10px}
+body.light .detail-more>summary{color:#596078}
+
 /* Fiche de lieu enrichie */
 .detail{position:relative;overflow:hidden;padding:16px;border-color:#a855f7;background:radial-gradient(ellipse at 100% 0%,#6b329044,transparent 48%),linear-gradient(145deg,#1d1b3a,#12172b);box-shadow:0 12px 30px #0004}
 .detail.open{display:block;animation:detail-in .22s ease-out}
@@ -230,9 +242,12 @@ body.light .collection-toggle{color:#7139a5}
  <div class="detail-location" id="detailLocation">Leonida</div>
  <p id="detailBody"></p>
  <div class="detail-state" id="detailState" aria-live="polite"></div>
- <div class="detail-meta" id="detailMeta"></div>
- <div class="detail-coordinate-row"><span id="detailCoordinates">X : — · Y : —</span><div class="detail-coordinate-actions"><button type="button" id="detailCopyCoordinates">⌗ Coordonnées</button><button type="button" id="detailShareLink">↗ Partager</button></div></div>
- <div class="legend-actions"><button type="button" id="detailObtained">✓ Obtenu</button><button type="button" id="detailToFind">À trouver</button><button type="button" id="detailFavorite">☆ Favori</button></div>
+ <div class="legend-actions detail-primary-actions"><button type="button" id="detailObtained">✓ Obtenu</button><button type="button" id="detailToFind">À trouver</button><button type="button" id="detailFavorite">☆ Favori</button></div>
+ <details class="detail-more">
+  <summary>Informations complémentaires</summary>
+  <div class="detail-meta" id="detailMeta"></div>
+  <div class="detail-coordinate-row"><span id="detailCoordinates">X : — · Y : —</span><div class="detail-coordinate-actions"><button type="button" id="detailCopyCoordinates">⌗ Coordonnées</button><button type="button" id="detailShareLink">↗ Partager</button></div></div>
+ </details>
 </section>
 
 
