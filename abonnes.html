@@ -11,53 +11,78 @@
 header{padding:18px 22px;background:#ffffffd9;border-bottom:1px solid var(--line)}.brand{display:block;width:min(190px,60%);margin:auto}.brand img{display:block;width:100%}
 main{width:min(820px,calc(100% - 32px));margin:45px auto}.panel{padding:28px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 20px 60px #2c183010}
 h1{margin:0;font:700 46px/.95 Teko,sans-serif;text-transform:uppercase}.intro,#status{color:var(--muted)}#list{display:grid;gap:12px;margin-top:22px}
-.member{display:flex;align-items:center;gap:15px;padding:14px;border:1px solid var(--line);border-radius:15px}.avatar{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#f4eaff}.details{flex:1;min-width:0}.details strong{display:block;font-weight:800}.details small{color:var(--muted)}.member a{color:var(--purple);font-weight:800;text-decoration:none;white-space:nowrap}.remove-follower{border:1px solid #eadcf7;border-radius:20px;background:#fff;color:#8b279f;padding:8px 12px;font:700 12px Inter,Arial,sans-serif;cursor:pointer}.remove-follower:disabled{opacity:.55;cursor:wait}.member .member-link{display:block}
+.member{display:flex;align-items:center;gap:15px;padding:14px;border:1px solid var(--line);border-radius:15px}.avatar{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#f4eaff}.details{flex:1;min-width:0}.details strong{display:block;font-weight:800}.details small{color:var(--muted)}.member a{color:var(--purple);font-weight:800;text-decoration:none;white-space:nowrap}.remove-follower{border:1px solid #eadcf7;border-radius:20px;background:#fff;color:#8b279f;padding:8px 12px;font:700 12px Inter,Arial,sans-serif;cursor:pointer}.remove-follower:disabled{opacity:.55;cursor:wait}.member .member-link{display:block}.subheading{margin:30px 0 0;font:700 25px/1 Teko,sans-serif;color:var(--purple)}#blocked-list{display:grid;gap:12px;margin-top:12px}.block-action{border-color:#f1d8dc;color:#a52a43}.unblock-action{border-color:#d9e8dd;color:#277446}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.actions a{padding:11px 16px;border-radius:25px;background:var(--grad);color:#fff;text-decoration:none;font-weight:800;font-size:13px}.actions a.secondary{background:#f3eaff;color:var(--purple)}
 @media(max-width:560px){main{margin:25px auto}.panel{padding:20px}.member{align-items:flex-start;flex-wrap:wrap}.member .details{min-width:calc(100% - 78px)}.member a{font-size:12px}.member-link{margin-left:73px}.remove-follower{margin-left:auto}}
 </style></head>
 <body><header><a class="brand" href="index.html"><img src="assets/pixel-logo-final.png" alt="PIXEL FRANCOPHONE"></a></header>
-<main><section class="panel"><p style="color:var(--purple);font-size:11px;font-weight:800;letter-spacing:.14em">COMMUNAUTÉ PIXEL FRANCOPHONE</p><h1>MES ABONNÉS</h1><p class="intro">Découvre les membres qui suivent ton profil et retrouve leur espace public.</p><p id="status" role="status" aria-live="polite">Chargement de tes abonnés…</p><div id="list"></div><div class="actions"><a href="communaute.html">Découvrir la communauté ↗</a><a class="secondary" href="abonnements.html">Mes abonnements</a><a class="secondary" href="compte.html">Mon espace membre</a></div></section></main>
+<main><section class="panel"><p style="color:var(--purple);font-size:11px;font-weight:800;letter-spacing:.14em">COMMUNAUTÉ PIXEL FRANCOPHONE</p><h1>MES ABONNÉS</h1><p class="intro">Découvre les membres qui suivent ton profil et retrouve leur espace public.</p><p id="status" role="status" aria-live="polite">Chargement de tes abonnés…</p><div id="list"></div><h2 class="subheading">MEMBRES BLOQUÉS</h2><p class="intro">Les membres bloqués ne peuvent plus te suivre et tu ne peux plus les suivre. Tu peux les débloquer ici.</p><p id="blocked-status" role="status" aria-live="polite">Chargement…</p><div id="blocked-list"></div><div class="actions"><a href="communaute.html">Découvrir la communauté ↗</a><a class="secondary" href="abonnements.html">Mes abonnements</a><a class="secondary" href="compte.html">Mon espace membre</a></div></section></main>
 <script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const supabase=createClient('https://gucodzwgpwkpdjggmqlx.supabase.co','sb_publishable_ghnFjAbQiBCD7WHjUJe72Q_xJ7mWRn0');
 const status=document.getElementById('status'),list=document.getElementById('list');
+const blockedStatus=document.getElementById('blocked-status'),blockedList=document.getElementById('blocked-list');
 const {data:{session}}=await supabase.auth.getSession();
-if(!session){status.textContent='Connecte-toi pour consulter les membres qui te suivent.';}
+if(!session){status.textContent='Connecte-toi pour consulter tes abonnés.';blockedStatus.textContent='Connecte-toi pour gérer tes membres bloqués.';}
 else{
- const {data:follows,error}=await supabase.from('profile_follows').select('follower_id,created_at').eq('followed_id',session.user.id).order('created_at',{ascending:false});
- if(error){status.textContent='Impossible de charger tes abonnés pour le moment.';}
- else if(!follows?.length){status.textContent='Tu n’as pas encore d’abonné. Partage ton profil pour faire découvrir tes aventures !';}
+ const uid=session.user.id;
+ const [fr,br]=await Promise.all([
+  supabase.from('profile_follows').select('follower_id').eq('followed_id',uid).order('created_at',{ascending:false}),
+  supabase.from('profile_blocks').select('blocked_id').eq('blocker_id',uid).order('created_at',{ascending:false})
+ ]);
+ const follows=fr.data||[],blocks=br.data||[];
+ const ids=[...new Set([...follows.map(x=>x.follower_id),...blocks.map(x=>x.blocked_id)])];
+ const pr=ids.length?await supabase.from('public_profiles').select('user_id,pseudo,avatar_url,obtained_count,completion_percent').in('user_id',ids):{data:[],error:null};
+ if(fr.error)status.textContent='Impossible de charger tes abonnés.';
+ if(br.error)blockedStatus.textContent='Impossible de charger ta liste de blocage.';
+ if(pr.error){status.textContent='Impossible de charger les profils.';blockedStatus.textContent='Impossible de charger les profils bloqués.';}
  else{
-  const ids=follows.map(item=>item.follower_id);
-  const {data:profiles,error:profileError}=await supabase.from('public_profiles').select('user_id,pseudo,avatar_url,obtained_count,completion_percent,updated_at').in('user_id',ids);
-  if(profileError){status.textContent='Impossible de charger les profils de tes abonnés.';}
-  else{
-   const byId=new Map((profiles||[]).map(profile=>[profile.user_id,profile]));
-   let visibleCount=0;
-   follows.forEach(follow=>{
-    const profile=byId.get(follow.follower_id);if(!profile)return;
-    const card=document.createElement('article');card.className='member';
-    const avatar=document.createElement('img');avatar.className='avatar';avatar.alt='';avatar.src=profile.avatar_url||'assets/pixel-logo-final.png';
-    const details=document.createElement('div');details.className='details';
-    const name=document.createElement('strong');name.textContent=profile.pseudo;
-    const meta=document.createElement('small');const date=profile.updated_at?new Date(profile.updated_at).toLocaleDateString('fr-FR'):'—';meta.textContent=Number(profile.obtained_count||0).toLocaleString('fr-FR')+' repères · '+Number(profile.completion_percent||0)+' % · profil actualisé le '+date;
-    details.append(name,meta);
-    const link=document.createElement('a');link.className='member-link';link.href='profil.html?id='+encodeURIComponent(profile.user_id);link.textContent='Voir le profil ↗';
-    const remove=document.createElement('button');remove.type='button';remove.className='remove-follower';remove.textContent='Retirer';
-    remove.setAttribute('aria-label','Retirer '+(profile.pseudo||'ce membre')+' de mes abonnés');
-    remove.addEventListener('click',async()=>{
-     if(!window.confirm('Retirer '+(profile.pseudo||'ce membre')+' de tes abonnés ? Cette personne ne te suivra plus, mais pourra te suivre à nouveau plus tard.'))return;
-     remove.disabled=true;remove.textContent='Retrait…';
-     const {data:deleted,error:deleteError}=await supabase.from('profile_follows').delete().eq('followed_id',session.user.id).eq('follower_id',profile.user_id).select('follower_id');
-     if(deleteError||!deleted?.length){remove.disabled=false;remove.textContent='Réessayer';status.textContent='Impossible de retirer cet abonné. Réessaie dans un instant.';return;}
-     card.remove();visibleCount--;
-     status.textContent=visibleCount+' membre(s) te suivent.';
-     if(visibleCount===0)status.textContent='Tu n’as plus d’abonné pour le moment. Partage ton profil pour faire découvrir tes aventures !';
-    });
-    card.append(avatar,details,link,remove);list.appendChild(card);visibleCount++;
-   });
-   status.textContent=visibleCount+' membre(s) te suivent.';
+  const map=new Map((pr.data||[]).map(p=>[p.user_id,p]));let count=0;
+  function cardFor(p){
+   const c=document.createElement('article');c.className='member';
+   const img=document.createElement('img');img.className='avatar';img.alt='';img.src=p.avatar_url||'assets/pixel-logo-final.png';
+   const d=document.createElement('div');d.className='details';
+   const n=document.createElement('strong');n.textContent=p.pseudo||'Membre PIXEL';
+   const m=document.createElement('small');m.textContent=Number(p.obtained_count||0).toLocaleString('fr-FR')+' repères · '+Number(p.completion_percent||0)+' %';
+   d.append(n,m);const a=document.createElement('a');a.className='member-link';a.href='profil.html?id='+encodeURIComponent(p.user_id);a.textContent='Voir le profil ↗';
+   c.append(img,d,a);return c;
   }
+  function updateCount(){status.textContent=count+' membre(s) te suivent.';if(!count)status.textContent='Tu n’as plus d’abonné pour le moment.';}
+  function addBlocked(p){
+   const c=cardFor(p);const b=document.createElement('button');b.className='remove-follower unblock-action';b.textContent='Débloquer';
+   b.addEventListener('click',async()=>{
+    if(!confirm('Débloquer '+(p.pseudo||'ce membre')+' ? Il pourra à nouveau te suivre.'))return;
+    b.disabled=true;b.textContent='Déblocage…';
+    const {data,error}=await supabase.from('profile_blocks').delete().eq('blocker_id',uid).eq('blocked_id',p.user_id).select('blocked_id');
+    if(error||!data?.length){b.disabled=false;b.textContent='Réessayer';blockedStatus.textContent='Impossible de débloquer ce membre.';return;}
+    c.remove();blockedStatus.textContent=blockedList.children.length+' membre(s) bloqué(s).';
+   });
+   c.append(b);blockedList.prepend(c);blockedStatus.textContent=blockedList.children.length+' membre(s) bloqué(s).';
+  }
+  follows.forEach(f=>{
+   const p=map.get(f.follower_id);if(!p)return;const c=cardFor(p);
+   const remove=document.createElement('button');remove.className='remove-follower';remove.textContent='Retirer';
+   remove.addEventListener('click',async()=>{
+    if(!confirm('Retirer '+(p.pseudo||'ce membre')+' de tes abonnés ? Il pourra te suivre à nouveau plus tard.'))return;
+    remove.disabled=true;remove.textContent='Retrait…';
+    const {data,error}=await supabase.from('profile_follows').delete().eq('followed_id',uid).eq('follower_id',p.user_id).select('follower_id');
+    if(error||!data?.length){remove.disabled=false;remove.textContent='Réessayer';status.textContent='Impossible de retirer cet abonné.';return;}
+    c.remove();count--;updateCount();
+   });
+   const block=document.createElement('button');block.className='remove-follower block-action';block.textContent='Bloquer';
+   block.addEventListener('click',async()=>{
+    if(!confirm('Bloquer '+(p.pseudo||'ce membre')+' ? Vous ne pourrez plus vous suivre mutuellement. Les abonnements entre vous seront supprimés.'))return;
+    block.disabled=true;block.textContent='Blocage…';
+    const {error}=await supabase.from('profile_blocks').insert({blocker_id:uid,blocked_id:p.user_id});
+    if(error){block.disabled=false;block.textContent='Réessayer';status.textContent='Impossible de bloquer ce membre.';return;}
+    c.remove();count--;updateCount();addBlocked(p);
+   });
+   c.append(remove,block);list.append(c);count++;
+  });
+  updateCount();
+  blocks.forEach(x=>{const p=map.get(x.blocked_id);if(p)addBlocked(p);});
+  if(br.error)blockedStatus.textContent='Impossible de charger ta liste de blocage.';
+  if(!blocks.length&&!br.error)blockedStatus.textContent='Aucun membre bloqué.';
  }
 }
 </script></body></html>
