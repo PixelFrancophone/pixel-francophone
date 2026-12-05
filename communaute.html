@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Communauté — PIXEL FRANCOPHONE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17131d;--muted:#77717f;--line:#ece7f1;--purple:#922bff;--grad:linear-gradient(105deg,#ec00c8,#922bff 48%,#ff7135 78%,#ffc400)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#f4e8ff 0,transparent 55%),#faf9fc;color:var(--ink);font:15px/1.6 Inter,Arial,sans-serif}
+header{padding:18px 22px;background:#ffffffdf;border-bottom:1px solid var(--line)}.brand{display:block;width:min(190px,60%);margin:auto}.brand img{display:block;width:100%}
+main{width:min(1040px,calc(100% - 32px));margin:48px auto}.eyebrow{color:var(--purple);font-size:11px;font-weight:800;letter-spacing:.15em}.heading{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}h1{font:700 56px/.9 Teko,sans-serif;text-transform:uppercase;margin:8px 0}.intro{color:var(--muted);max-width:620px;margin:12px 0 25px}
+.search{width:min(360px,100%);padding:13px 16px;border:1px solid var(--line);border-radius:13px;background:#fff;font:inherit;outline:none}.search:focus{border-color:var(--purple);box-shadow:0 0 0 3px #922bff18}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:15px}.member{display:flex;align-items:center;gap:13px;min-width:0;padding:17px;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:0 8px 25px #21142f08;text-decoration:none;color:inherit;transition:transform .18s,border-color .18s}.member:hover{transform:translateY(-3px);border-color:#d8b8ff}.avatar{width:58px;height:58px;flex:none;border-radius:50%;object-fit:cover;background:#f4eaff;border:2px solid #f0e2ff}.member-copy{min-width:0}.name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}.sub{display:block;color:var(--muted);font-size:12px}.progress{height:5px;margin-top:8px;border-radius:9px;background:#eee8f3;overflow:hidden}.progress span{display:block;height:100%;background:var(--grad)}.notice{padding:25px;border:1px dashed #d9c9e8;border-radius:16px;background:#fff;color:var(--muted);text-align:center}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}.actions a{padding:11px 16px;border-radius:25px;background:var(--grad);color:#fff;text-decoration:none;font-weight:800;font-size:13px}.actions a.secondary{background:#f1e7fc;color:var(--purple)}@media(max-width:560px){main{margin:30px auto}h1{font-size:46px}.heading{align-items:stretch}}
+</style></head>
+<body>
+<header><a class="brand" href="index.html"><img src="assets/pixel-logo-final.png" alt="PIXEL FRANCOPHONE"></a></header>
+<main>
+<div class="heading"><div><p class="eyebrow">PIXEL FRANCOPHONE · COMMUNAUTÉ</p><h1>LES MEMBRES</h1></div><input id="search" class="search" type="search" placeholder="Rechercher un pseudo…" aria-label="Rechercher un membre"></div>
+<p class="intro">Découvre les membres de la communauté et leurs explorations de Leonida.</p>
+<div id="status" class="notice" role="status" aria-live="polite">Chargement des profils…</div>
+<div id="members" class="grid" aria-label="Liste des membres"></div>
+<div class="actions"><a href="compte.html">Créer mon profil ↗</a><a class="secondary" href="index.html">Retour à l’accueil</a></div>
+</main>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase=createClient('https://gucodzwgpwkpdjggmqlx.supabase.co','sb_publishable_ghnFjAbQiBCD7WHjUJe72Q_xJ7mWRn0');
+const list=document.getElementById('members'),status=document.getElementById('status'),search=document.getElementById('search');
+let profiles=[];
+function render(){
+ const term=search.value.trim().toLocaleLowerCase('fr');
+ const visible=profiles.filter(p=>(p.pseudo||'').toLocaleLowerCase('fr').includes(term));
+ list.replaceChildren();
+ visible.forEach(p=>{
+  const link=document.createElement('a');link.className='member';link.href='profil.html?id='+encodeURIComponent(p.user_id);
+  const img=document.createElement('img');img.className='avatar';img.alt='';img.src=p.avatar_url||'assets/pixel-logo-final.png';
+  const copy=document.createElement('span');copy.className='member-copy';
+  const name=document.createElement('span');name.className='name';name.textContent=p.pseudo||'Membre PIXEL';
+  const sub=document.createElement('span');sub.className='sub';sub.textContent=Number(p.obtained_count||0).toLocaleString('fr-FR')+' repères obtenus · '+(Number(p.completion_percent)||0)+' %';
+  const bar=document.createElement('span');bar.className='progress';bar.setAttribute('aria-hidden','true');const fill=document.createElement('span');fill.style.width=Math.max(0,Math.min(100,Number(p.completion_percent)||0))+'%';bar.appendChild(fill);
+  copy.append(name,sub,bar);link.append(img,copy);list.appendChild(link);
+ });
+ status.textContent=visible.length?visible.length+' membre(s) affiché(s).':(profiles.length?'Aucun membre ne correspond à ta recherche.':'Aucun profil public pour le moment.');
+}
+search.addEventListener('input',render);
+const {data,error}=await supabase.from('public_profiles').select('user_id,pseudo,avatar_url,obtained_count,completion_percent,updated_at').order('updated_at',{ascending:false}).limit(100);
+if(error){status.textContent='Impossible de charger les membres. Vérifie que la table public_profiles est créée dans Supabase.';}
+else{profiles=data||[];render();}
+</script></body></html>
