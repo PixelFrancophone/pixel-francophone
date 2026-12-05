@@ -27,6 +27,7 @@ import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2
 const supabase=createClient('https://gucodzwgpwkpdjggmqlx.supabase.co','sb_publishable_ghnFjAbQiBCD7WHjUJe72Q_xJ7mWRn0');
 const list=document.getElementById('members'),status=document.getElementById('status'),search=document.getElementById('search');
 let profiles=[];
+let blockedIds=new Set();
 function render(){
  const term=search.value.trim().toLocaleLowerCase('fr');
  const visible=profiles.filter(p=>(p.pseudo||'').toLocaleLowerCase('fr').includes(term));
@@ -43,7 +44,13 @@ function render(){
  status.textContent=visible.length?visible.length+' membre(s) affiché(s).':(profiles.length?'Aucun membre ne correspond à ta recherche.':'Aucun profil public pour le moment.');
 }
 search.addEventListener('input',render);
+const {data:{session}}=await supabase.auth.getSession();
+if(session){
+ const {data:blocks,error:blockError}=await supabase.from('profile_blocks').select('blocked_id').eq('blocker_id',session.user.id);
+ if(blockError){status.textContent='Impossible de charger tes préférences de blocage. Réessaie dans un instant.';}
+ else{blockedIds=new Set((blocks||[]).map(item=>item.blocked_id));}
+}
 const {data,error}=await supabase.from('public_profiles').select('user_id,pseudo,avatar_url,obtained_count,completion_percent,updated_at').order('updated_at',{ascending:false}).limit(100);
 if(error){status.textContent='Impossible de charger les membres. Vérifie que la table public_profiles est créée dans Supabase.';}
-else{profiles=data||[];render();}
+else{profiles=(data||[]).filter(profile=>!blockedIds.has(profile.user_id));render();}
 </script></body></html>
