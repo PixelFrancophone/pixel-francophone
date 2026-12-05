@@ -312,6 +312,18 @@ async function loadLeonidaSummary(user) {
   const obtained = Object.values(progress).filter(value => value === 'obtained').length;
   const favoriteCount = Object.values(favorites).filter(Boolean).length;
   const percent = total ? Math.min(100, Math.round(obtained / total * 100)) : 0;
+  const publicPseudo = user.user_metadata?.display_name || user.user_metadata?.full_name || user.user_metadata?.name || 'Membre PIXEL';
+  const publicAvatar = user.user_metadata?.avatar_url || user.user_metadata?.picture || null;
+  const { error: publicStatsError } = await supabase.from('public_profiles').upsert({
+    user_id: user.id,
+    pseudo: publicPseudo,
+    avatar_url: publicAvatar,
+    obtained_count: obtained,
+    favorites_count: favoriteCount,
+    completion_percent: percent,
+    updated_at: new Date().toISOString()
+  }, { onConflict: 'user_id' });
+  if (publicStatsError) console.warn('Pixel Francophone — publication des statistiques :', publicStatsError);
   obtainedNode.textContent = obtained.toLocaleString('fr-FR');
   favoritesNode.textContent = favoriteCount.toLocaleString('fr-FR');
   fill.style.width = percent + '%';
