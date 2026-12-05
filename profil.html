@@ -70,6 +70,7 @@ if(!id || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]
       blockButton.disabled=false;
       if(result.error){blockButton.textContent='Action impossible, réessaie';return;}
       blocked=!blocked;paintBlock();
+      if(!blocked)followButton.textContent=following?'Ne plus suivre':'Suivre ce membre';
       const {count}=await supabase.from('profile_follows').select('*',{count:'exact',head:true}).eq('followed_id',id);
       root.querySelector('#followers').textContent=Number(count||0).toLocaleString('fr-FR');
     });
