@@ -442,6 +442,17 @@ async function loadNotifications(user) {
 
   section.innerHTML = '<h2>MES NOTIFICATIONS</h2><p>Chargement...</p>';
 
+  const { data: blocks, error: blockError } = await supabase
+    .from('profile_blocks')
+    .select('blocked_id')
+    .eq('blocker_id', user.id);
+
+  if (blockError) {
+    section.textContent = 'Impossible de vérifier tes préférences de blocage. Les notifications sont masquées par précaution.';
+    return;
+  }
+
+  const blockedIds = new Set((blocks || []).map(block => block.blocked_id));
   const { data: notifications, error } = await supabase
     .from('notifications')
     .select('id, article_slug, message, notification_type, actor_id, activity_id, created_at, read_at')
@@ -453,7 +464,7 @@ async function loadNotifications(user) {
     return;
   }
 
-  const safeNotifications = notifications || []; const unreadCount = safeNotifications.filter(notification => !notification.read_at).length;  section.innerHTML = '<h2>MES NOTIFICATIONS <span class="notification-count">' + unreadCount + '</span></h2>';
+  const safeNotifications = (notifications || []).filter(notification => !notification.actor_id || !blockedIds.has(notification.actor_id)); const unreadCount = safeNotifications.filter(notification => !notification.read_at).length;  section.innerHTML = '<h2>MES NOTIFICATIONS <span class="notification-count">' + unreadCount + '</span></h2>';
 if (unreadCount > 0) {
   const readAllButton = document.createElement('button');
   readAllButton.textContent = 'Tout marquer comme lu';
