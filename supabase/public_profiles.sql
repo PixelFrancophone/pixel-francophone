@@ -106,3 +106,9 @@ with check (
 revoke all privileges on table public.profile_activity from anon, authenticated;
 grant select on public.profile_activity to anon, authenticated;
 grant insert on public.profile_activity to authenticated;
+
+drop policy if exists "Membre efface sa propre activité" on public.profile_activity;
+create policy "Membre efface sa propre activité"
+on public.profile_activity for delete to authenticated
+using (auth.uid() = user_id);
+grant delete on public.profile_activity to authenticated;
