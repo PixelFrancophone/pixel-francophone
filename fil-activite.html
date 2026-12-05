@@ -20,10 +20,16 @@ const status=document.getElementById('status'),feed=document.getElementById('fee
 const {data:{session}}=await supabase.auth.getSession();
 if(!session){status.textContent='Connecte-toi pour consulter le fil des membres que tu suis.';}
 else{
- const {data:follows,error:followError}=await supabase.from('profile_follows').select('followed_id').eq('follower_id',session.user.id);
- if(followError){status.textContent='Impossible de charger tes abonnements.';}
- else if(!follows?.length){status.textContent='Tu ne suis encore aucun membre. Découvre la communauté pour alimenter ton fil.';}
+ const uid=session.user.id;
+ const {data:blocks,error:blockError}=await supabase.from('profile_blocks').select('blocked_id').eq('blocker_id',uid);
+ if(blockError){status.textContent='Impossible de vérifier tes préférences de blocage. Le fil reste masqué par sécurité.';}
  else{
+  const blockedIds=new Set((blocks||[]).map(item=>item.blocked_id));
+  const {data:allFollows,error:followError}=await supabase.from('profile_follows').select('followed_id').eq('follower_id',uid);
+  const follows=(allFollows||[]).filter(item=>!blockedIds.has(item.followed_id));
+  if(followError){status.textContent='Impossible de charger tes abonnements.';}
+  else if(!follows.length){status.textContent='Tu ne suis encore aucun membre. Découvre la communauté pour alimenter ton fil.';}
+  else{
   const ids=follows.map(item=>item.followed_id);
   const {data:events,error}=await supabase.from('profile_activity').select('id,user_id,event_type,record_name,category,created_at').in('user_id',ids).order('created_at',{ascending:false}).limit(60);
   if(error){status.textContent='Le fil est momentanément indisponible.';console.warn('Pixel Francophone — fil activité:',error);}
@@ -44,6 +50,7 @@ else{
     const link=document.createElement('p');const anchor=document.createElement('a');anchor.href='profil.html?id='+encodeURIComponent(profile.user_id);anchor.textContent='Voir le profil ↗';anchor.style.color='var(--purple)';anchor.style.fontWeight='700';link.appendChild(anchor);
     body.append(name,line,tag,document.createTextNode(' '),date,link);card.append(avatar,body);feed.appendChild(card);
    });
+  }
   }
  }
 }
