@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profil membre — PIXEL FRANCOPHONE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17131d;--muted:#77717f;--line:#ece7f1;--purple:#922bff;--grad:linear-gradient(105deg,#ec00c8,#922bff 48%,#ff7135 78%,#ffc400)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#f4e8ff 0,transparent 55%),#faf9fc;color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif}
+header{padding:18px 22px;background:#ffffffd9;border-bottom:1px solid var(--line)}.brand{display:block;width:min(190px,60%);margin:auto}.brand img{display:block;width:100%}
+main{width:min(760px,calc(100% - 32px));margin:55px auto}.profile{overflow:hidden;border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:0 20px 60px #2c183010}
+.cover{height:150px;background:linear-gradient(120deg,#260b3c,#7020a7 55%,#ed4d9d);position:relative}.cover:after{content:"";position:absolute;inset:0;background: url("assets/leonida-pixel-map.svg") right center/auto 180% no-repeat;opacity:.3}
+.identity{padding:0 30px 30px}.avatar{width:120px;height:120px;margin-top:-60px;position:relative;border:5px solid white;border-radius:50%;object-fit:cover;background:#f3e7ff}.pseudo{margin:12px 0 0;font:700 48px/.95 Teko,sans-serif;text-transform:uppercase}.eyebrow{margin:0;color:var(--purple);font-size:11px;font-weight:800;letter-spacing:.14em}.meta{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}.stat{padding:18px;border:1px solid var(--line);border-radius:15px;background:#fcfaff}.stat strong{display:block;color:var(--purple);font:700 32px Rajdhani,sans-serif}.stat span{font-size:12px;color:var(--muted)}.track{height:10px;border-radius:99px;background:#eee8f3;overflow:hidden}.track span{display:block;height:100%;width:0;background:var(--grad);border-radius:inherit}.status{font-size:13px;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.actions a{padding:11px 17px;border-radius:25px;background:var(--grad);color:#fff;text-decoration:none;font-weight:800;font-size:13px}.actions a.secondary{background:#f4eaff;color:var(--purple)}#notice{padding:25px;text-align:center;color:var(--muted)}@media(max-width:560px){main{margin:28px auto}.identity{padding:0 20px 24px}.cover{height:115px}.avatar{width:100px;height:100px;margin-top:-50px}.pseudo{font-size:40px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html"><img src="assets/pixel-logo-final.png" alt="PIXEL FRANCOPHONE"></a></header>
+<main>
+<section class="profile" aria-live="polite">
+<div class="cover"></div>
+<div class="identity" id="profile-content">
+<p class="eyebrow">COMMUNAUTÉ PIXEL FRANCOPHONE</p>
+<h1 class="pseudo">Profil membre</h1>
+<p class="meta" id="notice">Chargement du profil…</p>
+</div>
+</section>
+</main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase=createClient('https://gucodzwgpwkpdjggmqlx.supabase.co','sb_publishable_ghnFjAbQiBCD7WHjUJe72Q_xJ7mWRn0');
+const root=document.getElementById('profile-content');
+const id=new URLSearchParams(location.search).get('id');
+function notice(text){root.innerHTML='<p class="eyebrow">COMMUNAUTÉ PIXEL FRANCOPHONE</p><p class="meta" id="notice"></p>';root.querySelector('#notice').textContent=text;}
+if(!id || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)){
+ notice('Ce lien de profil est incomplet ou invalide.');
+}else{
+ const {data:profile,error}=await supabase.from('public_profiles').select('user_id,pseudo,avatar_url,created_at').eq('user_id',id).maybeSingle();
+ if(error) notice('Les profils publics ne sont pas encore configurés. Réessaie après activation de la table communautaire dans Supabase.');
+ else if(!profile) notice('Ce profil n’est pas encore publié. Son propriétaire doit se connecter à son espace membre.');
+ else{
+  root.innerHTML='<p class="eyebrow">MEMBRE DE LA COMMUNAUTÉ</p><img class="avatar" id="avatar" alt="Avatar du membre"><h1 class="pseudo" id="pseudo"></h1><p class="meta" id="since"></p><div class="stats"><div class="stat"><strong id="obtained">—</strong><span>Repères Leonida obtenus</span></div><div class="stat"><strong id="favorites">—</strong><span>Favoris</span></div></div><div class="track" role="progressbar" aria-label="Progression Leonida" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><span id="fill"></span></div><p class="status" id="progress-label">Progression non publiée.</p><div class="actions"><a href="carte-leonida.html">Explorer Leonida ↗</a><a class="secondary" href="compte.html">Rejoindre la communauté</a></div>';
+  root.querySelector('#pseudo').textContent=profile.pseudo;
+  root.querySelector('#since').textContent='Membre depuis le '+new Date(profile.created_at).toLocaleDateString('fr-FR');
+  const avatar=root.querySelector('#avatar');avatar.src=profile.avatar_url||'assets/pixel-logo-final.png';
+  // Les statistiques détaillées restent privées tant qu’un partage explicite n’est pas proposé.
+  root.querySelector('#obtained').textContent='—';root.querySelector('#favorites').textContent='—';
+ }
+}
+</script>
+</body>
+</html>
