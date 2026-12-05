@@ -84,7 +84,7 @@ if(!id || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]
         ? await supabase.from('profile_follows').delete().eq('follower_id',viewer.id).eq('followed_id',id)
         : await supabase.from('profile_follows').insert({follower_id:viewer.id,followed_id:id});
       followButton.disabled=false;
-      if(result.error){followButton.textContent='Réessaie dans un instant';return;}
+      if(result.error){followButton.textContent=following?'Ne plus suivre':'Abonnement impossible : blocage ou erreur réseau';return;}
       following=!following;paintFollow();
       const {count}=await supabase.from('profile_follows').select('*',{count:'exact',head:true}).eq('followed_id',id);
       root.querySelector('#followers').textContent=Number(count||0).toLocaleString('fr-FR');
