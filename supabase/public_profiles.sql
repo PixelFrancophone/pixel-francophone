@@ -188,3 +188,55 @@ for each row execute function private.notify_new_follower();
 drop trigger if exists profile_activity_notification on public.profile_activity;
 create trigger profile_activity_notification after insert on public.profile_activity
 for each row execute function private.notify_new_discovery();
+
+
+-- Blocage entre membres : un blocage est privé et empêche tout suivi mutuel.
+create table if not exists public.profile_blocks (
+  blocker_id uuid not null references auth.users(id) on delete cascade,
+  blocked_id uuid not null references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (blocker_id, blocked_id),
+  constraint profile_blocks_no_self_block check (blocker_id <> blocked_id)
+);
+create index if not exists profile_blocks_blocked_idx on public.profile_blocks (blocked_id, blocker_id);
+alter table public.profile_blocks enable row level security;
+drop policy if exists "Membres consultent leurs blocages" on public.profile_blocks;
+create policy "Membres consultent leurs blocages" on public.profile_blocks for select to authenticated using ((select auth.uid()) = blocker_id);
+drop policy if exists "Membres bloquent en leur nom" on public.profile_blocks;
+create policy "Membres bloquent en leur nom" on public.profile_blocks for insert to authenticated with check ((select auth.uid()) = blocker_id and blocker_id <> blocked_id);
+drop policy if exists "Membres débloquent en leur nom" on public.profile_blocks;
+create policy "Membres débloquent en leur nom" on public.profile_blocks for delete to authenticated using ((select auth.uid()) = blocker_id);
+revoke all privileges on table public.profile_blocks from anon, authenticated;
+grant select, insert, delete on public.profile_blocks to authenticated;
+
+-- Fonction privée consultée par la politique d'insertion des abonnements.
+create or replace function private.is_profile_blocked(first_user uuid, second_user uuid)
+returns boolean language sql stable security definer set search_path = pg_catalog, public
+as $$
+ select exists (select 1 from public.profile_blocks b
+ where (b.blocker_id=first_user and b.blocked_id=second_user)
+    or (b.blocker_id=second_user and b.blocked_id=first_user));
+$$;
+revoke all on function private.is_profile_blocked(uuid,uuid) from public, anon, authenticated;
+grant usage on schema private to authenticated;
+grant execute on function private.is_profile_blocked(uuid,uuid) to authenticated;
+
+drop policy if exists "Membres suivent en leur nom" on public.profile_follows;
+create policy "Membres suivent en leur nom" on public.profile_follows for insert to authenticated
+with check ((select auth.uid())=follower_id and follower_id<>followed_id and not private.is_profile_blocked(follower_id,followed_id));
+
+-- Un blocage supprime automatiquement les abonnements dans les deux sens.
+create or replace function private.remove_blocked_follows()
+returns trigger language plpgsql security definer set search_path = pg_catalog, public
+as $$
+begin
+ delete from public.profile_follows
+ where (follower_id=new.blocker_id and followed_id=new.blocked_id)
+    or (follower_id=new.blocked_id and followed_id=new.blocker_id);
+ return new;
+end;
+$$;
+revoke all on function private.remove_blocked_follows() from public, anon, authenticated;
+drop trigger if exists profile_block_cleanup_follows on public.profile_blocks;
+create trigger profile_block_cleanup_follows after insert on public.profile_blocks
+for each row execute function private.remove_blocked_follows();
