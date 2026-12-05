@@ -39,5 +39,7 @@ to authenticated
 using (auth.uid() = user_id)
 with check (auth.uid() = user_id);
 
+-- Retirer les privilèges automatiques éventuels, puis appliquer le moindre privilège.
+revoke all privileges on table public.public_profiles from anon, authenticated;
 grant select on public.public_profiles to anon, authenticated;
 grant insert, update on public.public_profiles to authenticated;
