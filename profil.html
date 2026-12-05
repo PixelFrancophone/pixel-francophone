@@ -45,7 +45,8 @@ if(!id || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]
   root.querySelector('#since').textContent='Membre depuis le '+new Date(profile.created_at).toLocaleDateString('fr-FR');
   const avatar=root.querySelector('#avatar');avatar.src=profile.avatar_url||'assets/pixel-logo-final.png';
   // Les statistiques détaillées restent privées tant qu’un partage explicite n’est pas proposé.
-  root.querySelector('#obtained').textContent=Number(profile.obtained_count||0).toLocaleString('fr-FR');root.querySelector('#favorites').textContent=Number(profile.favorites_count||0).toLocaleString('fr-FR');\n  const pct=Math.max(0,Math.min(100,Number(profile.completion_percent)||0));root.querySelector('#fill').style.width=pct+'%';root.querySelector('#progress').setAttribute('aria-valuenow',String(pct));root.querySelector('#progress-label').textContent=pct+' % de la carte complétée';
+  root.querySelector('#obtained').textContent=Number(profile.obtained_count||0).toLocaleString('fr-FR');root.querySelector('#favorites').textContent=Number(profile.favorites_count||0).toLocaleString('fr-FR');
+  const pct=Math.max(0,Math.min(100,Number(profile.completion_percent)||0));root.querySelector('#fill').style.width=pct+'%';root.querySelector('#progress').setAttribute('aria-valuenow',String(pct));root.querySelector('#progress-label').textContent=pct+' % de la carte complétée';
   const followButton=root.querySelector('#follow-button');
   const {count:followersCount,error:followersError}=await supabase.from('profile_follows').select('*',{count:'exact',head:true}).eq('followed_id',id);
   root.querySelector('#followers').textContent=followersError?'—':Number(followersCount||0).toLocaleString('fr-FR');
