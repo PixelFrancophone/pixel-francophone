@@ -202,6 +202,7 @@ body.light .detail-coordinate-row button{color:#17616b!important}
 <script type="module">
 let supabase = null;
 let mapUser = null;
+let shareActivityEnabled = false;
 let cloudSyncReady = false;
 let cloudSaveTimer = null;
 const localMapKeys = {
@@ -268,6 +269,9 @@ async function initCloudSync() {
       setCloudMessage('Connecte-toi pour synchroniser ta progression sur plusieurs appareils.');
       return;
     }
+    const { data: profilePrefs } = await supabase.from('public_profiles')
+      .select('share_activity').eq('user_id', mapUser.id).maybeSingle();
+    shareActivityEnabled = profilePrefs?.share_activity === true;
     const { data: cloudState, error } = await supabase
       .from('leonida_user_state')
       .select('progress, favorites, weapons, waink')
@@ -346,7 +350,18 @@ $('clearMapProgress').addEventListener('click',()=>{if(!confirm('Effacer les rep
 $('closeDetail').addEventListener('click',()=>$('markerDetail').classList.remove('open'));
 $('detailShareLink').addEventListener('click',()=>{const value=location.href;const fallback=()=>{const area=document.createElement('textarea');area.value=value;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();try{document.execCommand('copy');$('status').textContent='Lien du lieu copié.'}catch(e){$('status').textContent='Copiez ce lien depuis la barre d’adresse : '+value}area.remove()};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(value).then(()=>$('status').textContent='Lien du lieu copié.').catch(fallback);else fallback()});
 $('detailCopyCoordinates').addEventListener('click',()=>{const value='X: '+Number($('detailCopyCoordinates').dataset.x).toFixed(2)+', Y: '+Number($('detailCopyCoordinates').dataset.y).toFixed(2);const fallback=()=>{const area=document.createElement('textarea');area.value=value;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();try{document.execCommand('copy');$('status').textContent='Coordonnées copiées : '+value}catch(e){$('status').textContent='Copie indisponible : '+value}area.remove()};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(value).then(()=>$('status').textContent='Coordonnées copiées : '+value).catch(fallback);else fallback()});
-$('detailObtained').addEventListener('click',()=>{if(!selectedRecord)return;mapProgress[selectedRecord.id||selectedRecord.name||titleOf(selectedRecord)]='obtained';persistMapState();render();showRecord(selectedRecord)});
+$('detailObtained').addEventListener('click',()=>{
+ if(!selectedRecord)return;
+ const key=selectedRecord.id||selectedRecord.name||titleOf(selectedRecord);
+ const wasObtained=mapProgress[key]==='obtained';
+ mapProgress[key]='obtained';persistMapState();render();showRecord(selectedRecord);
+ if(!wasObtained&&mapUser&&shareActivityEnabled&&supabase){
+  const recordName=String(titleOf(selectedRecord)||'Repère Leonida').slice(0,120);
+  const category=String(categoryLabel[categoryOf(selectedRecord)]||categoryOf(selectedRecord)||'Repère').slice(0,40);
+  supabase.from('profile_activity').insert({user_id:mapUser.id,event_type:'location_obtained',record_name:recordName,category})
+   .then(({error})=>{if(error)console.warn('Pixel Francophone — publication de découverte :',error)});
+ }
+});
 $('detailToFind').addEventListener('click',()=>{if(!selectedRecord)return;mapProgress[selectedRecord.id||selectedRecord.name||titleOf(selectedRecord)]='to-find';persistMapState();render();showRecord(selectedRecord)});
 $('detailFavorite').addEventListener('click',()=>{if(!selectedRecord)return;const key=selectedRecord.id||selectedRecord.name||titleOf(selectedRecord);mapFavorites[key]=!mapFavorites[key];persistMapState();render();showRecord(selectedRecord)});
 $('themeToggle').addEventListener('click',()=>{const light=document.body.classList.toggle('light');$('themeToggle').textContent=light?'🌙 Mode sombre':'☀️ Mode clair';$('themeToggle').setAttribute('aria-pressed',String(light));try{localStorage.setItem('pfLeonidaTheme',light?'light':'dark')}catch(e){}});
