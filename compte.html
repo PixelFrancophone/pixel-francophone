@@ -252,6 +252,14 @@ button:disabled { opacity: .6; cursor: wait; }
       <a class="atlas-link" id="public-profile-link" href="profil.html">Voir mon profil public ↗</a>
   <a class="atlas-link" href="communaute.html" style="background:#f1e7fc;color:var(--purple)">Découvrir la communauté ↗</a>
   <a class="atlas-link" href="abonnements.html" style="background:#f1e7fc;color:var(--purple)">Mes abonnements ↗</a>
+  <section style="margin:18px 0;padding:15px;border:1px solid var(--line);border-radius:13px">
+    <label for="share-activity" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer">
+      <input id="share-activity" type="checkbox" style="width:auto;margin:3px 0 0">
+      <span><strong>Partager mes découvertes dans le fil communautaire</strong><br><small style="color:var(--muted);font-weight:400">Quand cette option est activée, les repères que tu marques comme obtenus peuvent apparaître aux membres qui te suivent. Tu peux désactiver ce partage à tout moment.</small></span>
+    </label>
+    <p id="share-activity-status" role="status" style="margin:8px 0 0;color:var(--muted);font-size:12px">Partage désactivé par défaut.</p>
+  </section>
+  <a class="atlas-link" href="fil-activite.html" style="background:#f1e7fc;color:var(--purple)">Fil d’activité ↗</a>
   <button id="logout-button">Se déconnecter</button>
     </div>
 
@@ -337,6 +345,32 @@ async function loadLeonidaSummary(user) {
   if (error) console.warn('Pixel Francophone — lecture progression Leonida:', error);
 }
 
+async function loadActivityPreference(user) {
+  const checkbox = document.getElementById('share-activity');
+  const status = document.getElementById('share-activity-status');
+  const { data, error } = await supabase.from('public_profiles').select('share_activity').eq('user_id', user.id).maybeSingle();
+  checkbox.checked = !error && data?.share_activity === true;
+  status.textContent = checkbox.checked
+    ? 'Partage activé : tes découvertes récentes sont visibles par les membres qui te suivent.'
+    : 'Partage désactivé. Aucune découverte n’est publiée.';
+  checkbox.onchange = async () => {
+    checkbox.disabled = true;
+    const enabled = checkbox.checked;
+    const { error: saveError } = await supabase.from('public_profiles')
+      .update({ share_activity: enabled, updated_at: new Date().toISOString() })
+      .eq('user_id', user.id);
+    checkbox.disabled = false;
+    if (saveError) {
+      checkbox.checked = !enabled;
+      status.textContent = 'Impossible d’enregistrer ce réglage. Réessaie.';
+      console.warn('Pixel Francophone — préférence de partage :', saveError);
+      return;
+    }
+    status.textContent = enabled
+      ? 'Partage activé : tes prochaines découvertes seront visibles par tes abonnés.'
+      : 'Partage désactivé. Tes prochaines découvertes ne seront plus publiées.';
+  };
+}
 async function syncPublicProfile(user) {
   const pseudo = user.user_metadata?.display_name || user.user_metadata?.full_name || user.user_metadata?.name || 'Membre PIXEL';
   const avatarUrl = user.user_metadata?.avatar_url || user.user_metadata?.picture || null;
@@ -385,6 +419,7 @@ avatar.src =
   user.user_metadata?.picture ||
   '';
   loadNotifications(user);
+  loadActivityPreference(user);
   loadLeonidaSummary(user);
   syncPublicProfile(user);
 }
