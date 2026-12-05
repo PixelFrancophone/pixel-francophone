@@ -69,3 +69,40 @@ using (auth.uid() = follower_id);
 revoke all privileges on table public.profile_follows from anon, authenticated;
 grant select on public.profile_follows to anon, authenticated;
 grant insert, delete on public.profile_follows to authenticated;
+
+
+-- Fil d’activité communautaire (publication sur consentement explicite)
+alter table public.public_profiles
+  add column if not exists share_activity boolean not null default false;
+
+create table if not exists public.profile_activity (
+  id bigint generated always as identity primary key,
+  user_id uuid not null references public.public_profiles(user_id) on delete cascade,
+  event_type text not null default 'location_obtained' check (event_type = 'location_obtained'),
+  record_name text not null check (char_length(record_name) between 1 and 120),
+  category text not null default 'Repère' check (char_length(category) between 1 and 40),
+  created_at timestamptz not null default now()
+);
+create index if not exists profile_activity_user_created_idx
+  on public.profile_activity (user_id, created_at desc);
+alter table public.profile_activity enable row level security;
+drop policy if exists "Activité partagée visible" on public.profile_activity;
+create policy "Activité partagée visible"
+on public.profile_activity for select to anon, authenticated
+using (exists (
+  select 1 from public.public_profiles p
+  where p.user_id = profile_activity.user_id and p.share_activity = true
+));
+drop policy if exists "Membre publie sa propre activité" on public.profile_activity;
+create policy "Membre publie sa propre activité"
+on public.profile_activity for insert to authenticated
+with check (
+  auth.uid() = user_id
+  and exists (
+    select 1 from public.public_profiles p
+    where p.user_id = profile_activity.user_id and p.share_activity = true
+  )
+);
+revoke all privileges on table public.profile_activity from anon, authenticated;
+grant select on public.profile_activity to anon, authenticated;
+grant insert on public.profile_activity to authenticated;
