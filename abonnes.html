@@ -59,7 +59,7 @@ else{
    });
    c.append(b);blockedList.prepend(c);blockedStatus.textContent=blockedList.children.length+' membre(s) bloqué(s).';
   }
-  follows.forEach(f=>{
+  if(!fr.error)follows.forEach(f=>{
    const p=map.get(f.follower_id);if(!p)return;const c=cardFor(p);
    const remove=document.createElement('button');remove.className='remove-follower';remove.textContent='Retirer';
    remove.addEventListener('click',async()=>{
@@ -79,7 +79,7 @@ else{
    });
    c.append(remove,block);list.append(c);count++;
   });
-  updateCount();
+  if(!fr.error)updateCount();
   blocks.forEach(x=>{const p=map.get(x.blocked_id);if(p)addBlocked(p);});
   if(br.error)blockedStatus.textContent='Impossible de charger ta liste de blocage.';
   if(!blocks.length&&!br.error)blockedStatus.textContent='Aucun membre bloqué.';
