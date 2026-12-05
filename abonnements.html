@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes abonnements — PIXEL FRANCOPHONE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17131d;--muted:#77717f;--line:#ece7f1;--purple:#922bff;--grad:linear-gradient(105deg,#ec00c8,#922bff 48%,#ff7135 78%,#ffc400)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#f4e8ff 0,transparent 55%),#faf9fc;color:var(--ink);font:15px/1.6 Inter,Arial,sans-serif}
+header{padding:18px 22px;background:#ffffffd9;border-bottom:1px solid var(--line)}.brand{display:block;width:min(190px,60%);margin:auto}.brand img{display:block;width:100%}
+main{width:min(820px,calc(100% - 32px));margin:45px auto}.panel{padding:28px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 20px 60px #2c183010}
+h1{margin:0;font:700 46px/.95 Teko,sans-serif;text-transform:uppercase}.intro,#status{color:var(--muted)}#list{display:grid;gap:12px;margin-top:22px}
+.member{display:flex;align-items:center;gap:15px;padding:14px;border:1px solid var(--line);border-radius:15px}.avatar{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#f4eaff}.details{flex:1;min-width:0}.details strong{display:block;font-weight:800}.details small{color:var(--muted)}.member a{color:var(--purple);font-weight:800;text-decoration:none;white-space:nowrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.actions a{padding:11px 16px;border-radius:25px;background:var(--grad);color:#fff;text-decoration:none;font-weight:800;font-size:13px}.actions a.secondary{background:#f3eaff;color:var(--purple)}
+@media(max-width:560px){main{margin:25px auto}.panel{padding:20px}.member{align-items:flex-start}.member a{font-size:12px}}
+</style></head>
+<body><header><a class="brand" href="index.html"><img src="assets/pixel-logo-final.png" alt="PIXEL FRANCOPHONE"></a></header>
+<main><section class="panel"><p style="color:var(--purple);font-size:11px;font-weight:800;letter-spacing:.14em">COMMUNAUTÉ PIXEL FRANCOPHONE</p><h1>MES ABONNEMENTS</h1><p class="intro">Retrouve les membres que tu suis et leurs dernières mises à jour de profil.</p><p id="status" role="status">Chargement de tes abonnements…</p><div id="list"></div><div class="actions"><a href="communaute.html">Découvrir la communauté ↗</a><a class="secondary" href="compte.html">Mon espace membre</a></div></section></main>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase=createClient('https://gucodzwgpwkpdjggmqlx.supabase.co','sb_publishable_ghnFjAbQiBCD7WHjUJe72Q_xJ7mWRn0');
+const status=document.getElementById('status'),list=document.getElementById('list');
+const {data:{session}}=await supabase.auth.getSession();
+if(!session){status.textContent='Connecte-toi pour consulter tes abonnements.';}
+else{
+ const {data:follows,error}=await supabase.from('profile_follows').select('followed_id,created_at').eq('follower_id',session.user.id).order('created_at',{ascending:false});
+ if(error){status.textContent='Impossible de charger tes abonnements pour le moment.';}
+ else if(!follows?.length){status.textContent='Tu ne suis encore aucun membre. Découvre la communauté pour trouver des profils !';}
+ else{
+  const ids=follows.map(item=>item.followed_id);
+  const {data:profiles,error:profileError}=await supabase.from('public_profiles').select('user_id,pseudo,avatar_url,obtained_count,completion_percent,updated_at').in('user_id',ids);
+  if(profileError){status.textContent='Impossible de charger les profils suivis.';}
+  else{
+   const byId=new Map((profiles||[]).map(profile=>[profile.user_id,profile]));
+   status.textContent=(profiles||[]).length+' membre(s) suivi(s).';
+   follows.forEach(follow=>{
+    const profile=byId.get(follow.followed_id);if(!profile)return;
+    const card=document.createElement('article');card.className='member';
+    const avatar=document.createElement('img');avatar.className='avatar';avatar.alt='';avatar.src=profile.avatar_url||'assets/pixel-logo-final.png';
+    const details=document.createElement('div');details.className='details';
+    const name=document.createElement('strong');name.textContent=profile.pseudo;
+    const meta=document.createElement('small');const date=profile.updated_at?new Date(profile.updated_at).toLocaleDateString('fr-FR'):'—';meta.textContent=Number(profile.obtained_count||0).toLocaleString('fr-FR')+' repères · '+Number(profile.completion_percent||0)+' % · profil actualisé le '+date;
+    details.append(name,meta);
+    const link=document.createElement('a');link.href='profil.html?id='+encodeURIComponent(profile.user_id);link.textContent='Voir le profil ↗';
+    card.append(avatar,details,link);list.appendChild(card);
+   });
+  }
+ }
+}
+</script></body></html>
