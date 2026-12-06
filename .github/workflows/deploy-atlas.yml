@@ -99,7 +99,7 @@ jobs:
           assert "Sitemap: https://pixelfrancophone.github.io/pixel-francophone/sitemap.xml" in robots
           news = (root / "actualites.html").read_text(encoding="utf-8")
           assert all(f'/articles/{a["slug"]}/' in news for a in published), "News page missing crawlable article links"
-          for name in ("compte.html", "profil.html", "abonnements.html", "abonnes.html", "fil-activite.html", "communaute.html"):
+          for name in ("compte.html", "profil.html", "abonnements.html", "abonnes.html", "fil-activite.html", "communaute.html", "article.html"):
               page = root / name
               if page.exists():
                   assert 'content="noindex,follow"' in page.read_text(encoding="utf-8"), f"Private page is not noindex: {name}"
