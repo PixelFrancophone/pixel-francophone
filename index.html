@@ -835,6 +835,18 @@ body::after {
   
   
   
+<style>
+.px-site-footer{margin-top:54px;padding:28px 20px 34px;border-top:1px solid #e9e2f0;background:#fbf9fd;color:#514b59;font:13px/1.6 Inter,Arial,sans-serif}
+.px-footer-inner{width:min(1120px,100%);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px 26px;flex-wrap:wrap}
+.px-footer-brand strong{display:block;color:#21182c;font:700 21px/1.1 Rajdhani,Inter,sans-serif;letter-spacing:.5px}
+.px-footer-brand span{display:block;margin-top:4px;color:#62596b;font-size:12px}
+.px-site-footer nav{display:flex;align-items:center;flex-wrap:wrap;gap:9px 18px}
+.px-site-footer nav a{color:#7023b5;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.px-site-footer nav a:hover{color:#4e147f}
+.px-site-footer a:focus-visible{outline:2px solid #7023b5;outline-offset:3px;border-radius:2px}
+.px-site-footer small{color:#62596b;font-size:11px}
+@media(max-width:640px){.px-site-footer{margin-top:38px;padding:24px 18px 30px}.px-footer-inner{align-items:flex-start;flex-direction:column;gap:13px}.px-site-footer nav{gap:9px 15px}}
+</style>
 </head>
 <body><div class="topline"></div><header><div class="wrap nav"><a class="brand" href="index.html" aria-label="PIXEL FRANCOPHONE, accueil"><img src="./assets/pixel-logo-final.svg" alt="PIXEL FRANCOPHONE"></a><nav class="links" id="navLinks"><a href="index.html">Accueil</a><a href="actualites.html">Actualités</a><a href="guides.html">Guides</a><a href="cartes.html">Cartes</a><a href="https://pixelfrancophone.github.io/pixel-francophone/personnages.html">Personnages</a><a href="apropos.html">À propos</a><a href="compte.html">Espace membre</a></nav><a class="nav-cta" id="accountButton" href="compte.html">Se connecter / Créer un compte</a><button class="menu" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">☰</button></div></header>
 <main><section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Jeux vidéo · Actualités · Passion</div><h1>L’actualité gaming<br><span>en français</span></h1><p>Actualités jeux vidéo, guides GTA VI, analyses et cartes interactives de Leonida : PIXEL FRANCOPHONE vous aide à suivre les sorties, comprendre les nouveautés et explorer vos univers préférés.</p><div class="hero-actions"><a class="btn primary" href="#actualites">Découvrir nos actualités ↗</a><a class="btn secondary hero-atlas-cta" href="carte-leonida.html"><span aria-hidden="true">⌖</span> Explorer l’atlas Leonida ↗</a></div><div class="hero-note">UN MÉDIA INDÉPENDANT · 100 % PASSION GAMING · ATLAS INTERACTIF DISPONIBLE</div></div><div class="controller-stage hero-showcase">
@@ -909,7 +921,7 @@ body::after {
 <a href="https://pixelfrancophone.github.io/pixel-francophone/personnages.html"><div class="home-category-image home-art home-art-characters"><img src="https://www.rockstargames.com/VI/_next/static/media/Official_Cover_Art_landscape.12.uu2irr.2_a.jpg?akim=1&amp;imdensity=1&amp;imwidth=1600" alt="Illustration officielle de couverture de GTA VI mettant en scène ses personnages principaux" loading="eager" referrerpolicy="no-referrer"><span class="home-art-label">PORTRAITS & HISTOIRES</span></div><div class="home-category-copy"><span>04 / EN SAVOIR PLUS</span><strong>Personnages</strong><small>Portraits et fiches des protagonistes</small><b>Explorer ↗</b></div></a>
 </div></div></section>
 <section class="section" id="apropos"><div class="wrap about"><div><div class="kicker">PIXEL FRANCOPHONE</div><h2>Le gaming, autrement.</h2><p>Un média indépendant francophone dédié aux jeux vidéo : des informations vérifiées, des analyses accessibles et une passion commune. Nous commençons avec GTA VI avant d'élargir notre couverture à tous les univers gaming.</p></div><a class="btn primary" href="apropos.html">Découvrir le média ↗</a></div></section></main>
-<footer><div class="wrap foot"><div><strong>PIXEL FRANCOPHONE</strong><br>Le média gaming francophone.</div><div><a href="apropos.html">À propos</a> · <a href="guides.html">Guides</a> · <a href="mentions-legales.html">Mentions légales & crédits</a> · <a href="mailto:contact@pixel-francophone.example">Contact à configurer</a></div><div>© <span id="year"></span> PIXEL FRANCOPHONE<br>Indépendant · Non affilié à Rockstar Games.</div></div></footer>
+
 
 <button class="px-chat-launch" id="pxChatLaunch" type="button" aria-expanded="false" aria-controls="pxChatPanel"><span class="px-chat-dot"></span> Chat communautaire</button>
 <aside class="px-chat-panel" id="pxChatPanel" aria-label="Chat communautaire" aria-hidden="true">
@@ -1112,4 +1124,5 @@ document.addEventListener('keydown', event => {
   }
 });
 }
-</script></body></html>
+</script><footer class="px-site-footer"><div class="px-footer-inner"><div class="px-footer-brand"><strong>PIXEL FRANCOPHONE</strong><span>Le média gaming francophone indépendant.</span></div><nav aria-label="Informations et contact"><a href="apropos.html">À propos</a><a href="mentions-legales.html">Mentions légales & crédits</a><a href="contact.html">Nous contacter</a></nav><small>© <span class="px-footer-year">2026</span> PIXEL FRANCOPHONE · Non affilié à Rockstar Games.</small></div></footer><script>document.querySelectorAll('.px-footer-year').forEach(node=>node.textContent=new Date().getFullYear())</script>
+</body></html>
