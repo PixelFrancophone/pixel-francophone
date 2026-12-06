@@ -48,7 +48,7 @@ def article_html(a, all_articles):
     related_html = '<aside class="related"><h2>À lire aussi</h2><ul>' + "".join(f'<li><a href="{BASE}/articles/{esc(x["slug"])}/">{esc(x.get("title"))}</a></li>' for x in related) + '</ul></aside>' if related else ""
     schema = {
         "@context": "https://schema.org", "@type": "NewsArticle" if a.get("type") == "news" else "Article",
-        "headline": a.get("title"), "description": a.get("excerpt"), "image": [image_url],
+        "headline": a.get("title"), "description": a.get("excerpt"), "articleSection": a.get("category"), "keywords": [x for x in (a.get("universe"), a.get("category"), "GTA VI", "jeux vidéo") if x], "image": [image_url],
         "datePublished": date_value, "dateModified": a.get("updated") or date_value, "inLanguage": "fr-FR",
         "mainEntityOfPage": {"@type": "WebPage", "@id": url},
         "author": {"@type": "Organization", "name": "PIXEL FRANCOPHONE", "url": BASE + "/apropos.html"},
