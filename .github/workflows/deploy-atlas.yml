@@ -69,8 +69,42 @@ jobs:
           echo "Atlas entry point installed at _site/atlas/index.html"
           find _site/atlas -maxdepth 2 -type f | head -40
 
+      - name: Validate SEO generator
+        run: python3 -m py_compile scripts/generate-seo.py
+
       - name: Generate SEO pages, metadata and sitemap
         run: python3 scripts/generate-seo.py
+
+      - name: Validate generated SEO files
+        run: |
+          python3 - <<'PY'
+          import json
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          root = Path("_site")
+          sitemap = ET.parse(root / "sitemap.xml").getroot()
+          ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          urls = sitemap.findall("s:url", ns)
+          assert len(urls) >= 14, f"Expected at least 14 sitemap URLs, got {len(urls)}"
+          articles = json.loads((root / "content/articles.json").read_text(encoding="utf-8"))
+          published = [a for a in articles if a.get("published") is True and a.get("slug")]
+          for article in published:
+              page = root / "articles" / article["slug"] / "index.html"
+              assert page.is_file(), f"Missing static article page: {page}"
+              source = page.read_text(encoding="utf-8")
+              assert 'rel="canonical"' in source and 'application/ld+json' in source
+          for name in ("robots.txt", "feed.xml", "sitemap.xml"):
+              assert (root / name).is_file(), f"Missing {name}"
+          robots = (root / "robots.txt").read_text(encoding="utf-8")
+          assert "Sitemap: https://pixelfrancophone.github.io/pixel-francophone/sitemap.xml" in robots
+          news = (root / "actualites.html").read_text(encoding="utf-8")
+          assert all(f'/articles/{a["slug"]}/' in news for a in published), "News page missing crawlable article links"
+          for name in ("compte.html", "profil.html", "abonnements.html", "abonnes.html", "fil-activite.html", "communaute.html"):
+              page = root / name
+              if page.exists():
+                  assert 'content="noindex,follow"' in page.read_text(encoding="utf-8"), f"Private page is not noindex: {name}"
+          print(f"SEO validation passed: {len(urls)} sitemap URLs, {len(published)} static article pages.")
+          PY
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
