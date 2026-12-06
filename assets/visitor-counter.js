@@ -51,25 +51,18 @@
   }
 
   function mountCounter() {
-    const footer = document.querySelector("footer");
-    const mount = (footer && (footer.querySelector(".wrap") || footer)) ||
-      document.querySelector("main") || document.body;
-    if (footer) footer.classList.add("px-counter-footer");
     const style = document.createElement("style");
     style.textContent = [
-      "footer.px-counter-footer{position:relative;isolation:isolate;margin-top:48px;padding-top:30px;border-top:1px solid #e9e1f1;background:linear-gradient(180deg,#fff 0%,#fbf8ff 100%)}",
-      "footer.px-counter-footer:before{content:'';position:absolute;top:-1px;left:50%;width:min(220px,42%);height:3px;transform:translateX(-50%);border-radius:0 0 8px 8px;background:linear-gradient(90deg,#ec00c8,#922bff 58%,#ff7135)}",
-      ".px-unique-counter{box-sizing:border-box;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;align-items:center;gap:8px 20px;width:100%;grid-column:1/-1;flex:1 0 100%;margin:24px 0 6px;padding:20px 24px;border:1px solid #e9def5;border-radius:18px;background:linear-gradient(115deg,#fff 0%,#fbf7ff 58%,#fff8fc 100%);box-shadow:0 10px 28px rgba(55,24,82,.07);color:#51495b;font:13px/1.5 Inter,Arial,sans-serif;text-align:left;overflow:hidden}",
-      ".px-unique-counter:before{content:'';position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#ec00c8,#922bff 58%,#ff7135)}",
-      ".px-unique-counter strong{color:#30243c;font-size:14px;font-weight:800;letter-spacing:.01em}",
-      ".px-unique-counter span{color:#7023b5;font-size:30px;line-height:1;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.04em}",
-      ".px-unique-counter small{color:#655d6c;font-size:11px;line-height:1.5}",
-      ".px-unique-counter button{justify-self:end;min-height:38px;border:1px solid #e3d3f2;border-radius:999px;background:#fff;color:#7023b5;text-decoration:none;font:700 11px Inter,Arial,sans-serif;cursor:pointer;padding:0 13px;transition:background .18s ease,border-color .18s ease,transform .18s ease}",
-      ".px-unique-counter button:hover{background:#f5ebff;border-color:#cba7ee;transform:translateY(-1px)}",
+      ".px-unique-counter{box-sizing:border-box;position:fixed;right:18px;bottom:82px;z-index:9997;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 28px);padding:7px 10px 7px 12px;border:1px solid #e8def0;border-radius:999px;background:rgba(255,255,255,.96);box-shadow:0 5px 18px rgba(35,18,50,.12);color:#51495b;font:600 10px/1.2 Inter,Arial,sans-serif;backdrop-filter:blur(10px)}",
+      ".px-unique-counter strong{color:#62596b;font-size:10px;font-weight:700;white-space:nowrap}",
+      ".px-unique-counter span{color:#7023b5;font-size:15px;line-height:1;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap}",
+      ".px-unique-counter small{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}",
+      ".px-unique-counter button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:22px;height:22px;padding:0;border:1px solid #e7dcef;border-radius:50%;background:#fff;color:#7023b5;font:700 13px/1 Inter,Arial,sans-serif;cursor:pointer}",
+      ".px-unique-counter button:hover{background:#f5ebff;border-color:#cba7ee}",
       ".px-unique-counter button:focus-visible{outline:2px solid #922bff;outline-offset:3px}",
       ".px-unique-counter[hidden]{display:none}",
-      "@media(max-width:620px){.px-unique-counter{grid-template-columns:1fr auto;gap:7px 12px;margin:18px 0 4px;padding:17px 17px 17px 20px;border-radius:15px}.px-unique-counter strong{grid-column:1}.px-unique-counter span{grid-column:2;grid-row:1/3;font-size:27px}.px-unique-counter small{grid-column:1}.px-unique-counter button{grid-column:1/-1;justify-self:start;margin-top:5px}}",
-      "@media(prefers-reduced-motion:reduce){.px-unique-counter button{transition:none}}"
+      "@media(max-width:620px){.px-unique-counter{right:10px;bottom:76px;gap:6px;padding:6px 8px 6px 10px}.px-unique-counter strong{font-size:9px}.px-unique-counter span{font-size:14px}}",
+      "@media(prefers-reduced-motion:reduce){.px-unique-counter *{transition:none}}"
     ].join("");
     document.head.appendChild(style);
 
@@ -79,26 +72,30 @@
     box.setAttribute("aria-live", "polite");
     box.setAttribute("aria-atomic", "true");
     const label = document.createElement("strong");
-    label.textContent = "Visiteurs uniques :";
+    label.textContent = "Visiteurs";
     const value = document.createElement("span");
     value.textContent = "chargement…";
     const detail = document.createElement("small");
-    detail.textContent = "13 derniers mois · comptage par navigateur";
+    detail.textContent = "Visiteurs uniques estimés sur les 13 derniers mois. Comptage par navigateur.";
     const toggle = document.createElement("button");
     toggle.type = "button";
-    toggle.textContent = "Désactiver sur ce navigateur";
+    toggle.textContent = "×";
+    toggle.setAttribute("aria-label", "Désactiver le compteur sur ce navigateur");
+    toggle.title = "Désactiver le compteur sur ce navigateur";
     toggle.disabled = true;
     box.append(label, value, detail, toggle);
-    mount.appendChild(box);
+    document.body.appendChild(box);
 
     async function update() {
       let optedOut = false;
       try { optedOut = localStorage.getItem(OPTOUT_KEY) === "1"; } catch (_) {}
       if (optedOut) {
-        label.textContent = "Comptage désactivé";
-        value.textContent = "sur ce navigateur";
+        label.textContent = "Compteur désactivé";
+        value.textContent = "—";
         detail.textContent = "Aucune nouvelle visite ne sera comptée ici.";
-        toggle.textContent = "Réactiver";
+        toggle.textContent = "↻";
+        toggle.setAttribute("aria-label", "Réactiver le compteur sur ce navigateur");
+        toggle.title = "Réactiver le compteur sur ce navigateur";
         return;
       }
 
@@ -113,7 +110,7 @@
       try {
         const total = await counterRequest("register", id);
         value.textContent = Number(total.uniqueVisitors).toLocaleString("fr-FR");
-        detail.textContent = "13 derniers mois · comptage par navigateur";
+        detail.textContent = "Visiteurs uniques estimés sur les 13 derniers mois. Comptage par navigateur.";
       } catch (error) {
         value.textContent = "indisponible";
         detail.textContent = "Le compteur sera réessayé lors d’une prochaine visite.";
@@ -127,17 +124,21 @@
         const optedOut = localStorage.getItem(OPTOUT_KEY) === "1";
         if (optedOut) {
           localStorage.removeItem(OPTOUT_KEY);
-          toggle.textContent = "Désactiver sur ce navigateur";
+          toggle.textContent = "×";
+          toggle.setAttribute("aria-label", "Désactiver le compteur sur ce navigateur");
+          toggle.title = "Désactiver le compteur sur ce navigateur";
           await update();
         } else {
           const id = localStorage.getItem(VISITOR_KEY);
           if (id) await counterRequest("unregister", id);
           localStorage.removeItem(VISITOR_KEY);
           localStorage.setItem(OPTOUT_KEY, "1");
-          label.textContent = "Comptage désactivé";
-          value.textContent = "sur ce navigateur";
+          label.textContent = "Compteur désactivé";
+          value.textContent = "—";
           detail.textContent = "Identifiant de comptage supprimé.";
-          toggle.textContent = "Réactiver";
+          toggle.textContent = "↻";
+          toggle.setAttribute("aria-label", "Réactiver le compteur sur ce navigateur");
+          toggle.title = "Réactiver le compteur sur ce navigateur";
         }
       } catch (error) {
         detail.textContent = "Impossible de modifier le réglage pour le moment.";
