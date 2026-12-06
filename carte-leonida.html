@@ -343,7 +343,7 @@ body.light .item[tabindex="0"]:focus-visible{outline-color:#7139a5;box-shadow:0 
   <div class="dashboard-stat"><strong id="dashboardFavorites">0</strong><span>Favoris</span></div>
   <div class="dashboard-stat"><strong id="dashboardViewed">0</strong><span>Consultés récemment</span></div>
  </section>
- <div class="legend-actions" aria-label="Sauvegarde de la progression"><button type="button" id="exportMapBackup">↓ Exporter ma sauvegarde</button><button type="button" id="importMapBackup">↑ Importer une sauvegarde</button><input type="file" id="mapBackupFile" accept="application/json,.json" hidden></div><div class="muted" id="mapBackupStatus" role="status" aria-live="polite" style="font-size:10px;margin-top:5px">Sauvegarde transférable : progression, favoris, listes, thème et historique.</div>
+ <div class="legend-actions" role="group" aria-label="Sauvegarde de la progression"><button type="button" id="exportMapBackup" aria-describedby="mapBackupStatus">↓ Exporter ma sauvegarde</button><button type="button" id="importMapBackup" aria-describedby="mapBackupStatus">↑ Importer une sauvegarde</button><input type="file" id="mapBackupFile" accept="application/json,.json" hidden></div><div class="muted" id="mapBackupStatus" role="status" aria-live="polite" aria-atomic="true" style="font-size:10px;margin-top:5px">Sauvegarde transférable : progression, favoris, listes, thème et historique.</div>
  <div class="muted" style="font-size:10px;margin-top:10px">Derniers repères consultés</div>
  <div class="dashboard-recent" id="dashboardRecent"><span class="dashboard-empty">Aucun repère consulté pour le moment.</span></div><div class="muted" style="font-size:10px;margin-top:5px">Repères agrandis et renforcés sur la carte · leur taille augmente avec le zoom. Repère plus grand : obtenu · contour rose : favori.</div><div class="status" id="cloudSyncStatus" role="status" aria-live="polite">Vérification du compte…</div>
   </div>
@@ -354,12 +354,12 @@ body.light .item[tabindex="0"]:focus-visible{outline-color:#7139a5;box-shadow:0 
  <h2 id="detailTitle" tabindex="-1">Détail du repère</h2>
  <div class="detail-location" id="detailLocation">Leonida</div>
  <p id="detailBody"></p>
- <div class="detail-state" id="detailState" aria-live="polite"></div>
- <div class="legend-actions detail-primary-actions"><button type="button" id="detailObtained">✓ Obtenu</button><button type="button" id="detailToFind">À trouver</button><button type="button" id="detailFavorite">☆ Favori</button></div>
- <details class="detail-more">
-  <summary>Informations complémentaires</summary>
-  <div class="detail-meta" id="detailMeta"></div>
-  <div class="detail-coordinate-row"><span id="detailCoordinates">X : — · Y : —</span><div class="detail-coordinate-actions"><button type="button" id="detailCopyCoordinates">⌗ Coordonnées</button><button type="button" id="detailShareLink">↗ Partager</button></div></div>
+ <div class="detail-state" id="detailState" role="status" aria-live="polite" aria-atomic="true"></div>
+ <div class="legend-actions detail-primary-actions" role="group" aria-label="Suivi de ce repère"><button type="button" id="detailObtained">✓ Obtenu</button><button type="button" id="detailToFind">À trouver</button><button type="button" id="detailFavorite">☆ Favori</button></div>
+ <details class="detail-more" id="detailMore">
+  <summary aria-controls="detailMoreContent">Informations complémentaires</summary>
+  <div class="detail-meta" id="detailMoreContent"><div id="detailMeta"></div>
+  <div class="detail-coordinate-row"><span id="detailCoordinates">X : — · Y : —</span><div class="detail-coordinate-actions" role="group" aria-label="Actions sur les coordonnées et le lien"><button type="button" id="detailCopyCoordinates" aria-label="Copier les coordonnées du lieu">⌗ Coordonnées</button><button type="button" id="detailShareLink" aria-label="Copier le lien de partage du lieu">↗ Partager</button></div></div>
  </details>
 </section>
 
