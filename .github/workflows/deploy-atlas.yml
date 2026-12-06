@@ -70,7 +70,7 @@ jobs:
           find _site/atlas -maxdepth 2 -type f | head -40
 
       - name: Validate SEO generator
-        run: python3 -m py_compile scripts/generate-seo.py
+        run: python3 -m py_compile scripts/generate-seo.py scripts/inject-visitor-counter.py
 
       - name: Generate SEO pages, metadata and sitemap
         run: python3 scripts/generate-seo.py
