@@ -57,7 +57,7 @@
       document.querySelector("main") || document.body;
     const style = document.createElement("style");
     style.textContent = [
-      ".px-unique-counter{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:7px 12px;flex-wrap:wrap;width:100%;margin:16px 0 4px;padding:12px 14px;border-top:1px solid #e8e0ef;color:#51495b;font:13px/1.5 Inter,Arial,sans-serif;text-align:center}",
+      ".px-unique-counter{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:7px 12px;flex-wrap:wrap;width:100%;grid-column:1/-1;flex:1 0 100%;margin:16px 0 4px;padding:12px 14px;border-top:1px solid #e8e0ef;color:#51495b;font:13px/1.5 Inter,Arial,sans-serif;text-align:center}",
       ".px-unique-counter strong{color:#7023b5;font-weight:800}",
       ".px-unique-counter small{color:#655d6c;font-size:11px}",
       ".px-unique-counter button{border:0;background:transparent;color:#7023b5;text-decoration:underline;text-underline-offset:3px;font:700 12px Inter,Arial,sans-serif;cursor:pointer;padding:5px}",
@@ -80,6 +80,7 @@
     const toggle = document.createElement("button");
     toggle.type = "button";
     toggle.textContent = "Désactiver sur ce navigateur";
+    toggle.disabled = true;
     box.append(label, value, detail, toggle);
     mount.appendChild(box);
 
@@ -138,7 +139,7 @@
       }
     });
 
-    update();
+    update().finally(() => { toggle.disabled = false; });
   }
 
   if (document.readyState === "loading") {
