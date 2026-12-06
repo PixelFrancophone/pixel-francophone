@@ -958,7 +958,7 @@ const matchesCategory =
         <p class="card-date">${a.date ? new Date(a.date + 'T12:00:00').toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'}) : ''}</p>
         <h3>${esc(a.title)}</h3>
         <p>${esc(a.excerpt || '')}</p>
-        <a class="text-link" href="article.html?slug=${encodeURIComponent(a.slug)}">Lire l'article ↗</a>
+        <a class="text-link" href="articles/${encodeURIComponent(a.slug)}/">Lire l'article ↗</a>
       </div>
     </article>
   `).join('');
