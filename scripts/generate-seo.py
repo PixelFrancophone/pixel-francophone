@@ -84,7 +84,14 @@ def add_page_meta(path, content):
         return content
     page_url = BASE + "/" if path == "index.html" else BASE + "/" + path
     t, d = title.group(1).strip(), desc.group(1).strip()
-    image = BASE + "/pixel-logo-final.png"
+    image = {
+        "index.html": "https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_01.0naeahss9-1x6.jpg?akim=1&imdensity=1&imwidth=1600",
+        "actualites.html": "https://www.rockstargames.com/VI/_next/static/media/Mount_Kalaga_National_Park_02.0f24dhopdprvx.jpg?akim=1&imdensity=1&imwidth=1600",
+        "guides.html": BASE + "/assets/Jason_and_Lucia_02_With_Logos_landscape.jpg",
+        "cartes.html": "https://www.rockstargames.com/VI/_next/static/media/Leonida_Keys_07.0z9tb69ssp4rq.jpg?akim=1&imdensity=1&imwidth=1600",
+        "carte-leonida.html": "https://www.rockstargames.com/VI/_next/static/media/Leonida_Keys_07.0z9tb69ssp4rq.jpg?akim=1&imdensity=1&imwidth=1600",
+        "personnages.html": "https://www.rockstargames.com/VI/_next/static/media/mobile.07_8xvc_cedh..jpg?akim=1&imdensity=1&imwidth=1600",
+    }.get(path, BASE + "/pixel-logo-final.png")
     additions = f'''
 <link rel="canonical" href="{page_url}">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -95,10 +102,13 @@ def add_page_meta(path, content):
     marker = re.search(r'<meta\s+name=["\']description["\'][^>]*>', content, re.I)
     if marker and not re.search(r'<link\s+rel=["\']canonical["\']', content, re.I):
         content = content[:marker.end()] + additions + content[marker.end():]
-    if path == "index.html" and 'application/ld+json' not in content:
-        organization = {"@context": "https://schema.org", "@type": "Organization", "name": "PIXEL FRANCOPHONE", "url": BASE + "/", "logo": BASE + "/pixel-logo-final.png"}
-        website = {"@context": "https://schema.org", "@type": "WebSite", "name": "PIXEL FRANCOPHONE", "url": BASE + "/", "inLanguage": "fr-FR", "description": d, "publisher": {"@type": "Organization", "name": "PIXEL FRANCOPHONE"}}
-        ld = json_script(organization) + json_script(website)
+    if 'application/ld+json' not in content:
+        page_schema = {"@context": "https://schema.org", "@type": "WebPage", "name": t, "description": d, "url": page_url, "inLanguage": "fr-FR", "primaryImageOfPage": image}
+        ld = json_script(page_schema)
+        if path == "index.html":
+            organization = {"@context": "https://schema.org", "@type": "Organization", "name": "PIXEL FRANCOPHONE", "url": BASE + "/", "logo": BASE + "/pixel-logo-final.png"}
+            website = {"@context": "https://schema.org", "@type": "WebSite", "name": "PIXEL FRANCOPHONE", "url": BASE + "/", "inLanguage": "fr-FR", "description": d, "publisher": {"@type": "Organization", "name": "PIXEL FRANCOPHONE"}}
+            ld = json_script(organization) + json_script(website) + ld
         content = content.replace("</head>", f'<script type="application/ld+json">{ld}</script></head>', 1)
     return content
 
