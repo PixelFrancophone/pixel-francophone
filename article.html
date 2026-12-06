@@ -489,6 +489,41 @@ fetch('content/articles.json')
   }
 
   document.title=esc(a.title)+' — PIXEL FRANCOPHONE';
+  const canonical = 'https://pixelfrancophone.github.io/pixel-francophone/articles/'+encodeURIComponent(a.slug)+'/';
+  const setMeta = (key, value, attr='name') => {
+    let node = document.head.querySelector('meta['+attr+'="'+key+'"]');
+    if (!node) { node = document.createElement('meta'); node.setAttribute(attr,key); document.head.appendChild(node); }
+    node.setAttribute('content', value || '');
+  };
+  let canonicalLink = document.head.querySelector('link[rel="canonical"]');
+  if (!canonicalLink) { canonicalLink = document.createElement('link'); canonicalLink.rel='canonical'; document.head.appendChild(canonicalLink); }
+  canonicalLink.href = canonical;
+  setMeta('description', a.excerpt || a.title);
+  setMeta('og:type', 'article', 'property');
+  setMeta('og:title', a.title, 'property');
+  setMeta('og:description', a.excerpt || a.title, 'property');
+  setMeta('og:url', canonical, 'property');
+  setMeta('og:image', a.image || '', 'property');
+  setMeta('twitter:card', 'summary_large_image');
+  setMeta('twitter:title', a.title);
+  setMeta('twitter:description', a.excerpt || a.title);
+  setMeta('twitter:image', a.image || '');
+  const structured = document.createElement('script');
+  structured.type = 'application/ld+json';
+  structured.textContent = JSON.stringify({
+    '@context':'https://schema.org',
+    '@type': a.type === 'news' ? 'NewsArticle' : 'Article',
+    headline: a.title,
+    description: a.excerpt,
+    image: a.image ? [a.image] : [],
+    datePublished: a.date,
+    dateModified: a.updated || a.date,
+    inLanguage: 'fr-FR',
+    mainEntityOfPage: canonical,
+    author: {'@type':'Organization',name:'PIXEL FRANCOPHONE'},
+    publisher: {'@type':'Organization',name:'PIXEL FRANCOPHONE'}
+  });
+  document.head.appendChild(structured);
 
 const blocks=String(a.content||'')
   .split(/\n\s*\n/)
