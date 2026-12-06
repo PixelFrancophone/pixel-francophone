@@ -1,21 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
-<title id="title">Rechercher un lieu sur la carte de Leonida</title><desc id="desc">Illustration explicative originale montrant une recherche, des couches cartographiques et une fiche de lieu, sans reproduire une interface réelle.</desc>
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#151020"/><stop offset="1" stop-color="#34204f"/></linearGradient><linearGradient id="glow"><stop stop-color="#ed35c8"/><stop offset="1" stop-color="#8f4bff"/></linearGradient><pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#fff" stroke-opacity=".055"/></pattern><filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#080511" flood-opacity=".35"/></filter></defs>
-<rect width="1600" height="900" fill="url(#bg)"/><rect width="1600" height="900" fill="url(#grid)"/><circle cx="1420" cy="80" r="330" fill="#8f4bff" opacity=".12"/>
-<text x="92" y="100" fill="#d9b8ff" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="6">PIXEL FRANCOPHONE  /  GUIDE ATLAS</text>
-<text x="92" y="190" fill="#fff" font-family="Arial,sans-serif" font-size="62" font-weight="800">RETROUVER UN LIEU</text><text x="95" y="245" fill="#d7ccdf" font-family="Arial,sans-serif" font-size="29">Recherche ciblée · couches utiles · sources à vérifier</text>
-<g filter="url(#shadow)"><rect x="92" y="310" width="1416" height="490" rx="30" fill="#fbf9ff"/></g>
-<rect x="126" y="345" width="510" height="420" rx="20" fill="#f1edf7"/>
-<text x="164" y="395" fill="#342445" font-family="Arial,sans-serif" font-size="24" font-weight="700">1  /  RECHERCHER</text>
-<rect x="160" y="425" width="440" height="66" rx="13" fill="#fff" stroke="#d8cde4" stroke-width="2"/><circle cx="190" cy="457" r="12" fill="none" stroke="#8b37d6" stroke-width="4"/><path d="m199 466 10 10" stroke="#8b37d6" stroke-width="4" stroke-linecap="round"/><text x="228" y="466" fill="#51465d" font-family="Arial,sans-serif" font-size="22">Ocean Beach</text>
-<rect x="160" y="515" width="440" height="66" rx="12" fill="#fff" stroke="#e4ddeb"/><circle cx="190" cy="548" r="9" fill="#e63cba"/><text x="218" y="556" fill="#30263a" font-family="Arial,sans-serif" font-size="21" font-weight="700">Ocean Beach</text><text x="218" y="580" fill="#776d82" font-family="Arial,sans-serif" font-size="15">Vice City · lieu communautaire</text>
-<text x="164" y="650" fill="#6c6077" font-family="Arial,sans-serif" font-size="17">Ouvrez une fiche pour consulter</text><text x="164" y="678" fill="#6c6077" font-family="Arial,sans-serif" font-size="17">la région, les détails et les sources.</text>
-<text x="690" y="395" fill="#342445" font-family="Arial,sans-serif" font-size="24" font-weight="700">2  /  AFFINER LA CARTE</text>
-<rect x="690" y="425" width="470" height="340" rx="18" fill="#d8e6e3"/>
-<path d="M690 540 820 470 940 520 1050 445 1160 500M690 680 820 620 920 680 1050 590 1160 640M800 425 840 765M1010 425 970 765" fill="none" stroke="#fff" stroke-width="16" opacity=".9"/>
-<path d="M690 600 810 555 900 600 1020 520 1160 560" fill="none" stroke="#6b9a91" stroke-width="8"/>
-<path d="M800 520c0-25 20-45 45-45s45 20 45 45c0 34-45 80-45 80s-45-46-45-80Z" fill="#8e35d5"/><circle cx="845" cy="520" r="13" fill="#fff"/>
-<path d="M1030 670c0-20 16-36 36-36s36 16 36 36c0 27-36 64-36 64s-36-37-36-64Z" fill="#ed3bbd"/><circle cx="1066" cy="670" r="10" fill="#fff"/>
-<rect x="1190" y="425" width="280" height="340" rx="18" fill="#f1edf7"/><text x="1222" y="472" fill="#342445" font-family="Arial,sans-serif" font-size="23" font-weight="700">3  /  COUCHES</text>
-<g font-family="Arial,sans-serif" font-size="18" fill="#493e54"><rect x="1222" y="505" width="24" height="24" rx="6" fill="#8d39d2"/><path d="m1228 517 5 5 9-12" fill="none" stroke="#fff" stroke-width="3"/><text x="1260" y="525">Régions</text><rect x="1222" y="552" width="24" height="24" rx="6" fill="#e83ebd"/><path d="m1228 564 5 5 9-12" fill="none" stroke="#fff" stroke-width="3"/><text x="1260" y="572">Lieux</text><rect x="1222" y="599" width="24" height="24" rx="6" fill="#8c9b9b"/><text x="1260" y="619">Entrées incertaines</text><rect x="1222" y="646" width="24" height="24" rx="6" fill="#fff" stroke="#bcaec9" stroke-width="2"/><text x="1260" y="666">Marqueurs perso.</text><text x="1222" y="720" fill="#766b80" font-size="15">Schéma explicatif, pas</text><text x="1222" y="742" fill="#766b80" font-size="15">une capture de l’Atlas.</text>
-<text x="95" y="858" fill="#cbbbd8" font-family="Arial,sans-serif" font-size="18">ILLUSTRATION EXPLICATIVE ORIGINALE · INTERFACE SCHÉMATIQUE</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Recherche et filtres sur la carte de Leonida</title>
+<desc id="d">Illustration explicative originale : une barre de recherche, des résultats de lieux, une carte stylisée et des filtres. Ce visuel n'est pas une capture de l'Atlas ni du jeu.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#171126"/><stop offset="1" stop-color="#392052"/></linearGradient><linearGradient id="accent"><stop stop-color="#ef35c8"/><stop offset="1" stop-color="#9454ff"/></linearGradient></defs>
+<rect width="1600" height="900" rx="38" fill="url(#bg)"/><path d="M0 690 430 520 820 680 1210 470 1600 610V900H0Z" fill="#ffffff" opacity=".035"/>
+<text x="90" y="100" fill="#e7b5ff" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="7">PIXEL FRANCOPHONE  /  GUIDE ATLAS</text>
+<text x="90" y="205" fill="#fff" font-family="Arial,sans-serif" font-size="76" font-weight="800">RETROUVER UN LIEU</text>
+<text x="94" y="260" fill="#d8cce6" font-family="Arial,sans-serif" font-size="30">Recherche ciblée · couches utiles · repères vérifiés</text>
+<rect x="90" y="330" width="470" height="440" rx="28" fill="#fff" opacity=".97"/>
+<text x="130" y="390" fill="#6d2bb0" font-family="Arial,sans-serif" font-size="24" font-weight="700">1 — RECHERCHER</text>
+<rect x="130" y="425" width="390" height="66" rx="14" fill="#f1eafa" stroke="#cdb7e5" stroke-width="2"/>
+<circle cx="162" cy="458" r="13" fill="none" stroke="#7d35bd" stroke-width="5"/><path d="m172 468 12 12" stroke="#7d35bd" stroke-width="5" stroke-linecap="round"/>
+<text x="205" y="468" fill="#3b2b4a" font-family="Arial,sans-serif" font-size="25">Station-service…</text>
+<text x="130" y="550" fill="#38234d" font-family="Arial,sans-serif" font-size="24" font-weight="700">RÉSULTATS</text>
+<rect x="130" y="575" width="390" height="62" rx="12" fill="#f7f3fa"/><circle cx="160" cy="606" r="10" fill="#d82fb9"/><text x="190" y="615" fill="#38234d" font-family="Arial,sans-serif" font-size="23">Lieu correspondant</text>
+<rect x="130" y="652" width="390" height="62" rx="12" fill="#f7f3fa"/><circle cx="160" cy="683" r="10" fill="#8e55e8"/><text x="190" y="692" fill="#38234d" font-family="Arial,sans-serif" font-size="23">Autre repère proche</text>
+<rect x="595" y="330" width="650" height="440" rx="28" fill="#d9e8d6"/>
+<path d="M620 430 780 360 890 450 1030 370 1215 440M620 610 760 540 910 640 1060 540 1215 620M760 350 730 740M930 350 900 740M1090 350 1060 740" fill="none" stroke="#91b89a" stroke-width="18" opacity=".75"/>
+<path d="M610 700Q780 610 900 690T1240 650" fill="none" stroke="#80c7df" stroke-width="55" opacity=".9"/>
+<g fill="#e72fba" stroke="#fff" stroke-width="8"><circle cx="790" cy="470" r="22"/><circle cx="1010" cy="570" r="22"/><circle cx="1130" cy="430" r="22"/></g>
+<rect x="1275" y="330" width="235" height="440" rx="28" fill="#fff" opacity=".97"/>
+<text x="1310" y="390" fill="#6d2bb0" font-family="Arial,sans-serif" font-size="23" font-weight="700">2 — FILTRER</text>
+<g fill="#38234d" font-family="Arial,sans-serif" font-size="22"><text x="1310" y="465">Régions</text><text x="1310" y="545">Lieux</text><text x="1310" y="625">Communauté</text><text x="1310" y="705">Incertain</text></g>
+<g fill="none" stroke="#8c4ac4" stroke-width="4"><rect x="1310" y="430" width="25" height="25" rx="5"/><path d="m1316 442 7 7 13-16"/><rect x="1310" y="510" width="25" height="25" rx="5"/><path d="m1316 522 7 7 13-16"/><rect x="1310" y="590" width="25" height="25" rx="5"/><rect x="1310" y="670" width="25" height="25" rx="5"/></g>
+<text x="90" y="835" fill="#d9cce8" font-family="Arial,sans-serif" font-size="22">ILLUSTRATION EXPLICATIVE · SCHÉMA ORIGINAL, PAS UNE CAPTURE D’ÉCRAN</text>
+</svg>
