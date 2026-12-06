@@ -79,7 +79,8 @@ def article_html(a, all_articles):
     }
     if image_url:
         schema["image"] = [image_url]
-    image_meta = f'<meta property="og:image" content="{image}"><meta name="twitter:image" content="{image}">' if image_url else ""
+    og_image_meta = f'<meta property="og:image" content="{image}">' if image_url else ""
+    twitter_image_meta = f'<meta name="twitter:image" content="{image}">' if image_url else ""
     parent_name = "Guides GTA VI" if a.get("category") == "Guides & astuces" else "Actualités"
     parent_path = "/guides.html" if parent_name == "Guides GTA VI" else "/actualites.html"
     parent_url = BASE + parent_path
@@ -95,8 +96,8 @@ def article_html(a, all_articles):
 <title>{title} — PIXEL FRANCOPHONE</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{url}"><link rel="icon" type="image/png" href="{BASE}/pixel-logo-final.png"><link rel="apple-touch-icon" href="{BASE}/pixel-logo-final.png"><meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="alternate" type="application/atom+xml" title="PIXEL FRANCOPHONE — Actualités" href="{BASE}/feed.xml">
-<meta property="og:type" content="article"><meta property="og:site_name" content="PIXEL FRANCOPHONE"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}">{image_meta}
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}">{image_meta}
+<meta property="og:type" content="article"><meta property="og:site_name" content="PIXEL FRANCOPHONE"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}">{og_image_meta}
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}">{twitter_image_meta}
 <script type="application/ld+json">{ld}</script><script type="application/ld+json">{breadcrumb_ld}</script>
 <style>
 *{{box-sizing:border-box}}body{{margin:0;color:#17121f;font:17px/1.8 Inter,Arial,sans-serif}}header,main,footer{{width:min(820px,calc(100% - 36px));margin:auto}}header{{padding:22px 0;border-bottom:1px solid #ececf1}}header a{{font-weight:800;text-decoration:none;color:#922bff}}main{{padding:38px 0 70px}}.crumbs{{font-size:13px;color:#777;margin:0 0 22px}}.tag{{color:#922bff;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}}h1{{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:12px 0 18px}}.lead{{font-size:20px;color:#666;line-height:1.55}}.date{{font-size:13px;color:#777}}.hero{{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:20px 0}}h2{{margin:34px 0 10px;font-size:25px;line-height:1.2}}p{{margin:0 0 20px}}a{{color:#7624ca}}.tip{{padding:18px 22px;background:#f8f0ff;border-left:4px solid #922bff;margin:28px 0}}.tip h2{{margin:0 0 8px}}.gallery{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}figure{{margin:0}}figure img{{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}}figcaption,.source,footer{{font-size:13px;color:#777}}.related{{border-top:1px solid #ececf1;margin-top:40px;padding-top:10px}}.related li{{margin:8px 0}}footer{{border-top:1px solid #ececf1;padding:20px 0 35px}}@media(max-width:600px){{.gallery{{grid-template-columns:1fr}}}}
