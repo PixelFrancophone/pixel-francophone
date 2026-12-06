@@ -81,7 +81,7 @@ def article_html(a, all_articles):
         schema["image"] = [image_url]
     og_image_meta = f'<meta property="og:image" content="{image}">' if image_url else ""
     twitter_image_meta = f'<meta name="twitter:image" content="{image}">' if image_url else ""
-    parent_name = "Guides GTA VI" if a.get("category") == "Guides & astuces" else "Actualités"
+    parent_name = "Guides GTA VI" if a.get("type") == "guide" or a.get("category") == "Guides & astuces" else "Actualités"
     parent_path = "/guides.html" if parent_name == "Guides GTA VI" else "/actualites.html"
     parent_url = BASE + parent_path
     breadcrumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
