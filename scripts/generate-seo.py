@@ -22,6 +22,8 @@ def article_html(a, all_articles):
     slug = a["slug"]
     url = f"{BASE}/articles/{slug}/"
     image_url = a.get("image")
+    if image_url and not re.match(r"^(?:https?:)?//|^data:", image_url, re.I):
+        image_url = BASE + "/" + image_url.lstrip("./")
     image = esc(image_url) if image_url else ""
     date_value = a.get("date") or ""
     body = []
@@ -90,7 +92,8 @@ def article_html(a, all_articles):
         {"@type": "ListItem", "position": 3, "name": a.get("title"), "item": url}
     ]}
     ld, breadcrumb_ld = json_script(schema), json_script(breadcrumb)
-    hero = f'<img class="hero" src="{image}" alt="{title}" fetchpriority="high">' if a.get("image") else ""
+    hero_alt = esc(a.get('imageAlt') or a.get('title'))
+    hero = f'<img class="hero" src="{image}" alt="{hero_alt}" fetchpriority="high">' if image_url else ""
     return f'''<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} — PIXEL FRANCOPHONE</title><meta name="description" content="{desc}">
