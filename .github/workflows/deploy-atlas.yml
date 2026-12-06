@@ -69,6 +69,9 @@ jobs:
           echo "Atlas entry point installed at _site/atlas/index.html"
           find _site/atlas -maxdepth 2 -type f | head -40
 
+      - name: Generate SEO pages, metadata and sitemap
+        run: python3 scripts/generate-seo.py
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
