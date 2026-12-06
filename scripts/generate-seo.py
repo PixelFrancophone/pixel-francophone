@@ -45,7 +45,28 @@ def article_html(a, all_articles):
     if gallery_items:
         gallery = '<section aria-labelledby="gallery-title"><h2 id="gallery-title">Captures du jeu</h2><div class="gallery">' + "".join(gallery_items) + '</div><p class="source">Images : Rockstar Games, <a href="https://www.rockstargames.com/VI/media/screenshots" rel="noopener">galerie officielle</a>.</p></section>'
     source = f'<p class="source">Source : <a href="{esc(a["sourceUrl"])}" rel="noopener">{esc(a.get("sourceLabel") or a["sourceUrl"])}</a></p>' if a.get("sourceUrl") else ""
-    related = [x for x in all_articles if x.get("slug") != slug and x.get("published") is True][:3]
+    # Build useful contextual links instead of showing the same unrelated articles everywhere.
+    def terms(item):
+        raw = " ".join(str(item.get(k) or "") for k in ("title", "excerpt", "category", "universe", "type"))
+        words = re.findall(r"[a-zà-ÿ0-9]{3,}", raw.lower())
+        stop = {"dans", "pour", "avec", "plus", "votre", "vous", "comment", "guide", "actualite", "actualité", "jeux", "video", "vidéo", "pixel", "francophone", "gta", "gta6", "gtaiv"}
+        return set(words) - stop
+    current_terms = terms(a)
+    related_candidates = []
+    for candidate in all_articles:
+        if candidate.get("slug") == slug or candidate.get("published") is not True:
+            continue
+        shared = len(current_terms & terms(candidate))
+        score = shared * 2
+        if candidate.get("category") and candidate.get("category") == a.get("category"):
+            score += 4
+        if candidate.get("universe") and candidate.get("universe") == a.get("universe"):
+            score += 2
+        if candidate.get("type") == a.get("type"):
+            score += 1
+        related_candidates.append((score, candidate.get("date") or "", candidate))
+    related_candidates.sort(key=lambda row: (row[0], row[1]), reverse=True)
+    related = [row[2] for row in related_candidates[:3]]
     related_html = '<aside class="related"><h2>À lire aussi</h2><ul>' + "".join(f'<li><a href="{BASE}/articles/{esc(x["slug"])}/">{esc(x.get("title"))}</a></li>' for x in related) + '</ul></aside>' if related else ""
     schema = {
         "@context": "https://schema.org", "@type": "NewsArticle" if a.get("type") == "news" else "Article",
@@ -110,6 +131,24 @@ def add_page_meta(path, content):
             organization = {"@context": "https://schema.org", "@type": "Organization", "name": "PIXEL FRANCOPHONE", "url": BASE + "/", "logo": BASE + "/pixel-logo-final.png"}
             website = {"@context": "https://schema.org", "@type": "WebSite", "name": "PIXEL FRANCOPHONE", "url": BASE + "/", "inLanguage": "fr-FR", "description": d, "publisher": {"@type": "Organization", "name": "PIXEL FRANCOPHONE"}}
             ld = json_script(organization) + json_script(website) + ld
+        breadcrumb_names = {
+            "actualites.html": "Actualités jeux vidéo",
+            "guides.html": "Guides GTA VI",
+            "cartes.html": "Cartes de jeux vidéo",
+            "carte-leonida.html": "Carte interactive de Leonida",
+            "personnages.html": "Personnages de GTA VI",
+            "apropos.html": "À propos",
+            "mentions-legales.html": "Mentions légales"
+        }
+        if path != "index.html":
+            breadcrumb = {
+                "@context": "https://schema.org", "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Accueil", "item": BASE + "/"},
+                    {"@type": "ListItem", "position": 2, "name": breadcrumb_names.get(path, t), "item": page_url}
+                ]
+            }
+            ld += f'<script type="application/ld+json">{json_script(breadcrumb)}</script>'
         content = content.replace("</head>", f'<script type="application/ld+json">{ld}</script></head>', 1)
     return content
 
@@ -162,7 +201,7 @@ for a in published:
     entries.append(f"<url><loc>{loc}</loc>{lastmod}{image_xml}</url>")
 sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(entries) + "\n</urlset>\n"
 (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
-(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /pixel-francophone/\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
 
 feed_entries = []
 for a in sorted(published, key=lambda x: x.get("date") or "", reverse=True):
