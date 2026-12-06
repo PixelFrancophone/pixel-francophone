@@ -55,14 +55,22 @@
     const footer = document.querySelector("footer");
     const mount = (footer && (footer.querySelector(".wrap") || footer)) ||
       document.querySelector("main") || document.body;
+    if (footer) footer.classList.add("px-counter-footer");
     const style = document.createElement("style");
     style.textContent = [
-      ".px-unique-counter{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:7px 12px;flex-wrap:wrap;width:100%;grid-column:1/-1;flex:1 0 100%;margin:16px 0 4px;padding:12px 14px;border-top:1px solid #e8e0ef;color:#51495b;font:13px/1.5 Inter,Arial,sans-serif;text-align:center}",
-      ".px-unique-counter strong{color:#7023b5;font-weight:800}",
-      ".px-unique-counter small{color:#655d6c;font-size:11px}",
-      ".px-unique-counter button{border:0;background:transparent;color:#7023b5;text-decoration:underline;text-underline-offset:3px;font:700 12px Inter,Arial,sans-serif;cursor:pointer;padding:5px}",
-      ".px-unique-counter button:focus-visible{outline:2px solid #922bff;outline-offset:3px;border-radius:4px}",
-      ".px-unique-counter[hidden]{display:none}"
+      "footer.px-counter-footer{position:relative;isolation:isolate;margin-top:48px;padding-top:30px;border-top:1px solid #e9e1f1;background:linear-gradient(180deg,#fff 0%,#fbf8ff 100%)}",
+      "footer.px-counter-footer:before{content:'';position:absolute;top:-1px;left:50%;width:min(220px,42%);height:3px;transform:translateX(-50%);border-radius:0 0 8px 8px;background:linear-gradient(90deg,#ec00c8,#922bff 58%,#ff7135)}",
+      ".px-unique-counter{box-sizing:border-box;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;align-items:center;gap:8px 20px;width:100%;grid-column:1/-1;flex:1 0 100%;margin:24px 0 6px;padding:20px 24px;border:1px solid #e9def5;border-radius:18px;background:linear-gradient(115deg,#fff 0%,#fbf7ff 58%,#fff8fc 100%);box-shadow:0 10px 28px rgba(55,24,82,.07);color:#51495b;font:13px/1.5 Inter,Arial,sans-serif;text-align:left;overflow:hidden}",
+      ".px-unique-counter:before{content:'';position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#ec00c8,#922bff 58%,#ff7135)}",
+      ".px-unique-counter strong{color:#30243c;font-size:14px;font-weight:800;letter-spacing:.01em}",
+      ".px-unique-counter span{color:#7023b5;font-size:30px;line-height:1;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.04em}",
+      ".px-unique-counter small{color:#655d6c;font-size:11px;line-height:1.5}",
+      ".px-unique-counter button{justify-self:end;min-height:38px;border:1px solid #e3d3f2;border-radius:999px;background:#fff;color:#7023b5;text-decoration:none;font:700 11px Inter,Arial,sans-serif;cursor:pointer;padding:0 13px;transition:background .18s ease,border-color .18s ease,transform .18s ease}",
+      ".px-unique-counter button:hover{background:#f5ebff;border-color:#cba7ee;transform:translateY(-1px)}",
+      ".px-unique-counter button:focus-visible{outline:2px solid #922bff;outline-offset:3px}",
+      ".px-unique-counter[hidden]{display:none}",
+      "@media(max-width:620px){.px-unique-counter{grid-template-columns:1fr auto;gap:7px 12px;margin:18px 0 4px;padding:17px 17px 17px 20px;border-radius:15px}.px-unique-counter strong{grid-column:1}.px-unique-counter span{grid-column:2;grid-row:1/3;font-size:27px}.px-unique-counter small{grid-column:1}.px-unique-counter button{grid-column:1/-1;justify-self:start;margin-top:5px}}",
+      "@media(prefers-reduced-motion:reduce){.px-unique-counter button{transition:none}}"
     ].join("");
     document.head.appendChild(style);
 
