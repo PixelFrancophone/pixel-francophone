@@ -554,6 +554,21 @@ $('showAllCategories').addEventListener('click',()=>{document.querySelectorAll('
 $('hideAllCategories').addEventListener('click',()=>{document.querySelectorAll('#legendOptions input').forEach(i=>i.checked=false);visibleCategories.clear();render()});$('resetFilters').addEventListener('click',()=>{$('search').value='';$('areaFilter').value='all';$('clearAreaFilter').hidden=true;highlightSector('all');$('typeFilter').value='all';$('sortResults').value='source';$('rarityFilter').value='all';favoritesFilter=false;historyFilter=false;$('favoritesOnly').setAttribute('aria-pressed','false');$('historyOnly').setAttribute('aria-pressed','false');active='all';document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('active',b.dataset.kind==='all'));visibleCategories.clear();Object.keys(categoryLabel).forEach(c=>visibleCategories.add(c));document.querySelectorAll('#legendOptions input[data-category]').forEach(i=>i.checked=true);visibleLimit=60;$('markerDetail').classList.remove('open');render();map.fitBounds(bounds,{padding:[18,18]});$('status').textContent='Tous les filtres ont été réinitialisés. Votre progression et vos favoris sont conservés.'});
 $('clearMapProgress').addEventListener('click',()=>{if(!confirm('Effacer les repères obtenus et les favoris enregistrés sur cet appareil ?'))return;Object.keys(mapProgress).forEach(k=>delete mapProgress[k]);Object.keys(mapFavorites).forEach(k=>delete mapFavorites[k]);persistMapState();render();$('markerDetail').classList.remove('open')});
 $('closeDetail').addEventListener('click',()=>{$('markerDetail').classList.remove('open');if(detailReturnFocus&&detailReturnFocus.isConnected)detailReturnFocus.focus({preventScroll:true});else map.getContainer().focus({preventScroll:true});detailReturnFocus=null;});
+document.addEventListener('keydown',event=>{
+ if(event.key!=='Escape')return;
+ const detail=$('markerDetail');
+ if(detail.classList.contains('open')){
+  event.preventDefault();detail.classList.remove('open');
+  if(detailReturnFocus&&detailReturnFocus.isConnected)detailReturnFocus.focus({preventScroll:true});
+  else map.getContainer().focus({preventScroll:true});
+  detailReturnFocus=null;return;
+ }
+ const toolsMenu=document.querySelector('.map-tools-more');
+ if(toolsMenu&&toolsMenu.open){
+  event.preventDefault();toolsMenu.open=false;
+  const summary=toolsMenu.querySelector('summary');if(summary)summary.focus({preventScroll:true});
+ }
+});
 $('detailShareLink').addEventListener('click',()=>{const value=location.href;const fallback=()=>{const area=document.createElement('textarea');area.value=value;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();try{document.execCommand('copy');$('status').textContent='Lien du lieu copié.'}catch(e){$('status').textContent='Copiez ce lien depuis la barre d’adresse : '+value}area.remove()};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(value).then(()=>$('status').textContent='Lien du lieu copié.').catch(fallback);else fallback()});
 $('detailCopyCoordinates').addEventListener('click',()=>{const value='X: '+Number($('detailCopyCoordinates').dataset.x).toFixed(2)+', Y: '+Number($('detailCopyCoordinates').dataset.y).toFixed(2);const fallback=()=>{const area=document.createElement('textarea');area.value=value;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();try{document.execCommand('copy');$('status').textContent='Coordonnées copiées : '+value}catch(e){$('status').textContent='Copie indisponible : '+value}area.remove()};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(value).then(()=>$('status').textContent='Coordonnées copiées : '+value).catch(fallback);else fallback()});
 $('detailObtained').addEventListener('click',()=>{
