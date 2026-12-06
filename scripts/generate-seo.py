@@ -64,7 +64,7 @@ def article_html(a, all_articles):
     return f'''<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} — PIXEL FRANCOPHONE</title><meta name="description" content="{desc}">
-<link rel="canonical" href="{url}"><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="{url}"><link rel="icon" type="image/png" href="{BASE}/pixel-logo-final.png"><link rel="apple-touch-icon" href="{BASE}/pixel-logo-final.png"><meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="alternate" type="application/atom+xml" title="PIXEL FRANCOPHONE — Actualités" href="{BASE}/feed.xml">
 <meta property="og:type" content="article"><meta property="og:site_name" content="PIXEL FRANCOPHONE"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{image}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{image}">
@@ -93,7 +93,7 @@ def add_page_meta(path, content):
         "personnages.html": "https://www.rockstargames.com/VI/_next/static/media/mobile.07_8xvc_cedh..jpg?akim=1&imdensity=1&imwidth=1600",
     }.get(path, BASE + "/pixel-logo-final.png")
     additions = f'''
-<link rel="canonical" href="{page_url}">
+<link rel="canonical" href="{page_url}">\n<link rel="icon" type="image/png" href="{BASE}/pixel-logo-final.png"><link rel="apple-touch-icon" href="{BASE}/pixel-logo-final.png">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="alternate" type="application/atom+xml" title="PIXEL FRANCOPHONE — Actualités" href="{BASE}/feed.xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="PIXEL FRANCOPHONE"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="{esc(t)}"><meta property="og:description" content="{esc(d)}"><meta property="og:url" content="{page_url}"><meta property="og:image" content="{image}">
