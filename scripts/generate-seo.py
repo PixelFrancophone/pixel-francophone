@@ -128,5 +128,5 @@ for rel, lastmod, freq, priority in PUBLIC:
 for loc, lastmod, freq, priority in urls:
     sitemap_entries.append(f"<url><loc>{loc}</loc><lastmod>{esc(lastmod)}</lastmod><changefreq>{freq}</changefreq><priority>{priority}</priority></url>")
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(sitemap_entries) + "\n</urlset>\n", encoding="utf-8")
-(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /pixel-francophone/\nDisallow: /pixel-francophone/compte.html\nDisallow: /pixel-francophone/profil.html\nDisallow: /pixel-francophone/abonnements.html\nDisallow: /pixel-francophone/abonnes.html\nDisallow: /pixel-francophone/fil-activite.html\nDisallow: /pixel-francophone/communaute.html\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /pixel-francophone/\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
 print(f"Generated {len(published)} static article pages and sitemap with {len(sitemap_entries)} URLs.")
