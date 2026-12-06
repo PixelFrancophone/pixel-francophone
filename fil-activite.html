@@ -7,9 +7,9 @@
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#f4e8ff 0,transparent 55%),#faf9fc;color:var(--ink);font:15px/1.6 Inter,Arial,sans-serif}
 header{padding:18px 22px;background:#ffffffd9;border-bottom:1px solid var(--line)}.brand{display:block;width:min(190px,60%);margin:auto}.brand img{display:block;width:100%}
 main{width:min(820px,calc(100% - 32px));margin:45px auto}.panel{padding:28px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 20px 60px #2c183010}
-h1{margin:0;font:700 46px/.95 Teko,sans-serif;text-transform:uppercase}.intro,#status{color:var(--muted)}#feed{display:grid;gap:12px;margin-top:22px}
-.event{display:flex;align-items:flex-start;gap:14px;padding:16px;border:1px solid var(--line);border-radius:15px}.avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#f4eaff}.body{flex:1;min-width:0}.body strong{font-weight:800}.body p{margin:4px 0}.body small{color:var(--muted)}.tag{display:inline-block;padding:3px 9px;border-radius:20px;background:#f3eaff;color:var(--purple);font-size:11px;font-weight:800}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.actions a{padding:11px 16px;border-radius:25px;background:var(--grad);color:#fff;text-decoration:none;font-weight:800;font-size:13px}.actions a.secondary{background:#f3eaff;color:var(--purple)}
+h1{margin:0;font:700 46px/.95 Teko,sans-serif;text-transform:uppercase}.intro,#status{color:#554d5d;line-height:1.75}#feed{display:grid;gap:12px;margin-top:22px}
+.event{display:flex;align-items:flex-start;gap:14px;padding:16px;border:1px solid var(--line);border-radius:15px}.avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#f4eaff}.body{flex:1;min-width:0}.body strong{font-weight:800}.body p{margin:4px 0}.body small{color:#5f5867;font-size:12px}.tag{display:inline-block;padding:4px 10px;border-radius:20px;background:#f3eaff;color:#7023b5;font-size:12px;font-weight:800}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.actions a{padding:11px 16px;border-radius:25px;background:var(--grad);color:#fff;text-decoration:none;font-weight:800;font-size:13px}.actions a.secondary{background:#f3eaff;color:#7023b5}.actions a:focus-visible,.event a:focus-visible{outline:3px solid #922bff;outline-offset:3px}
 @media(max-width:560px){main{margin:25px auto}.panel{padding:20px}}
 </style></head><body><header><a class="brand" href="index.html"><img src="assets/pixel-logo-final.png" alt="PIXEL FRANCOPHONE"></a></header>
 <main><section class="panel"><p style="color:var(--purple);font-size:11px;font-weight:800;letter-spacing:.14em">COMMUNAUTÉ PIXEL FRANCOPHONE</p><h1>FIL D’ACTIVITÉ</h1><p class="intro">Les découvertes Leonida partagées par les membres que tu suis. Seuls les abonnés autorisés peuvent consulter ces publications.</p><p id="status" role="status" aria-live="polite">Chargement du fil…</p><div id="feed"></div><div class="actions"><a href="abonnements.html">Mes abonnements ↗</a><a class="secondary" href="compte.html">Gérer mon partage</a></div></section></main>
@@ -35,21 +35,24 @@ else{
   if(error){status.textContent='Le fil est momentanément indisponible.';console.warn('Pixel Francophone — fil activité:',error);}
   else if(!events?.length){status.textContent='Aucune découverte partagée pour le moment. Les membres suivis peuvent activer le partage depuis leur espace membre.';}
   else{
-   const {data:profiles}=await supabase.from('public_profiles').select('user_id,pseudo,avatar_url').in('user_id',[...new Set(events.map(event=>event.user_id))]);
+   const {data:profiles,error:profilesError}=await supabase.from('public_profiles').select('user_id,pseudo,avatar_url').in('user_id',[...new Set(events.map(event=>event.user_id))]);
+   if(profilesError){status.textContent='Impossible de charger les profils associés aux découvertes. Le fil reste masqué pour le moment.';console.warn('Pixel Francophone — profils du fil:',profilesError);}
+   else{
    const byId=new Map((profiles||[]).map(profile=>[profile.user_id,profile]));
    status.textContent=events.length+' découverte(s) partagée(s).';
    events.forEach(event=>{
     const profile=byId.get(event.user_id);if(!profile)return;
     const card=document.createElement('article');card.className='event';
-    const avatar=document.createElement('img');avatar.className='avatar';avatar.alt='';avatar.src=profile.avatar_url||'assets/pixel-logo-final.png';
+    const avatar=document.createElement('img');avatar.className='avatar';avatar.alt='';avatar.loading='lazy';avatar.decoding='async';avatar.src=profile.avatar_url||'assets/pixel-logo-final.png';
     const body=document.createElement('div');body.className='body';
-    const name=document.createElement('strong');name.textContent=profile.pseudo;
+    const name=document.createElement('strong');name.textContent=profile.pseudo||'Membre PIXEL';
     const line=document.createElement('p');line.textContent='a obtenu le repère « '+event.record_name+' »';
     const tag=document.createElement('span');tag.className='tag';tag.textContent=event.category;
     const date=document.createElement('small');date.textContent=new Date(event.created_at).toLocaleString('fr-FR');
     const link=document.createElement('p');const anchor=document.createElement('a');anchor.href='profil.html?id='+encodeURIComponent(profile.user_id);anchor.textContent='Voir le profil ↗';anchor.style.color='var(--purple)';anchor.style.fontWeight='700';link.appendChild(anchor);
     body.append(name,line,tag,document.createTextNode(' '),date,link);card.append(avatar,body);feed.appendChild(card);
    });
+   }
   }
   }
  }
