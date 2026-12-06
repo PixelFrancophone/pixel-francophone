@@ -125,30 +125,31 @@ def add_page_meta(path, content):
     if marker and not re.search(r'<link\s+rel=["\']canonical["\']', content, re.I):
         content = content[:marker.end()] + additions + content[marker.end():]
     if 'application/ld+json' not in content:
-        page_schema = {"@context": "https://schema.org", "@type": "WebPage", "name": t, "description": d, "url": page_url, "inLanguage": "fr-FR", "primaryImageOfPage": {"@type": "ImageObject", "url": image}}
-        ld = json_script(page_schema)
+        page_schema = {"@type": "WebPage", "name": t, "description": d, "url": page_url, "inLanguage": "fr-FR", "primaryImageOfPage": {"@type": "ImageObject", "url": image}}
+        graph = [page_schema]
         if path == "index.html":
-            organization = {"@context": "https://schema.org", "@type": "Organization", "name": "PIXEL FRANCOPHONE", "url": BASE + "/", "logo": BASE + "/pixel-logo-final.png"}
-            website = {"@context": "https://schema.org", "@type": "WebSite", "name": "PIXEL FRANCOPHONE", "url": BASE + "/", "inLanguage": "fr-FR", "description": d, "publisher": {"@type": "Organization", "name": "PIXEL FRANCOPHONE"}}
-            ld = json_script(organization) + json_script(website) + ld
-        breadcrumb_names = {
-            "actualites.html": "Actualités jeux vidéo",
-            "guides.html": "Guides GTA VI",
-            "cartes.html": "Cartes de jeux vidéo",
-            "carte-leonida.html": "Carte interactive de Leonida",
-            "personnages.html": "Personnages de GTA VI",
-            "apropos.html": "À propos",
-            "mentions-legales.html": "Mentions légales"
-        }
-        if path != "index.html":
+            organization = {"@type": "Organization", "name": "PIXEL FRANCOPHONE", "url": BASE + "/", "logo": BASE + "/pixel-logo-final.png"}
+            website = {"@type": "WebSite", "name": "PIXEL FRANCOPHONE", "url": BASE + "/", "inLanguage": "fr-FR", "description": d, "publisher": {"@type": "Organization", "name": "PIXEL FRANCOPHONE"}}
+            graph = [organization, website, page_schema]
+        else:
+            breadcrumb_names = {
+                "actualites.html": "Actualités jeux vidéo",
+                "guides.html": "Guides GTA VI",
+                "cartes.html": "Cartes de jeux vidéo",
+                "carte-leonida.html": "Carte interactive de Leonida",
+                "personnages.html": "Personnages de GTA VI",
+                "apropos.html": "À propos",
+                "mentions-legales.html": "Mentions légales"
+            }
             breadcrumb = {
-                "@context": "https://schema.org", "@type": "BreadcrumbList",
+                "@type": "BreadcrumbList",
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "Accueil", "item": BASE + "/"},
                     {"@type": "ListItem", "position": 2, "name": breadcrumb_names.get(path, t), "item": page_url}
                 ]
             }
-            ld += f'<script type="application/ld+json">{json_script(breadcrumb)}</script>'
+            graph.append(breadcrumb)
+        ld = json_script({"@context": "https://schema.org", "@graph": graph})
         content = content.replace("</head>", f'<script type="application/ld+json">{ld}</script></head>', 1)
     return content
 
