@@ -34,18 +34,17 @@
     }
   }
 
-  async function rpc(name, id) {
-    const response = await fetch(SUPABASE_URL + "/rest/v1/rpc/" + name, {
+  async function counterRequest(action, id) {
+    const response = await fetch(SUPABASE_URL + "/functions/v1/site-visitor-counter", {
       method: "POST",
       mode: "cors",
       credentials: "omit",
       cache: "no-store",
       headers: {
         "apikey": SUPABASE_KEY,
-        "Authorization": "Bearer " + SUPABASE_KEY,
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({ p_visitor_id: id })
+      body: JSON.stringify({ action, visitorId: id })
     });
     if (!response.ok) throw new Error("Visitor counter request failed: " + response.status);
     return response.json();
@@ -112,8 +111,8 @@
       }
 
       try {
-        const total = await rpc("register_unique_visitor", id);
-        value.textContent = Number(total).toLocaleString("fr-FR");
+        const total = await counterRequest("register", id);
+        value.textContent = Number(total.uniqueVisitors).toLocaleString("fr-FR");
         detail.textContent = "13 derniers mois · comptage par navigateur";
       } catch (error) {
         value.textContent = "indisponible";
@@ -132,7 +131,8 @@
           await update();
         } else {
           const id = localStorage.getItem(VISITOR_KEY);
-          if (id) await rpc("unregister_unique_visitor", id);
+          if (id) await counterRequest("unregister", id);
+          localStorage.removeItem(VISITOR_KEY);
           localStorage.setItem(OPTOUT_KEY, "1");
           label.textContent = "Comptage désactivé";
           value.textContent = "sur ce navigateur";
