@@ -490,13 +490,25 @@ h1 { font-size: clamp(38px, 5.4vw, 64px); line-height: 1.08; letter-spacing: .01
   .article-visual { border-radius: 14px; margin-top: 22px; }
 }
 
+
+/* PIXEL — En-tête persistant et navigation éditoriale */
+header{position:sticky;top:0;z-index:1000;width:100%;padding:0 20px;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);box-shadow:0 5px 22px rgba(32,18,48,.045)}
+.article-header-inner{width:min(1120px,100%);min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.article-site-nav{display:flex;align-items:center;justify-content:flex-end;gap:5px;min-width:0}
+.article-site-nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 11px;border-radius:9px;color:#4c4356;font:700 13px/1.2 Inter,Arial,sans-serif;text-decoration:none;white-space:nowrap;transition:background .18s ease,color .18s ease}
+.article-site-nav a:hover,.article-site-nav a:focus-visible{background:#f4eaff;color:#7020c4}
+.article-site-nav a:focus-visible{outline:2px solid #922bff;outline-offset:2px}
+html{scroll-padding-top:112px}
+@media(max-width:720px){header{padding:0 14px}.article-header-inner{display:block;padding:9px 0 7px}.article-header-inner .brand img{width:158px;max-height:38px}.article-site-nav{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;gap:3px;padding:5px 0 2px;overscroll-behavior-x:contain}.article-site-nav::-webkit-scrollbar{display:none}.article-site-nav a{min-height:35px;padding:0 10px;font-size:12px}html{scroll-padding-top:112px}}
+@media(prefers-reduced-motion:reduce){.article-site-nav a{transition:none}}
+
 </style>
 
 </head>
   <body>
     <div id="reading-progress"></div>
     <button id="back-to-top" aria-label="Retour en haut">↑</button>
-    <header><div class="wrap"><a class="brand" href="index.html" aria-label="PIXEL FRANCOPHONE"><img src="./assets/pixel-logo-final.png" alt="PIXEL FRANCOPHONE"></a></div></header><main class="wrap"><a class="back" href="index.html">← Retour à l'accueil</a><article id="article"><p>Chargement de l'article…</p></article></main><footer><div class="wrap">PIXEL FRANCOPHONE · Média indépendant, non affilié à Rockstar Games ou Take-Two Interactive.</div></footer>  <script type="module"> import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';  const supabase = createClient(   'https://gucodzwgpwkpdjggmqlx.supabase.co',   'sb_publishable_ghnFjAbQiBCD7WHjUJe72Q_xJ7mWRn0' );  
+    <header><div class="wrap article-header-inner"><a class="brand" href="index.html" aria-label="PIXEL FRANCOPHONE"><img src="./assets/pixel-logo-final.png" alt="PIXEL FRANCOPHONE"></a><nav class="article-site-nav" aria-label="Navigation principale"><a href="actualites.html">Actualités</a><a href="guides.html">Guides</a><a href="cartes.html">Cartes</a><a href="personnages.html">Personnages</a><a href="communaute.html">Communauté</a></nav></div></header><main class="wrap"><a class="back" href="index.html">← Retour à l'accueil</a><article id="article"><p>Chargement de l'article…</p></article></main><footer><div class="wrap">PIXEL FRANCOPHONE · Média indépendant, non affilié à Rockstar Games ou Take-Two Interactive.</div></footer>  <script type="module"> import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';  const supabase = createClient(   'https://gucodzwgpwkpdjggmqlx.supabase.co',   'sb_publishable_ghnFjAbQiBCD7WHjUJe72Q_xJ7mWRn0' );  
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=new URLSearchParams(location.search).get('slug');
 
