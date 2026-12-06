@@ -17,8 +17,8 @@ for page in ROOT.rglob("*.html"):
         continue
     relative_asset = os.path.relpath(ASSET, page.parent).replace(os.sep, "/")
     tag = f'<script src="{relative_asset}" defer data-pixel-visitor-counter></script>'
-    if re.search(r"</body\\s*>", content, flags=re.IGNORECASE):
-        content = re.sub(r"</body\\s*>", tag + "</body>", content, count=1, flags=re.IGNORECASE)
+    if re.search(r"</body\s*>", content, flags=re.IGNORECASE):
+        content = re.sub(r"</body\s*>", tag + "</body>", content, count=1, flags=re.IGNORECASE)
     else:
         content += tag
     page.write_text(content, encoding="utf-8")
