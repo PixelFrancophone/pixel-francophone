@@ -137,6 +137,18 @@ if news_page.exists():
     content = content.replace('<div id="articles" class="article-grid"></div>', '<div id="articles" class="article-grid">' + "".join(cards) + '</div>')
     news_page.write_text(content, encoding="utf-8")
 
+# Pre-render the homepage publication cards so article links exist in source HTML.
+home_page = ROOT / "index.html"
+if home_page.exists():
+    content = home_page.read_text(encoding="utf-8")
+    cards = []
+    for a in sorted(published, key=lambda x: x.get("date") or "", reverse=True):
+        image = f'<img class="article-image" loading="lazy" decoding="async" src="{esc(a.get("image"))}" alt="{esc(a.get("title"))}">' if a.get("image") else f'<div class="thumb">{esc(a.get("category") or "Gaming")}</div>'
+        published_date = esc(a.get("date"))
+        cards.append(f'<article class="card">{image}<div class="card-body"><span class="tag">{esc(a.get("category") or "Gaming")}</span><p class="card-date"><time datetime="{published_date}">Publié le {published_date}</time></p><h3>{esc(a.get("title"))}</h3><p>{esc(a.get("excerpt"))}</p><a class="text-link" href="{BASE}/articles/{esc(a["slug"])}/">Lire l’article ↗</a></div></article>')
+    content = content.replace('<div class="cards" id="articleCards"></div>', '<div class="cards" id="articleCards">' + "".join(cards) + '</div>')
+    home_page.write_text(content, encoding="utf-8")
+
 entries = []
 for rel in PUBLIC:
     if (ROOT / rel).exists():
