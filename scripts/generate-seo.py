@@ -8,6 +8,7 @@ REPO = Path(__file__).resolve().parents[1]
 ROOT = REPO / "_site"
 BASE = "https://pixelfrancophone.github.io/pixel-francophone"
 PRIVATE = ("compte.html", "profil.html", "abonnements.html", "abonnes.html", "fil-activite.html", "communaute.html")
+NOINDEX = PRIVATE + ("article.html",)
 PUBLIC = ("index.html", "actualites.html", "guides.html", "cartes.html", "carte-leonida.html", "personnages.html", "apropos.html", "mentions-legales.html")
 
 def esc(value):
@@ -74,7 +75,7 @@ def article_html(a, all_articles):
 </style></head><body><header><a href="{BASE}/">PIXEL FRANCOPHONE</a></header><main><nav class="crumbs" aria-label="Fil d’Ariane"><a href="{BASE}/">Accueil</a> › <a href="{BASE}/actualites.html">Actualités</a> › {title}</nav><article><span class="tag">{esc(a.get("category") or "Gaming")}</span><h1>{title}</h1><p class="date">Publié le {esc(date_value)}</p><p class="lead">{desc}</p><img class="hero" src="{image}" alt="{title}" fetchpriority="high">{''.join(body)}{gallery}{source}{related_html}</article></main><footer><a href="{BASE}/">PIXEL FRANCOPHONE</a> · Média indépendant · Non affilié à Rockstar Games.<nav aria-label="Explorer le site"><a href="{BASE}/guides.html">Guides GTA VI</a> · <a href="{BASE}/cartes.html">Carte interactive de Leonida</a> · <a href="{BASE}/personnages.html">Personnages GTA VI</a> · <a href="{BASE}/actualites.html">Actualités jeux vidéo</a> · <a href="{BASE}/mentions-legales.html">Mentions légales</a></nav></footer></body></html>'''
 
 def add_page_meta(path, content):
-    if path in PRIVATE:
+    if path in NOINDEX:
         if not re.search(r'<meta\s+name=["\']robots["\']', content, re.I):
             content = re.sub(r"</head>", '<meta name="robots" content="noindex,follow"></head>', content, count=1, flags=re.I)
         return content
@@ -114,7 +115,7 @@ def add_page_meta(path, content):
 
 if not ROOT.exists():
     raise SystemExit("Expected deployment staging directory _site was not found.")
-for rel in PUBLIC + PRIVATE:
+for rel in PUBLIC + NOINDEX:
     p = ROOT / rel
     if p.exists():
         p.write_text(add_page_meta(rel, p.read_text(encoding="utf-8")), encoding="utf-8")
