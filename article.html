@@ -608,7 +608,7 @@ const articleNavigation =
     new Date(a.date+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})+
     '</p>'+
     '<p class="lead">'+esc(a.excerpt)+'</p>'+
-    `<img class="article-visual" loading="eager" referrerpolicy="no-referrer" src="${esc(a.image || './assets/Jason_and_Lucia_Robbery_landscape.jpg')}" alt="${esc(a.title)}">`+
+    `<img class="article-visual" loading="eager" decoding="async" referrerpolicy="no-referrer" src="${esc(a.image)}" alt="${esc(a.imageAlt || a.title)}">`+
 '<div class="content">'+paras+'</div>'+
     (Array.isArray(a.media) && a.media.length ? '<section class="article-gallery" aria-label="Captures officielles du jeu"><h2>EN IMAGES — CAPTURES DU JEU</h2><div class="article-gallery-grid">'+a.media.map((m,i)=>'<figure><a href="'+esc(m.src)+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="'+esc(m.src)+'" alt="'+esc(m.alt||a.title)+'"></a><figcaption>'+esc(m.caption||'Capture officielle Rockstar Games.')+'</figcaption></figure>').join('')+'</div><p class="media-credit">Images : Rockstar Games. Captures issues de la <a href="https://www.rockstargames.com/VI/media/screenshots" target="_blank" rel="noopener noreferrer">galerie officielle de captures</a>.</p></section>' : '')+
     (a.sourceUrl ? '<aside class="article-sources" aria-label="Sources de l’article"><strong>Sources &amp; références</strong><a href="'+esc(a.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(a.sourceLabel || 'Consulter la source')+' ↗</a></aside>' : '')+
