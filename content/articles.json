@@ -11,7 +11,19 @@
     "published": true,
     "date": "2026-12-03",
     "sourceLabel": "BnF — Dossier de presse « GTAVI – Création d’un monde »",
-    "sourceUrl": "https://www.bnf.fr/sites/default/files/2026-12/DP%20-%20BNF%20x%20ROCKSTAR_WEB.pdf"
+    "sourceUrl": "https://www.bnf.fr/sites/default/files/2026-12/DP%20-%20BNF%20x%20ROCKSTAR_WEB.pdf",
+    "media": [
+      {
+        "src": "https://www.rockstargames.com/VI/_next/static/media/Leonida_Keys_07.0z9tb69ssp4rq.jpg?akim=1&imdensity=1&imwidth=1920",
+        "alt": "Paysage des Leonida Keys dans GTA VI",
+        "caption": "Les Leonida Keys, l’un des territoires présentés par Rockstar. Capture officielle."
+      },
+      {
+        "src": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_13.0iq8ff474tsdx.jpg?akim=1&imdensity=1&imwidth=1920",
+        "alt": "Paysage urbain de Vice City",
+        "caption": "Vice City dans une capture officielle de Rockstar Games."
+      }
+    ]
   },
   {
     "title": "Bien commencer son aventure dans GTA 6",
@@ -58,7 +70,19 @@
     "published": true,
     "date": "2026-11-20",
     "sourceLabel": "Rockstar Games — Grand Theft Auto VI: The Album Now Available",
-    "sourceUrl": "https://www.rockstargames.com/newswire/article/k4a8955a93o747/grand-theft-auto-vi-the-album-now-available"
+    "sourceUrl": "https://www.rockstargames.com/newswire/article/k4a8955a93o747/grand-theft-auto-vi-the-album-now-available",
+    "media": [
+      {
+        "src": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_13.0iq8ff474tsdx.jpg?akim=1&imdensity=1&imwidth=1920",
+        "alt": "Panorama de Vice City dans GTA VI",
+        "caption": "L’atmosphère de Vice City, décor de l’identité sonore du jeu. Capture Rockstar Games."
+      },
+      {
+        "src": "https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_01.0naeahss9-1x6.jpg?akim=1&imdensity=1&imwidth=1920",
+        "alt": "Jason et Lucia dans GTA VI",
+        "caption": "Jason et Lucia dans une capture officielle de GTA VI. © Rockstar Games."
+      }
+    ]
   },
   {
     "title": "Jouez en kilomètres et en degrés Celsius : pensez aux réglages de GTA VI",
@@ -72,7 +96,19 @@
     "published": true,
     "date": "2026-11-19",
     "sourceLabel": "Journal du Geek — Réglages des unités dans GTA VI",
-    "sourceUrl": "https://www.journaldugeek.com/2026/11/19/gta-6-la-premiere-mission-des-joueurs-francais-se-joue-dans-les-menus/"
+    "sourceUrl": "https://www.journaldugeek.com/2026/11/19/gta-6-la-premiere-mission-des-joueurs-francais-se-joue-dans-les-menus/",
+    "media": [
+      {
+        "src": "https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_01.0naeahss9-1x6.jpg?akim=1&imdensity=1&imwidth=1920",
+        "alt": "Jason et Lucia dans une capture du jeu",
+        "caption": "Illustration de l’univers de GTA VI. Les réglages d’unités se trouvent dans les menus du jeu."
+      },
+      {
+        "src": "https://www.rockstargames.com/VI/_next/static/media/Leonida_Keys_07.0z9tb69ssp4rq.jpg?akim=1&imdensity=1&imwidth=1920",
+        "alt": "Panorama des Leonida Keys",
+        "caption": "Un aperçu des environnements de Leonida. Capture officielle Rockstar Games."
+      }
+    ]
   },
   {
     "title": "GTA VI est disponible : Leonida ouvre enfin ses portes",
@@ -86,6 +122,18 @@
     "published": true,
     "date": "2026-11-19",
     "sourceLabel": "Rockstar Games — Grand Theft Auto VI est maintenant disponible",
-    "sourceUrl": "https://www.rockstargames.com/fr/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available"
+    "sourceUrl": "https://www.rockstargames.com/fr/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available",
+    "media": [
+      {
+        "src": "https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_01.0naeahss9-1x6.jpg?akim=1&imdensity=1&imwidth=1920",
+        "alt": "Jason et Lucia — capture officielle de GTA VI",
+        "caption": "Jason et Lucia, au cœur de l’aventure. Capture officielle publiée par Rockstar Games."
+      },
+      {
+        "src": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_13.0iq8ff474tsdx.jpg?akim=1&imdensity=1&imwidth=1920",
+        "alt": "Vue de Vice City dans GTA VI",
+        "caption": "Vice City et son environnement urbain. Capture officielle publiée par Rockstar Games."
+      }
+    ]
   }
 ]
