@@ -951,7 +951,7 @@ const matchesCategory =
   root.innerHTML = items.map((a, i) => `
     <article class="card">
       ${a.image
-        ? `<img class="article-image" src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy">`
+        ? `<img class="article-image" src="${esc(a.image)}" alt="${esc(a.imageAlt || a.title)}" loading="lazy" decoding="async">`
         : `<div class="thumb">${String(i + 1).padStart(2, '0')}</div>`}
       <div class="card-body">
         <span class="tag">${esc(a.category || 'Gaming')}</span>
