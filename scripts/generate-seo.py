@@ -64,13 +64,14 @@ def article_html(a):
         "author": {"@type": "Organization", "name": "PIXEL FRANCOPHONE"},
         "publisher": {"@type": "Organization", "name": "PIXEL FRANCOPHONE", "logo": {"@type": "ImageObject", "url": f"{BASE}/pixel-logo-final.png"}}
     }
+    schema_json = json.dumps(schema, ensure_ascii=False)
     return f'''<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} — PIXEL FRANCOPHONE</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{url}"><meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="article"><meta property="og:site_name" content="PIXEL FRANCOPHONE"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{image}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{image}">
-<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script type="application/ld+json">{schema_json}</script>
 <style>
 *{{box-sizing:border-box}}body{{margin:0;color:#17121f;font:17px/1.8 Inter,Arial,sans-serif}}header,main,footer{{width:min(820px,calc(100% - 36px));margin:auto}}header{{padding:22px 0;border-bottom:1px solid #ececf1}}header a{{font-weight:800;text-decoration:none;color:#922bff}}main{{padding:38px 0 70px}}.back{{color:#922bff;font-weight:700;text-decoration:none}}.tag{{color:#922bff;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}}h1{{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:12px 0 18px}}.lead{{font-size:20px;color:#666;line-height:1.55}}.date{{font-size:13px;color:#777}}.hero{{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:20px 0}}h2{{margin:34px 0 10px;font-size:25px;line-height:1.2}}p{{margin:0 0 20px}}a{{color:#7624ca}}.tip{{padding:18px 22px;background:#f8f0ff;border-left:4px solid #922bff;margin:28px 0}}.tip h2{{margin:0 0 8px}}.gallery{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}figure{{margin:0}}figure img{{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}}figcaption,.source,footer{{font-size:13px;color:#777}}footer{{border-top:1px solid #ececf1;padding:20px 0 35px}}@media(max-width:600px){{.gallery{{grid-template-columns:1fr}}}}
 </style></head><body><header><a href="{BASE}/">PIXEL FRANCOPHONE</a></header><main><a class="back" href="{BASE}/actualites.html">← Toutes les actualités</a><article><span class="tag">{esc(a.get("category") or "Gaming")}</span><h1>{title}</h1><p class="date">Publié le {esc(date_value)}</p><p class="lead">{desc}</p><img class="hero" src="{image}" alt="{title}">{''.join(body)}{gallery}{source}</article></main><footer>© PIXEL FRANCOPHONE · Média indépendant · Non affilié à Rockstar Games.</footer></body></html>'''
@@ -92,12 +93,19 @@ def add_page_meta(path, content):
     marker = re.search(r'<meta\s+name=["\']description["\'][^>]*>', content, re.I)
     if marker and 'rel="canonical"' not in content:
         content = content[:marker.end()] + additions + content[marker.end():]
+    if path in {"compte.html", "profil.html", "abonnements.html", "abonnes.html", "fil-activite.html", "communaute.html"}:
+        content = content.replace("</head>", '<meta name="robots" content="noindex,follow"></head>', 1)
     if path == "index.html" and 'application/ld+json' not in content:
         schema = {"@context":"https://schema.org","@type":"WebSite","name":"PIXEL FRANCOPHONE","url":f"{BASE}/","inLanguage":"fr-FR","description":d,"publisher":{"@type":"Organization","name":"PIXEL FRANCOPHONE"}}
         content = content.replace("</head>", f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script></head>', 1)
     return content
 
 for rel, *_ in PUBLIC:
+    p = ROOT / rel
+    if p.exists():
+        p.write_text(add_page_meta(rel, p.read_text(encoding="utf-8")), encoding="utf-8")
+
+for rel in ("compte.html", "profil.html", "abonnements.html", "abonnes.html", "fil-activite.html", "communaute.html"):
     p = ROOT / rel
     if p.exists():
         p.write_text(add_page_meta(rel, p.read_text(encoding="utf-8")), encoding="utf-8")
