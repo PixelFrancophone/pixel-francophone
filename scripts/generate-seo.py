@@ -1,132 +1,151 @@
 #!/usr/bin/env python3
-"""Generate crawlable article pages, metadata, robots.txt and sitemap for GitHub Pages."""
+"""Build search-friendly static pages, metadata, feeds and sitemap for GitHub Pages."""
 import html, json, re
 from pathlib import Path
 from datetime import date
 
-ROOT = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[1]
+ROOT = REPO / "_site"
 BASE = "https://pixelfrancophone.github.io/pixel-francophone"
-PUBLIC = [
-    ("index.html", "2026-12-06", "weekly", "1.0"),
-    ("actualites.html", "2026-12-06", "daily", "0.9"),
-    ("guides.html", "2026-12-06", "monthly", "0.8"),
-    ("cartes.html", "2026-12-06", "weekly", "0.9"),
-    ("carte-leonida.html", "2026-12-06", "weekly", "0.9"),
-    ("personnages.html", "2026-12-06", "monthly", "0.8"),
-    ("apropos.html", "2026-12-06", "yearly", "0.5"),
-    ("mentions-legales.html", "2026-12-06", "yearly", "0.2"),
-]
+PRIVATE = ("compte.html", "profil.html", "abonnements.html", "abonnes.html", "fil-activite.html", "communaute.html")
+PUBLIC = ("index.html", "actualites.html", "guides.html", "cartes.html", "carte-leonida.html", "personnages.html", "apropos.html", "mentions-legales.html")
 
 def esc(value):
     return html.escape(str(value or ""), quote=True)
 
-def article_html(a):
-    title = esc(a.get("title"))
-    desc = esc(a.get("excerpt") or a.get("title"))
+def json_script(value):
+    return json.dumps(value, ensure_ascii=False).replace("<", "\\u003c")
+
+def article_html(a, all_articles):
+    title, desc = esc(a.get("title")), esc(a.get("excerpt") or a.get("title"))
     slug = a["slug"]
     url = f"{BASE}/articles/{slug}/"
-    image = esc(a.get("image") or f"{BASE}/pixel-logo-final.png")
-    date_value = a.get("date") or "2026-12-06"
+    image_url = a.get("image") or f"{BASE}/pixel-logo-final.png"
+    image = esc(image_url)
+    date_value = a.get("date") or ""
     body = []
-    for block in re.split(r"\n\s*\n", a.get("content", "").strip()):
+    for block in re.split(r"\n\s*\n", (a.get("content") or "").strip()):
         block = block.strip()
         if not block:
             continue
-        if block.lower() == "le conseil pixel":
+        if block.lower() in ("le conseil pixel", "le conseil de pixel"):
             body.append('<aside class="tip"><h2>Le conseil PIXEL</h2>')
         elif body and body[-1].startswith('<aside class="tip"') and not body[-1].endswith('</aside>'):
             body.append(f"<p>{esc(block).replace(chr(10), '<br>')}</p></aside>")
-        elif len(block) < 90 and not re.search(r"[.!?]$", block) and "\n" not in block:
+        elif len(block) < 100 and not re.search(r"[.!?]$", block) and "\n" not in block:
             body.append(f"<h2>{esc(block)}</h2>")
         else:
             body.append(f"<p>{esc(block).replace(chr(10), '<br>')}</p>")
+    gallery_items = []
+    for m in a.get("media") or []:
+        if m.get("src"):
+            gallery_items.append(f'<figure><img loading="lazy" decoding="async" src="{esc(m["src"])}" alt="{esc(m.get("alt") or a.get("title"))}"><figcaption>{esc(m.get("caption") or "Capture du jeu")}</figcaption></figure>')
     gallery = ""
-    media = a.get("media") or []
-    if media:
-        figures = "".join(
-            f'<figure><img loading="lazy" src="{esc(m.get("src"))}" alt="{esc(m.get("alt") or a.get("title"))}"><figcaption>{esc(m.get("caption") or "Capture du jeu")}</figcaption></figure>'
-            for m in media if m.get("src")
-        )
-        gallery = f'<section><h2>Captures du jeu</h2><div class="gallery">{figures}</div><p>Images : Rockstar Games, <a href="https://www.rockstargames.com/VI/media/screenshots">galerie officielle</a>.</p></section>'
-    source = ""
-    if a.get("sourceUrl"):
-        source = f'<p class="source">Source : <a href="{esc(a["sourceUrl"])}" rel="noopener">{esc(a.get("sourceLabel") or a["sourceUrl"])}</a></p>'
+    if gallery_items:
+        gallery = '<section aria-labelledby="gallery-title"><h2 id="gallery-title">Captures du jeu</h2><div class="gallery">' + "".join(gallery_items) + '</div><p class="source">Images : Rockstar Games, <a href="https://www.rockstargames.com/VI/media/screenshots" rel="noopener">galerie officielle</a>.</p></section>'
+    source = f'<p class="source">Source : <a href="{esc(a["sourceUrl"])}" rel="noopener">{esc(a.get("sourceLabel") or a["sourceUrl"])}</a></p>' if a.get("sourceUrl") else ""
+    related = [x for x in all_articles if x.get("slug") != slug and x.get("published") is True][:3]
+    related_html = '<aside class="related"><h2>À lire aussi</h2><ul>' + "".join(f'<li><a href="{BASE}/articles/{esc(x["slug"])}/">{esc(x.get("title"))}</a></li>' for x in related) + '</ul></aside>' if related else ""
     schema = {
-        "@context": "https://schema.org",
-        "@type": "NewsArticle" if a.get("type") == "news" else "Article",
-        "headline": a.get("title"),
-        "description": a.get("excerpt"),
-        "image": [a.get("image")] if a.get("image") else [],
-        "datePublished": date_value,
-        "dateModified": a.get("updated") or date_value,
-        "inLanguage": "fr-FR",
+        "@context": "https://schema.org", "@type": "NewsArticle" if a.get("type") == "news" else "Article",
+        "headline": a.get("title"), "description": a.get("excerpt"), "image": [image_url],
+        "datePublished": date_value, "dateModified": a.get("updated") or date_value, "inLanguage": "fr-FR",
         "mainEntityOfPage": {"@type": "WebPage", "@id": url},
-        "author": {"@type": "Organization", "name": "PIXEL FRANCOPHONE"},
-        "publisher": {"@type": "Organization", "name": "PIXEL FRANCOPHONE", "logo": {"@type": "ImageObject", "url": f"{BASE}/pixel-logo-final.png"}}
+        "author": {"@type": "Organization", "name": "PIXEL FRANCOPHONE", "url": BASE + "/apropos.html"},
+        "publisher": {"@type": "Organization", "name": "PIXEL FRANCOPHONE", "logo": {"@type": "ImageObject", "url": BASE + "/pixel-logo-final.png"}},
+        "isAccessibleForFree": True
     }
-    schema_json = json.dumps(schema, ensure_ascii=False)
+    breadcrumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Accueil", "item": BASE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Actualités", "item": BASE + "/actualites.html"},
+        {"@type": "ListItem", "position": 3, "name": a.get("title"), "item": url}
+    ]}
+    ld, breadcrumb_ld = json_script(schema), json_script(breadcrumb)
     return f'''<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} — PIXEL FRANCOPHONE</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{url}"><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="alternate" type="application/atom+xml" title="PIXEL FRANCOPHONE — Actualités" href="{BASE}/feed.xml">
 <meta property="og:type" content="article"><meta property="og:site_name" content="PIXEL FRANCOPHONE"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{image}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{image}">
-<script type="application/ld+json">{schema_json}</script>
+<script type="application/ld+json">{ld}</script><script type="application/ld+json">{breadcrumb_ld}</script>
 <style>
-*{{box-sizing:border-box}}body{{margin:0;color:#17121f;font:17px/1.8 Inter,Arial,sans-serif}}header,main,footer{{width:min(820px,calc(100% - 36px));margin:auto}}header{{padding:22px 0;border-bottom:1px solid #ececf1}}header a{{font-weight:800;text-decoration:none;color:#922bff}}main{{padding:38px 0 70px}}.back{{color:#922bff;font-weight:700;text-decoration:none}}.tag{{color:#922bff;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}}h1{{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:12px 0 18px}}.lead{{font-size:20px;color:#666;line-height:1.55}}.date{{font-size:13px;color:#777}}.hero{{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:20px 0}}h2{{margin:34px 0 10px;font-size:25px;line-height:1.2}}p{{margin:0 0 20px}}a{{color:#7624ca}}.tip{{padding:18px 22px;background:#f8f0ff;border-left:4px solid #922bff;margin:28px 0}}.tip h2{{margin:0 0 8px}}.gallery{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}figure{{margin:0}}figure img{{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}}figcaption,.source,footer{{font-size:13px;color:#777}}footer{{border-top:1px solid #ececf1;padding:20px 0 35px}}@media(max-width:600px){{.gallery{{grid-template-columns:1fr}}}}
-</style></head><body><header><a href="{BASE}/">PIXEL FRANCOPHONE</a></header><main><a class="back" href="{BASE}/actualites.html">← Toutes les actualités</a><article><span class="tag">{esc(a.get("category") or "Gaming")}</span><h1>{title}</h1><p class="date">Publié le {esc(date_value)}</p><p class="lead">{desc}</p><img class="hero" src="{image}" alt="{title}">{''.join(body)}{gallery}{source}</article></main><footer>© PIXEL FRANCOPHONE · Média indépendant · Non affilié à Rockstar Games.</footer></body></html>'''
+*{{box-sizing:border-box}}body{{margin:0;color:#17121f;font:17px/1.8 Inter,Arial,sans-serif}}header,main,footer{{width:min(820px,calc(100% - 36px));margin:auto}}header{{padding:22px 0;border-bottom:1px solid #ececf1}}header a{{font-weight:800;text-decoration:none;color:#922bff}}main{{padding:38px 0 70px}}.crumbs{{font-size:13px;color:#777;margin:0 0 22px}}.tag{{color:#922bff;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}}h1{{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:12px 0 18px}}.lead{{font-size:20px;color:#666;line-height:1.55}}.date{{font-size:13px;color:#777}}.hero{{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:20px 0}}h2{{margin:34px 0 10px;font-size:25px;line-height:1.2}}p{{margin:0 0 20px}}a{{color:#7624ca}}.tip{{padding:18px 22px;background:#f8f0ff;border-left:4px solid #922bff;margin:28px 0}}.tip h2{{margin:0 0 8px}}.gallery{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}figure{{margin:0}}figure img{{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}}figcaption,.source,footer{{font-size:13px;color:#777}}.related{{border-top:1px solid #ececf1;margin-top:40px;padding-top:10px}}.related li{{margin:8px 0}}footer{{border-top:1px solid #ececf1;padding:20px 0 35px}}@media(max-width:600px){{.gallery{{grid-template-columns:1fr}}}}
+</style></head><body><header><a href="{BASE}/">PIXEL FRANCOPHONE</a></header><main><nav class="crumbs" aria-label="Fil d’Ariane"><a href="{BASE}/">Accueil</a> › <a href="{BASE}/actualites.html">Actualités</a> › {title}</nav><article><span class="tag">{esc(a.get("category") or "Gaming")}</span><h1>{title}</h1><p class="date">Publié le {esc(date_value)}</p><p class="lead">{desc}</p><img class="hero" src="{image}" alt="{title}" fetchpriority="high">{''.join(body)}{gallery}{source}{related_html}</article></main><footer><a href="{BASE}/">PIXEL FRANCOPHONE</a> · Média indépendant · Non affilié à Rockstar Games. · <a href="{BASE}/mentions-legales.html">Mentions légales</a></footer></body></html>'''
 
 def add_page_meta(path, content):
+    if path in PRIVATE:
+        if not re.search(r'<meta\s+name=["\']robots["\']', content, re.I):
+            content = re.sub(r"</head>", '<meta name="robots" content="noindex,follow"></head>', content, count=1, flags=re.I)
+        return content
     title = re.search(r"<title>(.*?)</title>", content, re.I | re.S)
     desc = re.search(r'<meta\s+name=["\']description["\']\s+content=["\']([^"\']*)["\']', content, re.I)
     if not title or not desc:
         return content
-    page_url = f"{BASE}/" if path == "index.html" else f"{BASE}/{path}"
+    page_url = BASE + "/" if path == "index.html" else BASE + "/" + path
     t, d = title.group(1).strip(), desc.group(1).strip()
-    image = f"{BASE}/pixel-logo-final.png"
+    image = BASE + "/pixel-logo-final.png"
     additions = f'''
 <link rel="canonical" href="{page_url}">
 <meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="alternate" type="application/atom+xml" title="PIXEL FRANCOPHONE — Actualités" href="{BASE}/feed.xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="PIXEL FRANCOPHONE"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="{esc(t)}"><meta property="og:description" content="{esc(d)}"><meta property="og:url" content="{page_url}"><meta property="og:image" content="{image}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(t)}"><meta name="twitter:description" content="{esc(d)}"><meta name="twitter:image" content="{image}">
 '''
     marker = re.search(r'<meta\s+name=["\']description["\'][^>]*>', content, re.I)
-    if marker and 'rel="canonical"' not in content:
+    if marker and not re.search(r'<link\s+rel=["\']canonical["\']', content, re.I):
         content = content[:marker.end()] + additions + content[marker.end():]
-    if path in {"compte.html", "profil.html", "abonnements.html", "abonnes.html", "fil-activite.html", "communaute.html"}:
-        content = content.replace("</head>", '<meta name="robots" content="noindex,follow"></head>', 1)
     if path == "index.html" and 'application/ld+json' not in content:
-        schema = {"@context":"https://schema.org","@type":"WebSite","name":"PIXEL FRANCOPHONE","url":f"{BASE}/","inLanguage":"fr-FR","description":d,"publisher":{"@type":"Organization","name":"PIXEL FRANCOPHONE"}}
-        content = content.replace("</head>", f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script></head>', 1)
+        organization = {"@context": "https://schema.org", "@type": "Organization", "name": "PIXEL FRANCOPHONE", "url": BASE + "/", "logo": BASE + "/pixel-logo-final.png"}
+        website = {"@context": "https://schema.org", "@type": "WebSite", "name": "PIXEL FRANCOPHONE", "url": BASE + "/", "inLanguage": "fr-FR", "description": d, "publisher": {"@type": "Organization", "name": "PIXEL FRANCOPHONE"}}
+        ld = json_script(organization) + json_script(website)
+        content = content.replace("</head>", f'<script type="application/ld+json">{ld}</script></head>', 1)
     return content
 
-for rel, *_ in PUBLIC:
+if not ROOT.exists():
+    raise SystemExit("Expected deployment staging directory _site was not found.")
+for rel in PUBLIC + PRIVATE:
     p = ROOT / rel
     if p.exists():
         p.write_text(add_page_meta(rel, p.read_text(encoding="utf-8")), encoding="utf-8")
 
-for rel in ("compte.html", "profil.html", "abonnements.html", "abonnes.html", "fil-activite.html", "communaute.html"):
-    p = ROOT / rel
-    if p.exists():
-        p.write_text(add_page_meta(rel, p.read_text(encoding="utf-8")), encoding="utf-8")
-
-articles = json.loads((ROOT / "content/articles.json").read_text(encoding="utf-8"))
+articles = json.loads((ROOT / "content" / "articles.json").read_text(encoding="utf-8"))
 published = [a for a in articles if a.get("published") is True and a.get("slug")]
-urls = []
 for a in published:
     target = ROOT / "articles" / a["slug"] / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(article_html(a), encoding="utf-8")
-    urls.append((f"{BASE}/articles/{a['slug']}/", a.get("date") or "2026-12-06", "monthly", "0.7"))
+    target.write_text(article_html(a, published), encoding="utf-8")
 
-today = date.today().isoformat()
-sitemap_entries = []
-for rel, lastmod, freq, priority in PUBLIC:
+news_page = ROOT / "actualites.html"
+if news_page.exists():
+    content = news_page.read_text(encoding="utf-8")
+    cards = []
+    for a in sorted(published, key=lambda x: x.get("date") or "", reverse=True):
+        image = f'<img loading="lazy" decoding="async" src="{esc(a.get("image"))}" alt="{esc(a.get("title"))}">' if a.get("image") else ""
+        cards.append(f'<article class="article-card">{image}<div><span class="tag">{esc(a.get("category") or "Gaming")}</span><h2><a href="{BASE}/articles/{esc(a["slug"])}/">{esc(a.get("title"))}</a></h2><p>{esc(a.get("excerpt"))}</p><a class="back" href="{BASE}/articles/{esc(a["slug"])}/">Lire l’article ↗</a></div></article>')
+    content = content.replace('<div id="articles" class="article-grid"></div>', '<div id="articles" class="article-grid">' + "".join(cards) + '</div>')
+    news_page.write_text(content, encoding="utf-8")
+
+entries = []
+for rel in PUBLIC:
     if (ROOT / rel).exists():
-        loc = f"{BASE}/" if rel == "index.html" else f"{BASE}/{rel}"
-        sitemap_entries.append(f"<url><loc>{loc}</loc><lastmod>{today}</lastmod><changefreq>{freq}</changefreq><priority>{priority}</priority></url>")
-for loc, lastmod, freq, priority in urls:
-    sitemap_entries.append(f"<url><loc>{loc}</loc><lastmod>{esc(lastmod)}</lastmod><changefreq>{freq}</changefreq><priority>{priority}</priority></url>")
-(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(sitemap_entries) + "\n</urlset>\n", encoding="utf-8")
+        loc = BASE + "/" if rel == "index.html" else BASE + "/" + rel
+        entries.append(f"<url><loc>{loc}</loc></url>")
+for a in published:
+    loc = BASE + "/articles/" + a["slug"] + "/"
+    lastmod = f"<lastmod>{esc(a['updated'])}</lastmod>" if a.get("updated") else ""
+    images = ([a["image"]] if a.get("image") else []) + [m["src"] for m in (a.get("media") or []) if m.get("src")]
+    image_xml = "".join(f"<image:image><image:loc>{esc(src)}</image:loc></image:image>" for src in images)
+    entries.append(f"<url><loc>{loc}</loc>{lastmod}{image_xml}</url>")
+sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(entries) + "\n</urlset>\n"
+(ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /pixel-francophone/\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
-print(f"Generated {len(published)} static article pages and sitemap with {len(sitemap_entries)} URLs.")
+
+feed_entries = []
+for a in sorted(published, key=lambda x: x.get("date") or "", reverse=True):
+    published_at = (a.get("date") or date.today().isoformat()) + "T12:00:00Z"
+    link = BASE + "/articles/" + a["slug"] + "/"
+    feed_entries.append(f'<entry><title>{esc(a.get("title"))}</title><id>{link}</id><link href="{link}"/><published>{published_at}</published><updated>{published_at}</updated><summary type="text">{esc(a.get("excerpt"))}</summary></entry>')
+feed = '<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>PIXEL FRANCOPHONE — Actualités jeux vidéo</title><id>' + BASE + '/</id><link href="' + BASE + '/feed.xml" rel="self"/><link href="' + BASE + '/actualites.html"/><updated>' + date.today().isoformat() + 'T12:00:00Z</updated><subtitle>Actualités, guides et analyses gaming en français.</subtitle>' + "".join(feed_entries) + '</feed>\n'
+(ROOT / "feed.xml").write_text(feed, encoding="utf-8")
+print(f"SEO build: {len(PUBLIC)} pages, {len(published)} static articles, {len(entries)} sitemap URLs, Atom feed generated in {ROOT}.")
