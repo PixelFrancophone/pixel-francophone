@@ -53,15 +53,15 @@
   function mountCounter() {
     const style = document.createElement("style");
     style.textContent = [
-      ".px-unique-counter{box-sizing:border-box;position:fixed;right:18px;bottom:82px;z-index:9997;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 28px);padding:7px 10px 7px 12px;border:1px solid #e8def0;border-radius:999px;background:rgba(255,255,255,.96);box-shadow:0 5px 18px rgba(35,18,50,.12);color:#51495b;font:600 10px/1.2 Inter,Arial,sans-serif;backdrop-filter:blur(10px)}",
-      ".px-unique-counter strong{color:#62596b;font-size:10px;font-weight:700;white-space:nowrap}",
-      ".px-unique-counter span{color:#7023b5;font-size:15px;line-height:1;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap}",
+      ".px-unique-counter{box-sizing:border-box;position:fixed;right:18px;bottom:82px;z-index:9997;display:inline-flex!important;align-items:center;justify-content:flex-start;gap:6px;width:fit-content!important;min-width:0!important;max-width:calc(100vw - 28px);flex:0 0 auto;padding:6px 8px;border:1px solid #e8def0;border-radius:999px;background:rgba(255,255,255,.96);box-shadow:0 3px 12px rgba(35,18,50,.10);color:#51495b;font:600 10px/1.2 Inter,Arial,sans-serif;backdrop-filter:blur(10px);white-space:nowrap}",
+      ".px-unique-counter strong{color:#62596b;font-size:11px;font-weight:700;white-space:nowrap;flex:0 0 auto}",
+      ".px-unique-counter span{color:#7023b5;font-size:13px;line-height:1;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap;flex:0 0 auto}",
       ".px-unique-counter small{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}",
-      ".px-unique-counter button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:22px;height:22px;padding:0;border:1px solid #e7dcef;border-radius:50%;background:#fff;color:#7023b5;font:700 13px/1 Inter,Arial,sans-serif;cursor:pointer}",
+      ".px-unique-counter button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 18px;width:18px;height:18px;min-width:18px;padding:0;border:0;border-radius:50%;background:transparent;color:#81768b;font:700 12px/1 Inter,Arial,sans-serif;cursor:pointer}",
       ".px-unique-counter button:hover{background:#f5ebff;border-color:#cba7ee}",
       ".px-unique-counter button:focus-visible{outline:2px solid #922bff;outline-offset:3px}",
       ".px-unique-counter[hidden]{display:none}",
-      "@media(max-width:620px){.px-unique-counter{right:10px;bottom:76px;gap:6px;padding:6px 8px 6px 10px}.px-unique-counter strong{font-size:9px}.px-unique-counter span{font-size:14px}}",
+      "@media(max-width:620px){.px-unique-counter{right:10px;bottom:76px;gap:5px;padding:5px 7px}.px-unique-counter strong{font-size:10px}.px-unique-counter span{font-size:12px}}",
       "@media(prefers-reduced-motion:reduce){.px-unique-counter *{transition:none}}"
     ].join("");
     document.head.appendChild(style);
