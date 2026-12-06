@@ -103,7 +103,7 @@ def add_page_meta(path, content):
     if marker and not re.search(r'<link\s+rel=["\']canonical["\']', content, re.I):
         content = content[:marker.end()] + additions + content[marker.end():]
     if 'application/ld+json' not in content:
-        page_schema = {"@context": "https://schema.org", "@type": "WebPage", "name": t, "description": d, "url": page_url, "inLanguage": "fr-FR", "primaryImageOfPage": image}
+        page_schema = {"@context": "https://schema.org", "@type": "WebPage", "name": t, "description": d, "url": page_url, "inLanguage": "fr-FR", "primaryImageOfPage": {"@type": "ImageObject", "url": image}}
         ld = json_script(page_schema)
         if path == "index.html":
             organization = {"@context": "https://schema.org", "@type": "Organization", "name": "PIXEL FRANCOPHONE", "url": BASE + "/", "logo": BASE + "/pixel-logo-final.png"}
