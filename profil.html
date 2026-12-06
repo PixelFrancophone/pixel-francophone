@@ -91,7 +91,9 @@ if(!id || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]
         : await supabase.from('profile_blocks').insert({blocker_id:viewer.id,blocked_id:id});
       blockButton.disabled=false;
       if(result.error){blockButton.textContent='Action impossible, réessaie';return;}
-      blocked=!blocked;paintBlock();
+      blocked=!blocked;
+      if(blocked)following=false; // Le blocage supprime aussi la relation d’abonnement.
+      paintBlock();
       if(!blocked&&followStateKnown)paintFollow();
       else if(!blocked){followButton.disabled=true;followButton.textContent='Abonnement non vérifié';}
       const {count,error:countError}=await supabase.from('profile_follows').select('*',{count:'exact',head:true}).eq('followed_id',id);
