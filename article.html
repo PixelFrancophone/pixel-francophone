@@ -468,6 +468,28 @@ h1, h2, h3 {
   }
 }
 
+
+/* PIXEL — Lisibilité éditoriale renforcée */
+:root { --muted: #55515e; }
+h1 { font-size: clamp(38px, 5.4vw, 64px); line-height: 1.08; letter-spacing: .01em; }
+.lead { color: #514b59; font-size: clamp(18px, 2vw, 21px); line-height: 1.7; }
+.content { max-width: 72ch; font-size: clamp(17px, 1.15vw, 18px); line-height: 1.9; color: #24212a; }
+.content p { margin: 0 0 1.45em; }
+.content-heading { font-size: clamp(27px, 3.2vw, 34px); line-height: 1.2; margin: 2em 0 .75em; }
+.content ul, .content ol { padding-left: 1.5em; margin: 0 0 1.5em; }
+.content li { padding-left: .25em; margin: .45em 0; line-height: 1.8; }
+.content a { color: #6d20c5; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.pixel-tip { color: #292333; line-height: 1.8; }
+.article-date { color: #5b5662; }
+@media (max-width: 620px) {
+  .wrap { width: min(100% - 32px, 820px); }
+  h1 { font-size: clamp(36px, 10vw, 48px); line-height: 1.08; }
+  .lead { font-size: 18px; line-height: 1.65; }
+  .content { margin-top: 30px; font-size: 17px; line-height: 1.85; }
+  .content-heading { font-size: 28px; }
+  .article-visual { border-radius: 14px; margin-top: 22px; }
+}
+
 </style>
 
 </head>
