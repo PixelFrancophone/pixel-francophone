@@ -29,6 +29,10 @@ def article_html(a, all_articles):
         "gta-vi-archives-bibliotheque-nationale-france": "GTA VI : les archives rejoignent la BnF",
         "explorer-la-carte-gta-6": "Carte GTA 6 : explorer Leonida et garder ses repères",
         "gta-vi-reglages-metriques-francais": "GTA VI : kilomètres, Celsius et heure sur 24 h",
+        "bande-originale-gta-vi-34-morceaux": "GTA VI : 34 morceaux pour la bande originale",
+        "bien-commencer-gta-6": "GTA 6 : bien commencer à Leonida, guide pratique",
+        "comparer-vehicules-gta-6": "GTA VI : comparer les véhicules sans stats inventées",
+        "gta-vi-disponible-leonida-ouvre-ses-portes": "GTA VI : Leonida ouvre ses portes",
     }.get(slug, title)
     url = f"{BASE}/articles/{slug}/"
     image_url = a.get("image")
