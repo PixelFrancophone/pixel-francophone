@@ -81,6 +81,11 @@ jobs:
       - name: Inject anonymous unique visitor counter
         run: python3 scripts/inject-visitor-counter.py
 
+      - name: Validate browser scripts
+        run: |
+          node --check assets/analytics-consent.js
+          node --check assets/visitor-counter.js
+
       - name: Validate generated SEO files
         run: |
           python3 - <<'PY'
