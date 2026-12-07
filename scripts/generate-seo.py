@@ -132,7 +132,7 @@ def article_html(a, all_articles):
                 for item in faq_items
             ]
         }
-        faq_ld = f'<script type="application/ld+json>{json_script(faq_schema)}</script>'
+        faq_ld = f'<script type="application/ld+json">{json_script(faq_schema)}</script>'
     hero_alt = esc(a.get('imageAlt') or a.get('title'))
     hero = f'<img class="hero" src="{image}" alt="{hero_alt}" fetchpriority="high">' if image_url else ""
     return f'''<!doctype html>
