@@ -5,7 +5,7 @@
     "category": "Mise à jour",
     "type": "news",
     "universe": "GTA VI",
-    "excerpt": "Rockstar détaille les correctifs de la mise à jour 930.087.001 sur PS5 et Xbox Series X|S : progression, missions, sauvegardes, stabilité, météo et interface.",
+    "excerpt": "Notes Rockstar de GTA VI : progression, missions, stabilité, GPS, véhicules et interface sur PS5 et Xbox Series X|S.",
     "image": "https://www.rockstargames.com/VI/_next/static/media/Leonida_Keys_07.0z9tb69ssp4rq.jpg?akim=1&imdensity=1&imwidth=1600",
     "imageAlt": "Paysage côtier des Leonida Keys dans Grand Theft Auto VI",
     "published": true,
@@ -54,7 +54,7 @@
     "category": "Mise à jour",
     "type": "news",
     "universe": "GTA VI",
-    "excerpt": "Rockstar a détaillé sept corrections pour GTA VI : plantages, météo, sauvegarde automatique, appels, niveau de recherche, salle de sport et partenaires.",
+    "excerpt": "Rockstar confirme sept correctifs pour GTA VI : plantages, météo, sauvegarde, appels, recherche, salle de sport et partenaires.",
     "image": "./assets/Jason_and_Lucia_02_With_Logos_landscape.jpg",
     "imageAlt": "Jason et Lucia dans un visuel promotionnel officiel de Grand Theft Auto VI",
     "published": true,
@@ -143,12 +143,12 @@
     ]
   },
   {
-    "title": "Carte GTA VI : sauvegarder ses favoris et découvertes avec un fichier JSON",
+    "title": "Carte GTA VI : exporter ses favoris et découvertes en JSON",
     "slug": "sauvegarder-progression-carte-gta-vi",
     "category": "Guides & astuces",
     "type": "guide",
     "universe": "GTA VI",
-    "excerpt": "Ne perdez pas vos favoris, collections, notes et marqueurs : découvrez comment exporter vos données de Leonida Atlas et les retrouver sur un autre navigateur.",
+    "excerpt": "Exportez vos favoris, collections, notes et marqueurs de Leonida Atlas en JSON pour retrouver vos données dans un autre navigateur.",
     "content": "Vous changez d’ordinateur ou de navigateur ? Vos favoris et vos découvertes ne vous suivent pas automatiquement. Ce guide vous montre comment créer une sauvegarde JSON de vos données Leonida Atlas, la conserver en lieu sûr et la réimporter quand vous en avez besoin.\n\nOù sont enregistrées vos données ?\n\nLeonida Atlas fonctionne selon une approche locale : les données personnelles sont enregistrées dans le stockage du navigateur, avec IndexedDB. Vous pouvez utiliser les fonctions principales sans créer de compte. En contrepartie, vos données ne sont pas automatiquement synchronisées entre plusieurs appareils ou navigateurs.\n\nCe que contient une sauvegarde\n\nL’export rassemble vos favoris, collections, notes, marqueurs personnels et préférences. Il produit un fichier JSON que vous pouvez conserver séparément de votre navigateur. L’export est donc utile avant de changer d’appareil, de navigateur ou d’hébergement.\n\nExporter ses données\n\nOuvrez la rubrique de sauvegarde de l’atlas, puis choisissez « Export backup » (Exporter la sauvegarde). Le navigateur télécharge un fichier JSON daté. Conservez-le dans un emplacement sûr, idéalement avec une seconde copie si vos données sont importantes.\n\nImporter une sauvegarde\n\nSur l’appareil de destination, ouvrez la même rubrique et sélectionnez votre fichier avec « Import a backup ». L’atlas analyse le fichier et affiche un aperçu avant l’importation. Les entrées existantes sont conservées ; les entrées correspondantes plus récentes sont mises à jour. Les préférences d’affichage importées remplacent les préférences actuelles.\n\nÀ savoir avant l’import\n\nL’importation n’est pas un remplacement complet de votre espace local : elle fusionne les données selon les règles de l’atlas. Si vous souhaitez garder une copie de l’état actuel de l’appareil, exportez-le avant toute importation. Les fichiers de sauvegarde sont au format JSON et sont limités à 10 Mo. Un fichier invalide est refusé sans modifier les données existantes.\n\nLe conseil PIXEL\n\nFaites un export avant de changer de navigateur, de vider les données du site ou de passer sur un autre appareil. Vérifiez que le téléchargement est bien terminé et gardez le fichier à portée de main. Le stockage du navigateur peut être effacé ou évincé : une copie exportée reste la meilleure précaution.\n\nEn cas de problème\n\nVérifiez d’abord que le fichier choisi est bien une sauvegarde JSON de Leonida Atlas et qu’il ne dépasse pas la limite indiquée. Si l’import est refusé, les données existantes sont préservées. En cas de doute, exportez l’état actuel avant de réessayer avec une autre copie.\n\nÀ retenir\n\nLeonida Atlas ne repose pas sur une synchronisation de compte PIXEL : vos données personnelles restent dans le navigateur. L’export et l’import JSON vous permettent de les sauvegarder et de les transférer manuellement, sans compte ni serveur privé.",
     "published": true,
     "date": "2026-12-06",
@@ -226,7 +226,7 @@
     "category": "Collections",
     "type": "guide",
     "universe": "GTA VI",
-    "excerpt": "Suivez les listes communautaires d’armes uniques et de scans WAiNK dans Leonida Atlas, filtrez par type ou secteur et gardez une trace de vos vérifications.",
+    "excerpt": "Suivez les listes communautaires d’armes uniques et de scans WAiNK dans Leonida Atlas, avec filtres par type ou secteur et suivi de vos vérifications.",
     "content": "Leonida Atlas ne sert pas uniquement à repérer des lieux : il propose aussi deux listes de suivi pour les armes uniques et les scans WAiNK. Elles permettent de garder une trace de ce que vous avez retrouvé ou scanné, tout en séparant les pistes communautaires des emplacements réellement confirmés en jeu.\n\nCe que contient la liste des armes uniques\n\nLa rubrique « Armes uniques » rassemble actuellement dix entrées recensées par le guide communautaire intégré à l’Atlas. Chaque fiche présente un nom, un secteur et, lorsqu’elle est disponible, une indication sur la piste à examiner. La liste distingue les armes à distance et les armes de corps à corps. Les filtres « À débloquer » et « Équipements / accessoires » sont également proposés, mais aucune entrée de ces deux catégories n’est actuellement confirmée dans cette liste.\n\nFiltrer et suivre une arme\n\nOuvrez la rubrique « Armes uniques » sous la carte. Vous pouvez afficher toutes les entrées, limiter la liste aux armes à distance ou aux armes de corps à corps, puis utiliser le champ de recherche général pour retrouver un nom ou un secteur. Chaque fiche possède une case « Trouvée en jeu ». Cochez-la lorsque vous avez vérifié l’entrée pendant votre partie : le compteur et la barre de progression se mettent à jour automatiquement.\n\nLes scans WAiNK et leurs secteurs\n\nLa rubrique « Scans WAiNK » répertorie quinze éléments à photographier ou scanner. Les filtres permettent de réduire la liste à Ambrosia, Capri, Gloriana Key ou Key Lento. Chaque fiche dispose d’une case « Scanné en jeu » et contribue au compteur de progression. Vous pouvez donc suivre votre avancée sans devoir conserver une liste séparée.\n\nUne méthode simple pour ne rien oublier\n\nCommencez par sélectionner la liste qui correspond à votre objectif. Pour les armes, filtrez par type puis examinez les indications de secteur. Pour les scans WAiNK, choisissez la zone que vous explorez actuellement. Consultez la fiche, vérifiez l’information dans le jeu, puis cochez la case correspondante seulement après votre vérification. Si une piste ne correspond pas à votre partie, laissez-la décochée et revenez-y plus tard.\n\nNe pas confondre piste communautaire et position confirmée\n\nLes listes sont des outils de suivi, pas une garantie que chaque emplacement est définitivement établi. L’Atlas précise que certaines indications sont des secteurs plutôt que des coordonnées exactes et que des positions restent à confirmer. Les noms, descriptions et regroupements proviennent de références communautaires. La carte ne prétend pas transformer ces contributions en données officielles de Rockstar. Les liens de référence sont regroupés dans la rubrique « Sources & crédits » de la page.\n\nConserver sa progression\n\nLes cases cochées sont enregistrées dans le navigateur. Vous pouvez fermer la page et retrouver votre progression sur le même appareil et le même navigateur. Pour transférer vos listes vers un autre appareil, ouvrez les commandes de sauvegarde de Leonida Atlas et choisissez « Exporter ma sauvegarde ». Le fichier JSON comprend notamment les états des listes d’armes et de scans WAiNK. Sur l’autre appareil, utilisez « Importer une sauvegarde » pour restaurer ces données.\n\nLe conseil PIXEL\n\nÉvitez de cocher une entrée simplement parce que vous avez repéré son nom sur la carte. Utilisez la case comme un véritable carnet de vérification : cochez après l’avoir retrouvée ou scannée en jeu. Vous garderez ainsi une progression utile et saurez quelles pistes communautaires restent à examiner.\n\nÀ retenir\n\nLa liste actuelle suit dix armes uniques et quinze scans WAiNK. Les filtres par type ou par secteur facilitent la recherche, les cases enregistrent votre progression et l’export JSON permet de la transférer. Les indications de localisation restent à vérifier : consultez les références et confirmez les pistes en jeu avant de les considérer comme acquises.",
     "published": true,
     "date": "2026-12-06",
@@ -262,7 +262,7 @@
     ]
   },
   {
-    "title": "Carte interactive GTA VI : 7 étapes pour explorer Leonida avec l’Atlas PIXEL",
+    "title": "Carte GTA VI : guide pratique de Leonida Atlas en 7 étapes",
     "slug": "utiliser-carte-interactive-gta-vi-leonida",
     "category": "Guides & astuces",
     "type": "guide",
@@ -369,7 +369,7 @@
     ]
   },
   {
-    "title": "Carte GTA 6 : méthode complète pour explorer Leonida et garder ses repères",
+    "title": "Carte GTA VI : explorer Leonida et garder ses repères",
     "slug": "explorer-la-carte-gta-6",
     "category": "Exploration",
     "type": "guide",
@@ -492,7 +492,7 @@
     ]
   },
   {
-    "title": "Réglages GTA VI : passer aux kilomètres, Celsius et au format 24 h",
+    "title": "GTA VI : régler kilomètres, Celsius et format 24 h",
     "slug": "gta-vi-reglages-metriques-francais",
     "category": "Guides & astuces",
     "type": "guide",
