@@ -934,7 +934,7 @@ body::after {
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-document.getElementById('year').textContent=new Date().getFullYear();const root=document.getElementById('articleCards'); const search=document.getElementById('searchInput'); const categoryFilter=document.getElementById('categoryFilter'); const universeFilter=document.getElementById('universeFilter');let articles=[];const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const yearElement=document.getElementById('year');if(yearElement)yearElement.textContent=new Date().getFullYear();const root=document.getElementById('articleCards'); const search=document.getElementById('searchInput'); const categoryFilter=document.getElementById('categoryFilter'); const universeFilter=document.getElementById('universeFilter');let articles=[];const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     function render() {
   const q = search.value.toLocaleLowerCase('fr').trim();
   const selectedCategory = categoryFilter.value.toLocaleLowerCase('fr');
