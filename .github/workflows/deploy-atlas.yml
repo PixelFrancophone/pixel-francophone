@@ -111,6 +111,17 @@ jobs:
               assert page.is_file(), f"Missing static article page: {page}"
               source = page.read_text(encoding="utf-8")
               assert 'rel="canonical"' in source and 'application/ld+json' in source
+              if article.get("updated") and article.get("updated") != article.get("date"):
+                  assert f'Mis à jour le {article["updated"]}' in source, f"Visible update date missing: {article['slug']}"
+          atom = ET.parse(root / "feed.xml").getroot()
+          atom_ns = {"a": "http://www.w3.org/2005/Atom"}
+          feed_entries = {entry.findtext("a:id", namespaces=atom_ns): entry for entry in atom.findall("a:entry", atom_ns)}
+          for article in published:
+              article_url = f'{base}/articles/{article["slug"]}/'
+              entry = feed_entries.get(article_url)
+              assert entry is not None, f"Atom feed missing article: {article["slug"]}"
+              expected_updated = (article.get("updated") or article.get("date")) + "T12:00:00Z"
+              assert entry.findtext("a:updated", namespaces=atom_ns) == expected_updated, f"Wrong Atom update date: {article["slug"]}"
           for name in ("robots.txt", "feed.xml", "sitemap.xml"):
               assert (root / name).is_file(), f"Missing {name}"
           robots = (root / "robots.txt").read_text(encoding="utf-8")
