@@ -69,6 +69,7 @@
       updateGoogleConsent(false);
       clearAnalyticsCookies();
     }
+    window.dispatchEvent(new CustomEvent("pixel:analytics-consent", { detail: { choice: value } }));
     render();
   }
 
@@ -108,7 +109,7 @@
       const heading = document.createElement("h2");
       heading.textContent = "Mesure d’audience";
       const paragraph = document.createElement("p");
-      paragraph.textContent = "Avec votre accord, Google Analytics nous aide à comprendre la fréquentation et les pages consultées. Aucun traceur Google Analytics n’est activé avant votre choix. Vous pourrez le modifier à tout moment.";
+      paragraph.textContent = "Avec votre accord, Google Analytics mesure la fréquentation et les pages consultées. Le compteur public utilise aussi un identifiant aléatoire de navigateur transmis à Supabase pour estimer les visiteurs uniques. Ces deux mesures restent désactivées avant votre choix, que vous pourrez modifier à tout moment.";
       const policy = document.createElement("a");
       policy.href = "/pixel-francophone/mentions-legales.html#mesure-audience-google";
       policy.textContent = "En savoir plus sur les données utilisées";
