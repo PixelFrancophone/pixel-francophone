@@ -24,9 +24,9 @@ for page in ROOT.rglob("*.html"):
             relative_asset = os.path.relpath(asset, page.parent).replace(os.sep, "/")
             tags.append(f'<script src="{relative_asset}" defer {marker}></script>')
     if tags:
-        injection = "\\n" + "\\n".join(tags)
-        if re.search(r"</body\\s*>", content, flags=re.IGNORECASE):
-            content = re.sub(r"</body\\s*>", lambda match: injection + match.group(0), content, count=1, flags=re.IGNORECASE)
+        injection = "\n" + "\n".join(tags)
+        if re.search(r"</body\s*>", content, flags=re.IGNORECASE):
+            content = re.sub(r"</body\s*>", lambda match: injection + match.group(0), content, count=1, flags=re.IGNORECASE)
         else:
             content += injection
         page.write_text(content, encoding="utf-8")
