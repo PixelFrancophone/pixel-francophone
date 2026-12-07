@@ -79,7 +79,7 @@ def article_html(a, all_articles):
     for item in a.get("sourceLinks") or []:
         if item.get("url") and item.get("label") and item["url"] not in [url for url, _ in source_items]:
             source_items.append((item["url"], item["label"]))
-    source = '<p class="source">Sources officielles : ' + ' · '.join(
+    source = '<p class="source">Sources et références : ' + ' · '.join(
         f'<a href="{esc(url)}" rel="noopener">{esc(label)}</a>'
         for url, label in source_items
     ) + '</p>' if source_items else ""
