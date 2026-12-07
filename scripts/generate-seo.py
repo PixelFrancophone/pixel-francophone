@@ -179,8 +179,8 @@ def add_page_meta(path, content):
     if marker:
         content = content[:marker.end()] + additions + content[marker.end():]
     # Enforce one page-specific canonical URL, replacing any stale or incorrect tag.
-    content = re.sub(r'<link\\b(?=[^>]*\\brel=["\']canonical["\'])[^>]*>', "", content, flags=re.I)
-    content = content.replace("</head>", f'<link rel="canonical" href="{page_url}">\\n</head>', 1)
+    content = re.sub(r'<link\b(?=[^>]*\brel=["\']canonical["\'])[^>]*>', "", content, flags=re.I)
+    content = content.replace("</head>", f'<link rel="canonical" href="{page_url}">\n</head>', 1)
     if 'application/ld+json' not in content:
         page_schema = {"@type": "WebPage", "name": t, "description": d, "url": page_url, "inLanguage": "fr-FR", "primaryImageOfPage": {"@type": "ImageObject", "url": image}}
         graph = [page_schema]
