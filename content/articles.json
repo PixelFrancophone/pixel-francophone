@@ -16,6 +16,24 @@
       "suivre-armes-uniques-scans-waink-gta-vi",
       "utiliser-carte-interactive-gta-vi-leonida",
       "rechercher-filtrer-lieux-carte-gta-vi"
+    ],
+    "faq": [
+      {
+        "question": "Où sont stockées les données personnelles de Leonida Atlas ?",
+        "answer": "Elles sont enregistrées localement dans le navigateur, avec IndexedDB. Elles ne sont pas automatiquement synchronisées entre appareils."
+      },
+      {
+        "question": "Que contient le fichier de sauvegarde JSON ?",
+        "answer": "L’export rassemble les favoris, collections, notes, marqueurs personnels et préférences de l’Atlas."
+      },
+      {
+        "question": "L’import remplace-t-il toutes mes données actuelles ?",
+        "answer": "Non. L’import fusionne les entrées selon les règles de l’Atlas. Les préférences importées remplacent toutefois les préférences actuelles."
+      },
+      {
+        "question": "Quelle est la taille maximale d’une sauvegarde ?",
+        "answer": "Les fichiers de sauvegarde sont limités à 10 Mo. Un fichier invalide ou trop volumineux est refusé sans modifier les données existantes."
+      }
     ]
   },
   {
@@ -35,6 +53,24 @@
       "explorer-la-carte-gta-6",
       "utiliser-carte-interactive-gta-vi-leonida",
       "suivre-armes-uniques-scans-waink-gta-vi"
+    ],
+    "faq": [
+      {
+        "question": "Comment retrouver un lieu dans Leonida Atlas ?",
+        "answer": "Saisissez son nom ou un terme associé dans la recherche, puis ouvrez la fiche d’un résultat pour consulter les détails et les références disponibles."
+      },
+      {
+        "question": "Quelles informations peut-on filtrer avec les couches ?",
+        "answer": "Les couches permettent notamment d’afficher les régions nommées, les lieux communautaires, les entrées incertaines, les codes de coffres et de portes et les marqueurs personnels."
+      },
+      {
+        "question": "Pourquoi certains lieux n’ont-ils pas de coordonnées ?",
+        "answer": "Certaines entrées ne disposent pas de position cartographique ou sont signalées comme incertaines. L’Atlas conserve cette nuance plutôt que d’inventer une localisation."
+      },
+      {
+        "question": "Les positions communautaires sont-elles garanties ?",
+        "answer": "Non. Certaines sont approximatives ou restent à vérifier. Consultez la fiche et ses références avant de considérer un emplacement comme confirmé."
+      }
     ]
   },
   {
@@ -54,6 +90,24 @@
       "sauvegarder-progression-carte-gta-vi",
       "rechercher-filtrer-lieux-carte-gta-vi",
       "utiliser-carte-interactive-gta-vi-leonida"
+    ],
+    "faq": [
+      {
+        "question": "Quelle différence entre favoris et collections ?",
+        "answer": "Les favoris servent à retrouver rapidement un lieu. Les collections regroupent plusieurs repères autour d’un thème ou d’un objectif."
+      },
+      {
+        "question": "Peut-on ajouter ses propres lieux à la carte ?",
+        "answer": "Oui. Les marqueurs personnels permettent d’annoter la carte avec vos propres repères, indépendamment du catalogue communautaire."
+      },
+      {
+        "question": "Supprimer une collection efface-t-il les lieux associés ?",
+        "answer": "Non. La suppression d’une collection ne supprime pas les lieux ni les notes associés."
+      },
+      {
+        "question": "Les notes et collections sont-elles synchronisées entre appareils ?",
+        "answer": "Non. Les données personnelles restent dans le stockage local du navigateur. Exportez une sauvegarde JSON pour les transférer manuellement."
+      }
     ]
   },
   {
@@ -75,6 +129,24 @@
       "rechercher-filtrer-lieux-carte-gta-vi",
       "sauvegarder-progression-carte-gta-vi",
       "suivre-armes-uniques-scans-waink-gta-vi"
+    ],
+    "faq": [
+      {
+        "question": "Comment ouvrir Leonida Atlas depuis PIXEL ?",
+        "answer": "Accédez à la rubrique Cartes de PIXEL FRANCOPHONE, puis ouvrez la carte interactive de Leonida."
+      },
+      {
+        "question": "Peut-on rechercher et filtrer les lieux ?",
+        "answer": "Oui. La recherche retrouve les entrées par nom ou terme associé, tandis que les couches permettent de limiter les familles de repères affichées."
+      },
+      {
+        "question": "Comment savoir si un emplacement est fiable ?",
+        "answer": "Consultez la fiche du lieu, son statut et ses références. Certaines entrées sont communautaires, approximatives ou explicitement incertaines."
+      },
+      {
+        "question": "Faut-il créer un compte pour enregistrer ses repères ?",
+        "answer": "Les favoris, collections, notes et marqueurs sont enregistrés localement dans le navigateur. Vous pouvez les utiliser sans compte et les exporter au format JSON."
+      }
     ]
   },
   {
@@ -197,6 +269,24 @@
       "gta-vi-reglages-metriques-francais",
       "bien-commencer-gta-6",
       "explorer-la-carte-gta-6"
+    ],
+    "faq": [
+      {
+        "question": "Quels critères utiliser pour comparer deux véhicules ?",
+        "answer": "Comparez séparément la vitesse de pointe, l’accélération, le freinage, la tenue de route et le comportement sur différents terrains."
+      },
+      {
+        "question": "Comment éviter un comparatif faussé ?",
+        "answer": "Utilisez le même parcours, le même sens et des conditions similaires. Répétez les essais et notez les modifications installées ainsi que la version du jeu."
+      },
+      {
+        "question": "Existe-t-il un meilleur véhicule dans toutes les situations ?",
+        "answer": "Pas nécessairement. Le choix dépend du parcours et de l’usage : conduite urbaine, longues lignes droites, routes sinueuses ou terrain irrégulier."
+      },
+      {
+        "question": "PIXEL publie-t-il des statistiques non mesurées ?",
+        "answer": "Non. Une impression doit être présentée comme telle. Sans mesure reproductible, indiquez « non mesuré » plutôt que d’inventer une valeur chiffrée."
+      }
     ]
   },
   {
@@ -262,7 +352,25 @@
       "gta-vi-disponible-leonida-ouvre-ses-portes",
       "bande-originale-gta-vi-34-morceaux"
     ],
-    "updated": "2026-12-07"
+    "updated": "2026-12-07",
+    "faq": [
+      {
+        "question": "Comment convertir des miles en kilomètres ?",
+        "answer": "Multipliez le nombre de miles par 1,609. Pour une estimation rapide, utilisez 1,6 : 10 miles correspondent à environ 16,1 kilomètres."
+      },
+      {
+        "question": "Comment convertir les degrés Fahrenheit en Celsius ?",
+        "answer": "Soustrayez 32 à la valeur en Fahrenheit, puis multipliez le résultat par 5/9. Ainsi, 68 °F correspondent à 20 °C."
+      },
+      {
+        "question": "Comment passer de l’heure AM/PM au format 24 heures ?",
+        "answer": "Pour les heures PM de 1 à 11, ajoutez 12 : 7:30 PM devient 19:30. Midi reste 12:00 et minuit correspond à 00:00."
+      },
+      {
+        "question": "Le jeu propose-t-il forcément un réglage métrique ?",
+        "answer": "Les options et leurs intitulés peuvent varier selon la plateforme et la version. Si le choix n’apparaît pas dans les menus, utilisez les équivalences de ce guide."
+      }
+    ]
   },
   {
     "title": "GTA VI est disponible : Leonida ouvre enfin ses portes",
