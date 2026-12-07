@@ -137,7 +137,8 @@
         toggle.hidden = false;
         await update();
       } else if (selected === "rejected") {
-        const id = localStorage.getItem(VISITOR_KEY);
+        let id = null;
+        try { id = localStorage.getItem(VISITOR_KEY); } catch (_) {}
         if (id) {
           try { await counterRequest("unregister", id); } catch (error) {
             console.warn("PIXEL FRANCOPHONE — retrait du compteur :", error);
