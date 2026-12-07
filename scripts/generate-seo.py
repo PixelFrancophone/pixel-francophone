@@ -21,6 +21,15 @@ def json_script(value):
 def article_html(a, all_articles):
     title, desc = esc(a.get("title")), esc(a.get("excerpt") or a.get("title"))
     slug = a["slug"]
+    seo_title = {
+        "sauvegarder-progression-carte-gta-vi": "GTA VI : sauvegarder ses favoris sur la carte",
+        "rechercher-filtrer-lieux-carte-gta-vi": "Carte GTA VI : rechercher et filtrer les lieux",
+        "suivre-armes-uniques-scans-waink-gta-vi": "Carte GTA VI : favoris, collections et notes",
+        "utiliser-carte-interactive-gta-vi-leonida": "Carte interactive GTA VI : explorer Leonida en 7 étapes",
+        "gta-vi-archives-bibliotheque-nationale-france": "GTA VI : les archives rejoignent la BnF",
+        "explorer-la-carte-gta-6": "Carte GTA 6 : explorer Leonida et garder ses repères",
+        "gta-vi-reglages-metriques-francais": "GTA VI : kilomètres, Celsius et heure sur 24 h",
+    }.get(slug, title)
     url = f"{BASE}/articles/{slug}/"
     image_url = a.get("image")
     if image_url and not re.match(r"^(?:https?:)?//|^data:", image_url, re.I):
@@ -143,7 +152,7 @@ def article_html(a, all_articles):
     date_display += f' · {reading_minutes} min de lecture</p>'
     return f'''<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} — PIXEL FRANCOPHONE</title><meta name="description" content="{desc}">
+<title>{seo_title}</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{url}"><link rel="icon" type="image/png" href="{BASE}/pixel-logo-final.png"><link rel="apple-touch-icon" href="{BASE}/pixel-logo-final.png"><meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="alternate" type="application/atom+xml" title="PIXEL FRANCOPHONE — Actualités" href="{BASE}/feed.xml">
 <meta property="og:type" content="article"><meta property="og:site_name" content="PIXEL FRANCOPHONE"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="article:published_time" content="{esc(date_value)}"><meta property="article:modified_time" content="{esc(modified_date)}">{og_image_meta}
