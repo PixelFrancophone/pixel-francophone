@@ -3,6 +3,7 @@
 import html, json, re
 from pathlib import Path
 from datetime import date
+from urllib.parse import urljoin
 
 REPO = Path(__file__).resolve().parents[1]
 ROOT = REPO / "_site"
@@ -242,6 +243,18 @@ if home_page.exists():
     content = content.replace('<div class="cards" id="articleCards"></div>', '<div class="cards" id="articleCards">' + "".join(cards) + '</div>')
     home_page.write_text(content, encoding="utf-8")
 
+def absolute_sitemap_image(src):
+    """Return an absolute HTTP(S) URL for an image sitemap entry."""
+    src = str(src or "").strip()
+    if not src or src.lower().startswith("data:"):
+        return ""
+    if re.match(r"^https?://", src, re.I):
+        return src
+    if src.startswith("//"):
+        return "https:" + src
+    # Site-root-relative assets must retain the GitHub Pages project prefix.
+    return urljoin(BASE + "/", src.lstrip("/"))
+
 entries = []
 for rel in PUBLIC:
     if (ROOT / rel).exists():
@@ -251,7 +264,11 @@ for a in published:
     loc = BASE + "/articles/" + a["slug"] + "/"
     lastmod = f"<lastmod>{esc(a['updated'])}</lastmod>" if a.get("updated") else ""
     images = ([a["image"]] if a.get("image") else []) + [m["src"] for m in (a.get("media") or []) if m.get("src")]
-    image_xml = "".join(f"<image:image><image:loc>{esc(src)}</image:loc></image:image>" for src in images)
+    image_urls = [absolute_sitemap_image(src) for src in images]
+    image_xml = "".join(
+        f"<image:image><image:loc>{esc(src)}</image:loc></image:image>"
+        for src in image_urls if src
+    )
     entries.append(f"<url><loc>{loc}</loc>{lastmod}{image_xml}</url>")
 sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(entries) + "\n</urlset>\n"
 (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
