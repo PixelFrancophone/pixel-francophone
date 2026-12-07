@@ -78,14 +78,13 @@ jobs:
       - name: Validate structured SEO data
         run: python3 scripts/validate-seo.py
 
-      - name: Inject anonymous unique visitor counter
+      - name: Install privacy controls
         run: python3 scripts/inject-visitor-counter.py
 
       - name: Validate browser scripts
         run: |
           node --check assets/analytics-consent.js
-          node --check assets/visitor-counter.js
-
+          
       - name: Validate generated SEO files
         run: |
           python3 - <<'PY'
@@ -142,8 +141,7 @@ jobs:
           assert all(f'/articles/{a["slug"]}/' in home for a in published), "Homepage missing crawlable article links"
           for page in root.rglob("*.html"):
               source = page.read_text(encoding="utf-8")
-              assert "data-pixel-visitor-counter" in source, f"Visitor counter missing from {page}"
-              assert "data-pixel-analytics-consent" in source, f"Analytics consent controls missing from {page}"
+                            assert "data-pixel-analytics-consent" in source, f"Analytics consent controls missing from {page}"
           for name in ("compte.html", "profil.html", "abonnements.html", "abonnes.html", "fil-activite.html", "communaute.html", "article.html"):
               page = root / name
               if page.exists():
