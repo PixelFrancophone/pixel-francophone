@@ -24,7 +24,7 @@ def article_html(a, all_articles):
     seo_title = {
         "sauvegarder-progression-carte-gta-vi": "GTA VI : sauvegarder ses favoris sur la carte",
         "rechercher-filtrer-lieux-carte-gta-vi": "Carte GTA VI : rechercher et filtrer les lieux",
-        "suivre-armes-uniques-scans-waink-gta-vi": "Carte GTA VI : favoris, collections et notes",
+        "suivre-armes-uniques-scans-waink-gta-vi": "GTA VI : armes uniques et scans WAiNK sur la carte",
         "utiliser-carte-interactive-gta-vi-leonida": "Carte interactive GTA VI : explorer Leonida en 7 étapes",
         "gta-vi-archives-bibliotheque-nationale-france": "GTA VI : les archives rejoignent la BnF",
         "explorer-la-carte-gta-6": "Carte GTA 6 : explorer Leonida et garder ses repères",
