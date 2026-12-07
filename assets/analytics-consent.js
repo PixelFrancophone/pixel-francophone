@@ -87,7 +87,7 @@
       "#pixel-privacy-controls .px-privacy-panel{width:min(440px,calc(100vw - 32px));margin-bottom:10px;padding:18px;border:1px solid #e8def0;border-radius:16px;background:#fff;box-shadow:0 12px 40px #21142f25}",
       "#pixel-privacy-controls h2{margin:0 0 7px;font:700 20px Rajdhani,Arial,sans-serif;color:#21182c}",
       "#pixel-privacy-controls p{margin:0 0 12px;color:#62596b}",
-      "#pixel-privacy-controls a{color:#7023b5;text-decoration:underline;text-underline-offset:2px}",
+      "#pixel-privacy-controls a{display:inline-flex;align-items:center;min-height:44px;padding:4px 0;color:#7023b5;text-decoration:underline;text-underline-offset:2px}",
       "#pixel-privacy-controls .px-privacy-actions{display:flex;gap:8px;flex-wrap:wrap}",
       "#pixel-privacy-controls .px-privacy-actions button{border:1px solid #ded2e9;border-radius:9px;padding:10px 12px;background:#fff;color:#34283f;font:700 12px Inter,Arial,sans-serif;cursor:pointer}",
       "#pixel-privacy-controls .px-privacy-actions .px-accept{border-color:#7023b5;background:#7023b5;color:#fff}",
