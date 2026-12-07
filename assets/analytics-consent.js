@@ -5,8 +5,38 @@
   let choice = null;
   try { choice = localStorage.getItem(CONSENT_KEY); } catch (_) {}
 
+  function updateGoogleConsent(granted) {
+    if (typeof window.gtag !== "function") return;
+    window.gtag("consent", "update", {
+      analytics_storage: granted ? "granted" : "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied"
+    });
+  }
+
+  function clearAnalyticsCookies() {
+    const names = document.cookie.split(";")
+      .map(cookie => cookie.split("=")[0].trim())
+      .filter(name => /^_ga(?:_|$)/.test(name) || name === "_gid");
+    const paths = ["/", "/pixel-francophone/"];
+    names.forEach(name => {
+      paths.forEach(path => {
+        document.cookie = name + "=; Max-Age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=" + path + "; SameSite=Lax";
+        document.cookie = name + "=; Max-Age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=" + path + "; domain=" + location.hostname + "; SameSite=Lax";
+      });
+    });
+  }
+
   function loadAnalytics() {
-    if (window.__pixelGa4Loaded) return;
+    if (window.__pixelGa4Loaded) {
+      updateGoogleConsent(true);
+      if (!window.__pixelGa4Configured && typeof window.gtag === "function") {
+        window.gtag("config", MEASUREMENT_ID);
+        window.__pixelGa4Configured = true;
+      }
+      return;
+    }
     window.__pixelGa4Loaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function(){ window.dataLayer.push(arguments); };
@@ -19,11 +49,13 @@
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(MEASUREMENT_ID);
     script.onload = () => {
       window.gtag("js", new Date());
-      window.gtag("consent", "update", {
-        analytics_storage: "granted", ad_storage: "denied",
-        ad_user_data: "denied", ad_personalization: "denied"
-      });
-      window.gtag("config", MEASUREMENT_ID);
+      if (choice === "accepted") {
+        updateGoogleConsent(true);
+        if (!window.__pixelGa4Configured) {
+          window.gtag("config", MEASUREMENT_ID);
+          window.__pixelGa4Configured = true;
+        }
+      }
     };
     document.head.appendChild(script);
   }
@@ -33,13 +65,9 @@
     try { localStorage.setItem(CONSENT_KEY, value); } catch (_) {}
     if (value === "accepted") {
       loadAnalytics();
-    } else if (window.__pixelGa4Loaded && typeof window.gtag === "function") {
-      window.gtag("consent", "update", {
-        analytics_storage: "denied",
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied"
-      });
+    } else {
+      updateGoogleConsent(false);
+      clearAnalyticsCookies();
     }
     render();
   }
