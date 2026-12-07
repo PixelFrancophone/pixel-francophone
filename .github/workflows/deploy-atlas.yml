@@ -122,10 +122,15 @@ jobs:
               assert entry is not None, f"Atom feed missing article: {article['slug']}"
               expected_updated = (article.get("updated") or article.get("date")) + "T12:00:00Z"
               assert entry.findtext("a:updated", namespaces=atom_ns) == expected_updated, f"Wrong Atom update date: {article['slug']}"
-          for name in ("robots.txt", "feed.xml", "sitemap.xml"):
+          for name in ("robots.txt", "feed.xml", "sitemap.xml", "sitemap.txt"):
               assert (root / name).is_file(), f"Missing {name}"
+          text_sitemap = (root / "sitemap.txt").read_text(encoding="utf-8").splitlines()
+          assert len(text_sitemap) == len(urls), f"Text sitemap has {len(text_sitemap)} URLs; XML sitemap has {len(urls)}"
+          assert len(text_sitemap) == len(set(text_sitemap)), "Text sitemap contains duplicate URLs"
+          assert all(url.startswith(base + "/") for url in text_sitemap), "Text sitemap contains a non-canonical or external URL"
           robots = (root / "robots.txt").read_text(encoding="utf-8")
           assert "Sitemap: https://pixelfrancophone.github.io/pixel-francophone/sitemap.xml" in robots
+          assert "Sitemap: https://pixelfrancophone.github.io/pixel-francophone/sitemap.txt" in robots
           news = (root / "actualites.html").read_text(encoding="utf-8")
           assert all(f'/articles/{a["slug"]}/' in news for a in published), "News page missing crawlable article links"
           home = (root / "index.html").read_text(encoding="utf-8")
