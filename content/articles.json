@@ -1,5 +1,54 @@
 [
   {
+    "title": "Mise à jour GTA VI : les correctifs confirmés par Rockstar",
+    "slug": "gta-vi-mise-a-jour-930-087-001-correctifs",
+    "category": "Mise à jour",
+    "type": "news",
+    "universe": "GTA VI",
+    "excerpt": "Rockstar détaille les correctifs de la mise à jour 930.087.001 sur PS5 et Xbox Series X|S : progression, missions, sauvegardes, stabilité, météo et interface.",
+    "image": "./assets/Jason_and_Lucia_01_With_Logos_landscape.jpg",
+    "imageAlt": "Jason et Lucia dans l’univers de Grand Theft Auto VI",
+    "published": true,
+    "date": "2026-11-30",
+    "updated": "2026-12-07",
+    "sourceUrl": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+    "sourceLabel": "Rockstar Support — Notes de la mise à jour 930.087.001",
+    "relatedArticles": [
+      "gta-6-plateformes-editions-ps5-xbox",
+      "bien-commencer-gta-6",
+      "gta-vi-reglages-metriques-francais"
+    ],
+    "content": "Rockstar a publié le 30 novembre 2026 les notes de la mise à jour 930.087.001 de Grand Theft Auto VI, pour PlayStation 5 et Xbox Series X|S. Le document officiel regroupe des corrections qui touchent à la progression de l’histoire, aux missions, à la stabilité, aux personnages, à la police, aux véhicules et à l’interface.\n\nCette synthèse reprend les changements explicitement mentionnés par Rockstar. Elle ne transforme pas les signalements de joueurs en correctifs confirmés et ne donne pas de taille de téléchargement lorsque l’éditeur ne la précise pas.\n\nLes problèmes de progression et de missions\n\nRockstar indique avoir corrigé plusieurs problèmes qui pouvaient bloquer la progression dans différents chapitres. La mise à jour vise aussi des missions secondaires dont l’avancement pouvait rester bloqué, ainsi que des missions principales qui ne devenaient pas disponibles.\n\nLes notes citent notamment un problème lié à « Fully Catered » : lorsque cette mission apparaît deux fois et empêche de la terminer, redémarrer le jeu permet de résoudre le problème. Rockstar mentionne également un blocage du changement de personnage après « Missing Tourists », au chapitre 3, ainsi que la disparition du repère de « It’s a Date » sur la carte.\n\nLa stabilité, l’audio et la sauvegarde\n\nLe correctif traite plusieurs situations susceptibles de provoquer un écran noir ou un plantage. Rockstar signale aussi des corrections concernant des sons absents ou désynchronisés et un avertissement indiquant à tort que la sauvegarde automatique ne pouvait pas fonctionner.\n\nSur Xbox Series X et Series S, les notes mentionnent un problème de fréquence d’images après la reprise du jeu. D’autres corrections concernent le GPS, notamment les destinations incorrectes, les indications vocales annoncées trop tôt et l’absence de tracé directionnel sur la mini-carte.\n\nLes personnages, les partenaires et la police\n\nUne partie importante du document porte sur les comportements des personnages. Rockstar cite des corrections concernant les animations, les armes qui disparaissaient ou flottaient, les objets qui restaient attachés au personnage et certaines situations où le joueur pouvait perdre temporairement le contrôle ou rester coincé dans un commerce, un garage ou un ascenseur.\n\nLes comportements des partenaires ont également été ajustés : déplacements incohérents, changements de personnage bloqués, réactions inadaptées en combat ou absence de recherche de couverture. Les personnages non joueurs et les animaux font eux aussi l’objet de corrections de déplacement et de réaction.\n\nEnfin, Rockstar mentionne plusieurs ajustements du système de recherche par la police : niveaux de recherche appliqués à tort, progression incorrecte des niveaux, alarmes et destruction de systèmes de vidéosurveillance.\n\nLa carte, les activités et l’interface\n\nLes notes recensent des corrections touchant aux repères de mission, à l’affichage des régions, aux entrées du menu de progression et à plusieurs activités. Sont également mentionnés des problèmes de mini-jeux, de pêche, de plongée et de sauts acrobatiques dont la récompense pouvait ne pas se débloquer.\n\nDes ajustements concernent aussi les magasins, les vêtements, les prix affichés, les armes disponibles à l’achat et certains contenus de l’édition Ultimate qui ne s’affichaient pas dans des commerces.\n\nLes graphismes et les véhicules\n\nRockstar indique avoir corrigé des problèmes de textures, de reflets, d’ombres, d’anticrénelage, d’éclairage et d’affichage de la végétation ou de l’eau. Les notes citent également des défauts de collision, de poids des véhicules, de circulation et de remorques.\n\nCe que les notes officielles ne précisent pas\n\nLa page de Rockstar identifie cette publication sous le nom « Title Update 930.087.001 » et indique qu’elle concerne PS5 et Xbox Series X|S. Elle ne fournit pas, dans ce document, de taille de téléchargement ni de numéro de version distinct pour chaque console. PIXEL ne reprend donc pas les chiffres qui circulent sur d’autres sites comme s’ils étaient confirmés par l’éditeur.\n\nCette liste décrit les problèmes que Rockstar dit avoir corrigés. Elle ne garantit pas qu’aucun joueur ne rencontrera encore de bug similaire et ne constitue pas un diagnostic pour un problème précis sur une console.\n\nLe conseil PIXEL\n\nSi une mission reste bloquée après cette mise à jour, commencez par fermer complètement le jeu puis le relancer, notamment pour le cas « Fully Catered » cité par Rockstar. Pour les autres problèmes, vérifiez que le jeu est à jour et consultez l’assistance officielle de votre plateforme avant de supprimer une sauvegarde ou de réinitialiser des données.\n\nPour retrouver les repères utiles pendant votre exploration, vous pouvez aussi utiliser la carte interactive de Leonida et nos guides consacrés à ses fonctions.",
+    "faq": [
+      {
+        "question": "Quelle mise à jour Rockstar a-t-il documentée le 30 novembre 2026 ?",
+        "answer": "Rockstar Support a publié les notes de la Title Update 930.087.001 pour PlayStation 5 et Xbox Series X|S."
+      },
+      {
+        "question": "Quels sont les principaux problèmes corrigés par la mise à jour 930.087.001 ?",
+        "answer": "Les notes citent notamment des blocages de progression et de missions, des plantages, des écrans noirs, des problèmes de sauvegarde, de météo, de GPS, de personnages, de police, de véhicules et d’interface."
+      },
+      {
+        "question": "Que faire si la mission Fully Catered apparaît deux fois ?",
+        "answer": "Rockstar indique que redémarrer le jeu permet de résoudre le problème de duplication de cette mission."
+      },
+      {
+        "question": "Rockstar précise-t-il la taille du téléchargement ?",
+        "answer": "La page officielle des notes de la Title Update 930.087.001 ne précise pas la taille du téléchargement."
+      },
+      {
+        "question": "La mise à jour concerne-t-elle aussi la Xbox Series X|S ?",
+        "answer": "Oui. Le titre de la note officielle indique qu’elle concerne PS5 et Xbox Series X|S."
+      }
+    ],
+    "sourceLinks": [
+      {
+        "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+        "label": "Rockstar Support — Notes officielles de la Title Update 930.087.001"
+      }
+    ]
+  },
+  {
     "title": "GTA 6 : plateformes, éditions et version Ultimate",
     "slug": "gta-6-plateformes-editions-ps5-xbox",
     "category": "Guide pratique",
