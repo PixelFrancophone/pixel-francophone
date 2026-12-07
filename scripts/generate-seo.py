@@ -10,7 +10,7 @@ ROOT = REPO / "_site"
 BASE = "https://pixelfrancophone.github.io/pixel-francophone"
 PRIVATE = ("compte.html", "profil.html", "abonnements.html", "abonnes.html", "fil-activite.html", "communaute.html")
 NOINDEX = PRIVATE + ("article.html",)
-PUBLIC = ("index.html", "actualites.html", "guides.html", "cartes.html", "carte-leonida.html", "personnages.html", "apropos.html", "mentions-legales.html")
+PUBLIC = ("index.html", "actualites.html", "guides.html", "cartes.html", "carte-leonida.html", "personnages.html", "apropos.html", "mentions-legales.html", "contact.html")
 
 def esc(value):
     return html.escape(str(value or ""), quote=True)
