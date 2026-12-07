@@ -109,7 +109,7 @@
       const heading = document.createElement("h2");
       heading.textContent = "Mesure d’audience";
       const paragraph = document.createElement("p");
-      paragraph.textContent = "Avec votre accord, Google Analytics mesure la fréquentation et les pages consultées. Le compteur public utilise aussi un identifiant aléatoire de navigateur transmis à Supabase pour estimer les visiteurs uniques. Ces deux mesures restent désactivées avant votre choix, que vous pourrez modifier à tout moment.";
+      paragraph.textContent = "Avec votre accord, Google Analytics mesure la fréquentation et les pages consultées afin de nous aider à améliorer le site. Google Analytics reste désactivé tant que vous n’avez pas fait votre choix, que vous pourrez modifier à tout moment.";
       const policy = document.createElement("a");
       policy.href = "/pixel-francophone/mentions-legales.html#mesure-audience-google";
       policy.textContent = "En savoir plus sur les données utilisées";
