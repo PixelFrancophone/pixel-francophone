@@ -294,14 +294,9 @@ for rel in PUBLIC:
 for a in published:
     loc = BASE + "/articles/" + a["slug"] + "/"
     lastmod = f"<lastmod>{esc(a['updated'])}</lastmod>" if a.get("updated") else ""
-    images = ([a["image"]] if a.get("image") else []) + [m["src"] for m in (a.get("media") or []) if m.get("src")]
-    image_urls = [absolute_sitemap_image(src) for src in images]
-    image_xml = "".join(
-        f"<image:image><image:loc>{esc(src)}</image:loc></image:image>"
-        for src in image_urls if src
-    )
-    entries.append(f"<url><loc>{loc}</loc>{lastmod}{image_xml}</url>")
-sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(entries) + "\n</urlset>\n"
+    # Keep only canonical page URLs while isolating the sitemap parsing issue.
+    entries.append(f"<url><loc>{loc}</loc>{lastmod}</url>")
+sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(entries) + "\n</urlset>\n"
 (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
 text_urls = [
     BASE + ("/" if rel == "index.html" else "/" + rel)
