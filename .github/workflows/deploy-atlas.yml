@@ -98,7 +98,7 @@ jobs:
               page = root / name
               assert page.is_file(), f"Missing public page: {name}"
               source = page.read_text(encoding="utf-8")
-          canonicals = [line.split('href="', 1)[1].split('"', 1)[0] for line in source.splitlines() if '<link rel="canonical" href="' in line]
+              canonicals = [line.split('href="', 1)[1].split('"', 1)[0] for line in source.splitlines() if '<link rel="canonical" href="' in line]
               expected = base + ("/" if name == "index.html" else "/" + name)
               assert canonicals == [expected], f"Wrong canonical for {name}: {canonicals}, expected {expected}"
           image_ns = {"i": "http://www.google.com/schemas/sitemap-image/1.1"}
