@@ -119,9 +119,9 @@ jobs:
           for article in published:
               article_url = f'{base}/articles/{article["slug"]}/'
               entry = feed_entries.get(article_url)
-              assert entry is not None, f"Atom feed missing article: {article["slug"]}"
+              assert entry is not None, f"Atom feed missing article: {article['slug']}"
               expected_updated = (article.get("updated") or article.get("date")) + "T12:00:00Z"
-              assert entry.findtext("a:updated", namespaces=atom_ns) == expected_updated, f"Wrong Atom update date: {article["slug"]}"
+              assert entry.findtext("a:updated", namespaces=atom_ns) == expected_updated, f"Wrong Atom update date: {article['slug']}"
           for name in ("robots.txt", "feed.xml", "sitemap.xml"):
               assert (root / name).is_file(), f"Missing {name}"
           robots = (root / "robots.txt").read_text(encoding="utf-8")
