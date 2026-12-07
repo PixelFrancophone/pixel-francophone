@@ -4,6 +4,7 @@
   const SUPABASE_URL = "https://gucodzwgpwkpdjggmqlx.supabase.co";
   const SUPABASE_KEY = "sb_publishable_ghnFjAbQiBCD7WHjUJe72Q_xJ7mWRn0";
   const VISITOR_KEY = "pixel_francophone_unique_visitor_v1";
+  const CONSENT_KEY = "pixel_ga4_consent_v1";
   const OPTOUT_KEY = "pixel_francophone_counter_optout_v1";
 
   function uuid() {
@@ -86,7 +87,19 @@
     box.append(label, value, detail, toggle);
     document.body.appendChild(box);
 
+    function hasAudienceConsent() {
+      try { return localStorage.getItem(CONSENT_KEY) === "accepted"; } catch (_) { return false; }
+    }
+
     async function update() {
+      if (!hasAudienceConsent()) {
+        label.textContent = "Compteur en pause";
+        value.textContent = "—";
+        detail.textContent = "Le compteur est activé uniquement après accord de mesure d’audience.";
+        toggle.hidden = true;
+        return;
+      }
+      toggle.hidden = false;
       let optedOut = false;
       try { optedOut = localStorage.getItem(OPTOUT_KEY) === "1"; } catch (_) {}
       if (optedOut) {
@@ -117,6 +130,26 @@
         console.warn("PIXEL FRANCOPHONE — compteur visiteurs :", error);
       }
     }
+
+    window.addEventListener("pixel:analytics-consent", async event => {
+      const selected = event && event.detail && event.detail.choice;
+      if (selected === "accepted") {
+        toggle.hidden = false;
+        await update();
+      } else if (selected === "rejected") {
+        const id = localStorage.getItem(VISITOR_KEY);
+        if (id) {
+          try { await counterRequest("unregister", id); } catch (error) {
+            console.warn("PIXEL FRANCOPHONE — retrait du compteur :", error);
+          }
+        }
+        try { localStorage.removeItem(VISITOR_KEY); } catch (_) {}
+        label.textContent = "Compteur désactivé";
+        value.textContent = "—";
+        detail.textContent = "Aucun nouvel identifiant de comptage ne sera créé sans accord.";
+        toggle.hidden = true;
+      }
+    });
 
     toggle.addEventListener("click", async () => {
       toggle.disabled = true;
