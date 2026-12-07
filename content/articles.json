@@ -125,7 +125,25 @@
       "explorer-la-carte-gta-6",
       "utiliser-carte-interactive-gta-vi-leonida"
     ],
-    "updated": "2026-12-07"
+    "updated": "2026-12-07",
+    "faq": [
+      {
+        "question": "Que faut-il faire avant de commencer GTA VI ?",
+        "answer": "Vérifiez que l’installation et les mises à jour sont terminées, puis réglez les options de confort utiles : langue, sous-titres, son, luminosité et commandes."
+      },
+      {
+        "question": "Faut-il explorer toute la carte dès le début ?",
+        "answer": "Non. Choisissez un secteur et un objectif simple par session. Vous mémoriserez mieux les lieux et profiterez davantage de l’exploration."
+      },
+      {
+        "question": "Comment conserver ses lieux favoris dans l’Atlas PIXEL ?",
+        "answer": "Ouvrez la fiche d’un lieu dans Leonida Atlas et ajoutez-le à vos favoris. Vous pouvez aussi créer des collections, ajouter des notes et exporter vos données au format JSON."
+      },
+      {
+        "question": "Les réglages et options sont-ils identiques sur toutes les plateformes ?",
+        "answer": "Pas nécessairement. Les intitulés et les options disponibles peuvent varier selon la plateforme et les mises à jour. Fiez-vous aux menus affichés dans votre version du jeu."
+      }
+    ]
   },
   {
     "title": "Carte GTA 6 : méthode complète pour explorer Leonida et garder ses repères",
@@ -143,7 +161,25 @@
       "utiliser-carte-interactive-gta-vi-leonida",
       "sauvegarder-progression-carte-gta-vi"
     ],
-    "updated": "2026-12-07"
+    "updated": "2026-12-07",
+    "faq": [
+      {
+        "question": "Comment organiser une exploration de Leonida ?",
+        "answer": "Choisissez un secteur et un objectif précis, explorez les axes principaux puis quelques détours, et notez uniquement les lieux que vous souhaitez retrouver."
+      },
+      {
+        "question": "À quoi servent les couches de Leonida Atlas ?",
+        "answer": "Elles permettent de filtrer les familles de repères, comme les régions, les lieux communautaires, les entrées incertaines, les codes et vos marqueurs personnels."
+      },
+      {
+        "question": "Les positions de la carte sont-elles toutes officielles ?",
+        "answer": "Non. Certaines entrées proviennent de la communauté ou restent approximatives. Consultez les fiches et leurs références, et traitez les entrées incertaines comme des pistes à vérifier."
+      },
+      {
+        "question": "Comment sauvegarder ses collections et ses notes ?",
+        "answer": "Les données personnelles sont enregistrées localement dans le navigateur. Utilisez l’export JSON de l’Atlas pour conserver une copie ou transférer vos repères vers un autre appareil."
+      }
+    ]
   },
   {
     "title": "Comparer les véhicules dans GTA VI : notre méthode de test",
