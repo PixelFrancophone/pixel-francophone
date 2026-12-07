@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Méthode PIXEL pour comparer les véhicules de GTA VI</title><desc id="d">Illustration originale d'un tableau de comparaison des véhicules selon la vitesse, l'accélération, le freinage, la tenue de route et le comportement sur différents terrains.</desc>
+<defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#15101e"/><stop offset="1" stop-color="#3b1b54"/></linearGradient><linearGradient id="a"><stop stop-color="#ec00c8"/><stop offset=".55" stop-color="#922bff"/><stop offset="1" stop-color="#ff7135"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#b)"/><circle cx="1390" cy="80" r="300" fill="#922bff" opacity=".12"/>
+<text x="90" y="105" fill="#d9b8ff" font-family="Arial" font-size="25" font-weight="700" letter-spacing="7">PIXEL FRANCOPHONE · MÉTHODE DE TEST</text>
+<text x="90" y="205" fill="#fff" font-family="Arial" font-size="76" font-weight="800">COMPARER LES VÉHICULES</text>
+<text x="90" y="260" fill="#e7d9f2" font-family="Arial" font-size="29">Même parcours · mêmes conditions · critères clairement séparés</text>
+<g transform="translate(90 330)" font-family="Arial">
+<rect width="1420" height="430" rx="26" fill="#fff" opacity=".08" stroke="#fff" stroke-opacity=".2"/>
+<rect x="28" y="28" width="1364" height="68" rx="12" fill="url(#a)"/>
+<text x="65" y="72" fill="#fff" font-size="26" font-weight="700">CRITÈRE</text><text x="650" y="72" fill="#fff" font-size="26" font-weight="700">VÉHICULE A</text><text x="1050" y="72" fill="#fff" font-size="26" font-weight="700">VÉHICULE B</text>
+<g fill="#fff" font-size="27"><text x="65" y="155">Vitesse de pointe</text><text x="65" y="220">Accélération</text><text x="65" y="285">Freinage</text><text x="65" y="350">Tenue de route</text><text x="65" y="415">Terrain & maniabilité</text></g>
+<g stroke="#fff" stroke-opacity=".2" stroke-width="2"><path d="M28 178H1392M28 243H1392M28 308H1392M28 373H1392"/></g>
+<g fill="#e7d9f2" font-size="22"><text x="650" y="155">À mesurer</text><text x="1050" y="155">À mesurer</text><text x="650" y="220">À tester</text><text x="1050" y="220">À tester</text><text x="650" y="285">À tester</text><text x="1050" y="285">À tester</text><text x="650" y="350">À noter</text><text x="1050" y="350">À noter</text><text x="650" y="415">À observer</text><text x="1050" y="415">À observer</text></g>
+</g>
+<text x="90" y="830" fill="#cdbbd8" font-family="Arial" font-size="21">GRILLE DE COMPARAISON À RENSEIGNER EN JEU · AUCUNE STATISTIQUE NON VÉRIFIÉE</text>
+</svg>
