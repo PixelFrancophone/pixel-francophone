@@ -141,7 +141,8 @@ jobs:
           assert all(f'/articles/{a["slug"]}/' in home for a in published), "Homepage missing crawlable article links"
           for page in root.rglob("*.html"):
               source = page.read_text(encoding="utf-8")
-                            assert "data-pixel-analytics-consent" in source, f"Analytics consent controls missing from {page}"
+              assert "data-pixel-analytics-consent" in source, f"Analytics consent controls missing from {page}"
+              assert "data-pixel-visitor-counter" not in source, f"Legacy public counter tag remains in {page}"
           for name in ("compte.html", "profil.html", "abonnements.html", "abonnes.html", "fil-activite.html", "communaute.html", "article.html"):
               page = root / name
               if page.exists():
