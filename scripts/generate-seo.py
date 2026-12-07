@@ -169,15 +169,18 @@ def add_page_meta(path, content):
         "personnages.html": "https://www.rockstargames.com/VI/_next/static/media/mobile.07_8xvc_cedh..jpg?akim=1&imdensity=1&imwidth=1600",
     }.get(path, BASE + "/pixel-logo-final.png")
     additions = f'''
-<link rel="canonical" href="{page_url}">\n<link rel="icon" type="image/png" href="{BASE}/pixel-logo-final.png"><link rel="apple-touch-icon" href="{BASE}/pixel-logo-final.png">
+<link rel="icon" type="image/png" href="{BASE}/pixel-logo-final.png"><link rel="apple-touch-icon" href="{BASE}/pixel-logo-final.png">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="alternate" type="application/atom+xml" title="PIXEL FRANCOPHONE — Actualités" href="{BASE}/feed.xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="PIXEL FRANCOPHONE"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="{esc(t)}"><meta property="og:description" content="{esc(d)}"><meta property="og:url" content="{page_url}"><meta property="og:image" content="{image}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(t)}"><meta name="twitter:description" content="{esc(d)}"><meta name="twitter:image" content="{image}">
 '''
     marker = re.search(r'<meta\s+name=["\']description["\'][^>]*>', content, re.I)
-    if marker and not re.search(r'<link\s+rel=["\']canonical["\']', content, re.I):
+    if marker:
         content = content[:marker.end()] + additions + content[marker.end():]
+    # Enforce one page-specific canonical URL, replacing any stale or incorrect tag.
+    content = re.sub(r'<link\\b(?=[^>]*\\brel=["\']canonical["\'])[^>]*>', "", content, flags=re.I)
+    content = content.replace("</head>", f'<link rel="canonical" href="{page_url}">\\n</head>', 1)
     if 'application/ld+json' not in content:
         page_schema = {"@type": "WebPage", "name": t, "description": d, "url": page_url, "inLanguage": "fr-FR", "primaryImageOfPage": {"@type": "ImageObject", "url": image}}
         graph = [page_schema]
