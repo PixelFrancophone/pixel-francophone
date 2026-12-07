@@ -285,9 +285,9 @@ text_urls = [
     for rel in PUBLIC if (ROOT / rel).exists()
 ]
 text_urls.extend(BASE + "/articles/" + a["slug"] + "/" for a in published)
-(ROOT / "sitemap.txt").write_text("\\n".join(text_urls) + "\\n", encoding="utf-8")
+(ROOT / "sitemap.txt").write_text("\n".join(text_urls) + "\n", encoding="utf-8")
 (ROOT / "robots.txt").write_text(
-    f"User-agent: *\\nAllow: /\\nSitemap: {BASE}/sitemap.xml\\nSitemap: {BASE}/sitemap.txt\\n",
+    f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/sitemap.txt\n",
     encoding="utf-8"
 )
 
