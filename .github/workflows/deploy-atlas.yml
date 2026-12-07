@@ -75,6 +75,9 @@ jobs:
       - name: Generate SEO pages, metadata and sitemap
         run: python3 scripts/generate-seo.py
 
+      - name: Validate structured SEO data
+        run: python3 scripts/validate-seo.py
+
       - name: Inject anonymous unique visitor counter
         run: python3 scripts/inject-visitor-counter.py
 
