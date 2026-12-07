@@ -31,7 +31,16 @@
   function saveConsent(value) {
     choice = value;
     try { localStorage.setItem(CONSENT_KEY, value); } catch (_) {}
-    if (value === "accepted") loadAnalytics();
+    if (value === "accepted") {
+      loadAnalytics();
+    } else if (window.__pixelGa4Loaded && typeof window.gtag === "function") {
+      window.gtag("consent", "update", {
+        analytics_storage: "denied",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied"
+      });
+    }
     render();
   }
 
