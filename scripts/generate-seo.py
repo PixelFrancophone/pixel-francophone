@@ -73,7 +73,16 @@ def article_html(a, all_articles):
     gallery = ""
     if gallery_items:
         gallery = '<section aria-labelledby="gallery-title"><h2 id="gallery-title">Captures du jeu</h2><div class="gallery">' + "".join(gallery_items) + '</div><p class="source">Images : Rockstar Games, <a href="https://www.rockstargames.com/VI/media/screenshots" rel="noopener">galerie officielle</a>.</p></section>'
-    source = f'<p class="source">Source : <a href="{esc(a["sourceUrl"])}" rel="noopener">{esc(a.get("sourceLabel") or a["sourceUrl"])}</a></p>' if a.get("sourceUrl") else ""
+    source_items = []
+    if a.get("sourceUrl"):
+        source_items.append((a["sourceUrl"], a.get("sourceLabel") or a["sourceUrl"]))
+    for item in a.get("sourceLinks") or []:
+        if item.get("url") and item.get("label") and item["url"] not in [url for url, _ in source_items]:
+            source_items.append((item["url"], item["label"]))
+    source = '<p class="source">Sources officielles : ' + ' · '.join(
+        f'<a href="{esc(url)}" rel="noopener">{esc(label)}</a>'
+        for url, label in source_items
+    ) + '</p>' if source_items else ""
     # Build useful contextual links instead of showing the same unrelated articles everywhere.
     def terms(item):
         raw = " ".join(str(item.get(k) or "") for k in ("title", "excerpt", "category", "universe", "type"))
