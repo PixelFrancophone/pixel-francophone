@@ -11,8 +11,8 @@
     "published": true,
     "date": "2026-12-07",
     "updated": "2026-12-07",
-    "sourceUrl": "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions",
-    "sourceLabel": "Rockstar Support — Plateformes, éditions et versions de GTA VI",
+    "sourceUrl": "https://www.rockstargames.com/fr/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available",
+    "sourceLabel": "Rockstar Games — GTA VI est maintenant disponible",
     "relatedArticles": [
       "gta-vi-disponible-leonida-ouvre-ses-portes",
       "bien-commencer-gta-6",
@@ -39,6 +39,12 @@
       {
         "question": "GTA VI fonctionne-t-il sur Xbox One ?",
         "answer": "Rockstar indique une disponibilité via Xbox Cloud Gaming sur Xbox One. Il s’agit du jeu en streaming, pas d’une version native Xbox One."
+      }
+    ],
+    "sourceLinks": [
+      {
+        "url": "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions",
+        "label": "Rockstar Support — Plateformes, éditions et versions"
       }
     ]
   },
