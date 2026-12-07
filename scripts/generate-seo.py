@@ -66,21 +66,33 @@ def article_html(a, all_articles):
         stop = {"dans", "pour", "avec", "plus", "votre", "vous", "comment", "guide", "actualite", "actualité", "jeux", "video", "vidéo", "pixel", "francophone", "gta", "gta6", "gtaiv"}
         return set(words) - stop
     current_terms = terms(a)
-    related_candidates = []
-    for candidate in all_articles:
-        if candidate.get("slug") == slug or candidate.get("published") is not True:
-            continue
-        shared = len(current_terms & terms(candidate))
-        score = shared * 2
-        if candidate.get("category") and candidate.get("category") == a.get("category"):
-            score += 4
-        if candidate.get("universe") and candidate.get("universe") == a.get("universe"):
-            score += 2
-        if candidate.get("type") == a.get("type"):
-            score += 1
-        related_candidates.append((score, candidate.get("date") or "", candidate))
-    related_candidates.sort(key=lambda row: (row[0], row[1]), reverse=True)
-    related = [row[2] for row in related_candidates[:3]]
+    published_by_slug = {
+        item.get("slug"): item for item in all_articles
+        if item.get("slug") and item.get("published") is True
+    }
+    curated_slugs = a.get("relatedArticles") or []
+    related = [
+        published_by_slug[related_slug]
+        for related_slug in curated_slugs
+        if related_slug != slug and related_slug in published_by_slug
+    ][:3]
+    if not related:
+        related_candidates = []
+        for candidate in all_articles:
+            if candidate.get("slug") == slug or candidate.get("published") is not True:
+                continue
+            shared = len(current_terms & terms(candidate))
+            score = shared * 2
+            if candidate.get("category") and candidate.get("category") == a.get("category"):
+                score += 4
+            if candidate.get("universe") and candidate.get("universe") == a.get("universe"):
+                score += 2
+            if candidate.get("type") == a.get("type"):
+                score += 1
+            if score >= 5:
+                related_candidates.append((score, candidate.get("date") or "", candidate))
+        related_candidates.sort(key=lambda row: (row[0], row[1]), reverse=True)
+        related = [row[2] for row in related_candidates[:3]]
     related_html = '<aside class="related"><h2>À lire aussi</h2><ul>' + "".join(f'<li><a href="{BASE}/articles/{esc(x["slug"])}/">{esc(x.get("title"))}</a></li>' for x in related) + '</ul></aside>' if related else ""
     schema = {
         "@context": "https://schema.org", "@type": "NewsArticle" if a.get("type") == "news" else "Article",
