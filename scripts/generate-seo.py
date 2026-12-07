@@ -280,7 +280,16 @@ for a in published:
     entries.append(f"<url><loc>{loc}</loc>{lastmod}{image_xml}</url>")
 sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(entries) + "\n</urlset>\n"
 (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
-(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+text_urls = [
+    BASE + ("/" if rel == "index.html" else "/" + rel)
+    for rel in PUBLIC if (ROOT / rel).exists()
+]
+text_urls.extend(BASE + "/articles/" + a["slug"] + "/" for a in published)
+(ROOT / "sitemap.txt").write_text("\\n".join(text_urls) + "\\n", encoding="utf-8")
+(ROOT / "robots.txt").write_text(
+    f"User-agent: *\\nAllow: /\\nSitemap: {BASE}/sitemap.xml\\nSitemap: {BASE}/sitemap.txt\\n",
+    encoding="utf-8"
+)
 
 feed_entries = []
 for a in sorted(published, key=lambda x: x.get("date") or "", reverse=True):
