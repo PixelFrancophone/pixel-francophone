@@ -34,4 +34,4 @@ for page in ROOT.rglob("*.html"):
         page.write_text(content, encoding="utf-8")
         updated += 1
 
-print(f"Privacy controls verified; removed legacy public counter tags and updated {updated} HTML pages.")
+print(f"Privacy controls verified; legacy public counter tags removed and {updated} HTML pages updated.")
