@@ -92,6 +92,15 @@ jobs:
           ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
           urls = sitemap.findall("s:url", ns)
           assert len(urls) >= 14, f"Expected at least 14 sitemap URLs, got {len(urls)}"
+          import re
+          base = "https://pixelfrancophone.github.io/pixel-francophone"
+          for name in ("index.html", "actualites.html", "guides.html", "cartes.html", "carte-leonida.html", "personnages.html", "apropos.html", "mentions-legales.html"):
+              page = root / name
+              assert page.is_file(), f"Missing public page: {name}"
+              source = page.read_text(encoding="utf-8")
+              canonicals = re.findall(r\'<link rel="canonical" href="([^"]+)"\', source, re.I)
+              expected = base + ("/" if name == "index.html" else "/" + name)
+              assert canonicals == [expected], f"Wrong canonical for {name}: {canonicals}, expected {expected}"
           image_ns = {"i": "http://www.google.com/schemas/sitemap-image/1.1"}
           for image_loc in sitemap.findall(".//i:loc", image_ns):
               assert image_loc.text and image_loc.text.startswith(("https://", "http://")), f"Sitemap image URL must be absolute: {image_loc.text}"
