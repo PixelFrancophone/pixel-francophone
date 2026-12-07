@@ -1027,26 +1027,62 @@ function pxChatRender(rows){
  pxChatMessages.scrollTop=pxChatMessages.scrollHeight;
 }
 async function pxChatLoad(){
- const {data,error}=await supabaseClient.from('chat_messages').select('id,user_id,pseudo,message,created_at').order('created_at',{ascending:false}).limit(50);
- if(error){pxChatState.textContent='Chat pas encore configuré. Active la table chat_messages dans Supabase avec le script fourni.';return;}
- pxChatRender((data||[]).reverse());
+ try{
+  const {data,error}=await supabaseClient.from('chat_messages').select('id,user_id,pseudo,message,created_at').order('created_at',{ascending:false}).limit(50);
+  if(error){pxChatState.textContent='Impossible de charger les messages. Vérifie ta connexion puis actualise la page.';console.error('PIXEL CHAT load:',error);return false;}
+  pxChatRender((data||[]).reverse());
+  return true;
+ }catch(error){
+  pxChatState.textContent='Le chat ne répond pas pour le moment. Réessaie dans quelques instants.';
+  console.error('PIXEL CHAT load exception:',error);
+  return false;
+ }
 }
-async function pxChatInit(){
- const {data:{user}}=await supabaseClient.auth.getUser();
- pxChatUser=user;
- if(!user){pxChatState.textContent='Connecte-toi à ton compte PixelFrancophone pour lire et envoyer des messages.';pxChatForm.style.display='none';return;}
- pxChatState.textContent='Connecté en tant que '+(user.user_metadata?.display_name||user.email?.split('@')[0]||'membre')+'. Respecte les autres membres !';
+let pxChatInitId=0;
+function pxChatAppend(row){
+ if(!row||pxChatMessages.querySelector('[data-message-id="'+row.id+'"]'))return;
+ const item=document.createElement('article');
+ item.className='px-chat-message'+(pxChatUser&&row.user_id===pxChatUser.id?' mine':'');
+ item.dataset.messageId=row.id;
+ const name=document.createElement('b');name.textContent=row.pseudo;
+ const body=document.createElement('p');body.textContent=row.message;
+ const time=document.createElement('time');time.textContent=new Date(row.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+ item.append(name,body,time);pxChatMessages.appendChild(item);
+ pxChatMessages.scrollTop=pxChatMessages.scrollHeight;
+}
+async function pxChatInit(user){
+ const initId=++pxChatInitId;
+ if(pxChatChannel){
+  const previousChannel=pxChatChannel;
+  pxChatChannel=null;
+  await supabaseClient.removeChannel(previousChannel);
+ }
+ if(initId!==pxChatInitId)return;
+ pxChatUser=user||null;
+ pxChatMessages.replaceChildren();
+ if(!pxChatUser){
+  pxChatState.replaceChildren(document.createTextNode('Connecte-toi à ton compte PixelFrancophone pour rejoindre la discussion. '));
+  const loginLink=document.createElement('a');loginLink.href='compte.html';loginLink.textContent='Se connecter';
+  pxChatState.append(loginLink);
+  pxChatForm.style.display='none';
+  return;
+ }
+ const pseudo=pxChatUser.user_metadata?.display_name||pxChatUser.email?.split('@')[0]||'membre';
+ pxChatState.textContent='Connecté en tant que '+pseudo+'. Chargement du chat…';
  pxChatForm.style.display='flex';
  await pxChatLoad();
- if(pxChatChannel) await supabaseClient.removeChannel(pxChatChannel);
+ if(initId!==pxChatInitId)return;
  pxChatChannel=supabaseClient.channel('pixel-chat-live').on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages'},payload=>{
-  const row=payload.new;
-  const item=document.createElement('article');item.className='px-chat-message'+(row.user_id===pxChatUser.id?' mine':'');
-  const name=document.createElement('b');name.textContent=row.pseudo;
-  const body=document.createElement('p');body.textContent=row.message;
-  const time=document.createElement('time');time.textContent=new Date(row.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-  item.append(name,body,time);pxChatMessages.appendChild(item);pxChatMessages.scrollTop=pxChatMessages.scrollHeight;
- }).subscribe();
+  pxChatAppend(payload.new);
+ }).subscribe((status,error)=>{
+  if(initId!==pxChatInitId)return;
+  if(status==='SUBSCRIBED'){
+   pxChatState.textContent='Connecté en tant que '+pseudo+'. La discussion est en direct.';
+  }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){
+   pxChatState.textContent='Le direct est momentanément indisponible. Tu peux actualiser la page pour réessayer.';
+   console.error('PIXEL CHAT Realtime:',status,error);
+  }
+ });
 }
 pxChatForm.addEventListener('submit',async event=>{
  event.preventDefault();
@@ -1054,30 +1090,42 @@ pxChatForm.addEventListener('submit',async event=>{
  if(!message||!pxChatUser)return;
  pxChatSend.disabled=true;
  const pseudo=String(pxChatUser.user_metadata?.display_name||pxChatUser.email?.split('@')[0]||'Membre').slice(0,30);
- const {error}=await supabaseClient.from('chat_messages').insert({user_id:pxChatUser.id,pseudo,message});
- pxChatSend.disabled=false;
- if(error){pxChatState.textContent='Envoi impossible. Vérifie la configuration du chat dans Supabase.';return;}
- pxChatInput.value='';pxChatInput.focus();
+ try{
+  const {data,error}=await supabaseClient.from('chat_messages').insert({user_id:pxChatUser.id,pseudo,message}).select('id,user_id,pseudo,message,created_at').single();
+  if(error){pxChatState.textContent='Envoi impossible. Vérifie que tu es toujours connecté, puis réessaie.';console.error('PIXEL CHAT send:',error);return;}
+  pxChatInput.value='';
+  pxChatAppend(data);
+  pxChatInput.focus();
+ }catch(error){
+  pxChatState.textContent='Le message n’a pas pu être envoyé. Réessaie dans quelques instants.';
+  console.error('PIXEL CHAT send exception:',error);
+ }finally{
+  pxChatSend.disabled=false;
+ }
 });
-pxChatInit();
-supabaseClient.auth.onAuthStateChange(()=>pxChatInit());
+supabaseClient.auth.getSession().then(({data:{session},error})=>{
+ if(error){pxChatState.textContent='Impossible de vérifier ta connexion. Actualise la page.';console.error('PIXEL CHAT session:',error);return;}
+ void pxChatInit(session?.user||null);
+});
+supabaseClient.auth.onAuthStateChange((_event,session)=>{
+ // Évite d'appeler Auth ou la Data API pendant le callback interne de Supabase Auth.
+ setTimeout(()=>{void pxChatInit(session?.user||null);},0);
+});
 
 const accountButton = document.getElementById('accountButton');
 
-async function updateAccountButton() {
-  const { data: { user } } = await supabaseClient.auth.getUser();
-
-  if (user) {
-    accountButton.textContent = 'Mon espace membre';
-  } else {
-    accountButton.textContent = 'Se connecter / Créer un compte';
-  }
+function updateAccountButton(user) {
+  accountButton.textContent = user
+    ? 'Mon espace membre'
+    : 'Se connecter / Créer un compte';
 }
 
-updateAccountButton();
+supabaseClient.auth.getSession().then(({data:{session}})=>{
+  updateAccountButton(session?.user||null);
+});
 
-supabaseClient.auth.onAuthStateChange(() => {
-  updateAccountButton();
+supabaseClient.auth.onAuthStateChange((_event,session)=>{
+  setTimeout(()=>updateAccountButton(session?.user||null),0);
 });
 const menuBtn = document.getElementById('menuBtn');
 const nav = document.getElementById('navLinks');
