@@ -20,7 +20,7 @@ COUNTER_MARKUP = """
   <span class="px-public-visit-counter-item">Au total : <strong data-pixel-visit-total>—</strong> visites</span>
 </div>
 <style>
-.px-public-visit-counter{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:16px;padding-top:13px;border-top:1px solid #eee8f4;color:#746b7b;font-size:12px;line-height:1.6}
+.px-public-visit-counter{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:16px;margin-bottom:76px;padding-top:13px;border-top:1px solid #eee8f4;color:#746b7b;font-size:12px;line-height:1.6}
 .px-public-visit-counter-title{font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#62566d}
 .px-public-visit-counter strong{color:#7020c4;font-variant-numeric:tabular-nums}
 @media(max-width:520px){.px-public-visit-counter{gap:5px 12px}.px-public-visit-counter-title{flex-basis:100%}}
