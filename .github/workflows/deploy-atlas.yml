@@ -36,6 +36,31 @@ jobs:
           ref: main
           path: atlas-source
 
+      - name: Normalize Atlas public route canonicals
+        working-directory: atlas-source
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          replacements = {
+              "src/app/seo.ts": (
+                  'const path = project ? `${prefix}/${relative}` : `${prefix}/`;',
+                  'const path = project ? `${prefix}/${relative}/` : `${prefix}/`;',
+              ),
+              "src/features/explorer/public-path.ts": (
+                  'return publicPath(encodeURIComponent(page));',
+                  'return publicPath(page ? `${encodeURIComponent(page)}/` : "");',
+              ),
+              "src/app/App.tsx": (
+                  ': `${import.meta.env.BASE_URL}about`;',
+                  ': `${import.meta.env.BASE_URL}about/`;',
+              ),
+          }
+          for name, (old, new) in replacements.items():
+              path = Path(name)
+              source = path.read_text(encoding="utf-8")
+              assert old in source, f"Expected SEO route source not found in {name}"
+              path.write_text(source.replace(old, new, 1), encoding="utf-8")
+          PY
       - name: Set up pnpm
         uses: pnpm/action-setup@v5
         with:
