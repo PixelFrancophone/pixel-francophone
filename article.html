@@ -523,11 +523,12 @@ html{scroll-padding-top:112px}
 .content-list li{padding-left:5px;margin:9px 0}
 .content strong{color:#21172e}
 .article-faq{margin:44px 0 30px;padding:24px;border:1px solid #e9e1f1;border-radius:18px;background:#fff}
+.article-related{margin:42px 0 30px}.article-related h2{margin:0 0 15px;font:700 30px/1.1 'Teko',sans-serif}.article-related-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.article-related-link{display:flex;flex-direction:column;gap:8px;min-width:0;padding:16px;border:1px solid #e9e1f1;border-radius:13px;background:#fcfaff;text-decoration:none;color:var(--ink);transition:transform .2s ease,border-color .2s ease}.article-related-link:hover{transform:translateY(-2px);border-color:#b98be8}.article-related-link span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#78658e}.article-related-link strong{font-size:15px;line-height:1.4}.article-related-link em{margin-top:auto;color:#7020c4;font-size:13px;font-style:normal;font-weight:700}.article-sources ul{margin:8px 0 0;padding-left:19px}.article-sources li{margin:6px 0}.article-sources a{display:inline;}
 .article-faq h2{margin:0 0 15px;font:700 30px/1.1 'Teko',sans-serif}
 .article-faq details{border-top:1px solid #eeeaf2;padding:14px 0}
 .article-faq summary{cursor:pointer;font-weight:750;color:#292333;line-height:1.5}
 .article-faq details p{margin:10px 0 0;color:#5c5664;line-height:1.75}
-@media(max-width:620px){.article-toc{padding:18px}.article-toc ol{columns:1}.content-list{padding:15px 16px 15px 35px}.article-faq{padding:18px}.article-faq h2{font-size:27px}}
+@media(max-width:620px){.article-toc{padding:18px}.article-toc ol{columns:1}.content-list{padding:15px 16px 15px 35px}.article-faq{padding:18px}.article-faq h2{font-size:27px}.article-related-grid{grid-template-columns:1fr}.article-related h2{font-size:27px}}
 
 </style>
 
@@ -651,7 +652,12 @@ for(let i=0;i<blocks.length;i++){
 const paras=rendered.join('');
 const tocHeadings = [...String(a.content||'').matchAll(/^## (.+)$/gm)].map(match=>match[1]);
 const tocHtml = tocHeadings.length ? '<nav class="article-toc" aria-label="Sommaire de l’article"><strong>DANS CE GUIDE</strong><ol>'+tocHeadings.map(label=>{const id='section-'+label.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return '<li><a href="#'+id+'">'+esc(label)+'</a></li>';}).join('')+'</ol></nav>' : '';
-const faqHtml = Array.isArray(a.faq) && a.faq.length ? '<section class="article-faq"><h2>FAQ — QUESTIONS SUR LA LISTE DE RANDY</h2>'+a.faq.map(item=>'<details><summary>'+esc(item.question)+'</summary><p>'+esc(item.answer)+'</p></details>').join('')+'</section>' : '';
+const faqHtml = Array.isArray(a.faq) && a.faq.length ? '<section class="article-faq"><h2>QUESTIONS FRÉQUENTES</h2>'+a.faq.map(item=>'<details><summary>'+esc(item.question)+'</summary><p>'+esc(item.answer)+'</p></details>').join('')+'</section>' : '';
+const relatedItems = Array.isArray(a.relatedSlugs) ? a.relatedSlugs.map(slug=>items.find(item=>item.slug===slug && item.published===true)).filter(Boolean) : [];
+const relatedHtml = relatedItems.length ? '<section class="article-related"><h2>À LIRE AUSSI</h2><div class="article-related-grid">'+relatedItems.map(item=>'<a class="article-related-link" href="article.html?slug='+encodeURIComponent(item.slug)+'"><span>'+esc(item.category||'PIXEL FRANCOPHONE')+'</span><strong>'+esc(item.title)+'</strong><em>Lire le guide →</em></a>').join('')+'</div></section>' : '';
+const sourceItems = Array.isArray(a.sourceLinks) ? a.sourceLinks.slice() : [];
+if (a.sourceUrl && !sourceItems.some(item=>item.url===a.sourceUrl)) sourceItems.unshift({url:a.sourceUrl,label:a.sourceLabel||'Consulter la source principale'});
+const sourcesHtml = sourceItems.length ? '<aside class="article-sources" aria-label="Sources de l’article"><strong>Sources &amp; références</strong><ul>'+sourceItems.map(item=>'<li><a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">'+esc(item.label||item.url)+'</a></li>').join('')+'</ul></aside>' : '';
 // PIXEL — Navigation entre les articles
 const publishedArticles = items.filter(item => item.published === true);
 
@@ -692,7 +698,7 @@ const articleNavigation =
 tocHtml+
 '<div class="content">'+paras+'</div>'+faqHtml+
     (Array.isArray(a.media) && a.media.length ? '<section class="article-gallery" aria-label="Captures officielles du jeu"><h2>EN IMAGES — CAPTURES DU JEU</h2><div class="article-gallery-grid">'+a.media.map((m,i)=>'<figure><a href="'+esc(m.src)+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="'+esc(m.src)+'" alt="'+esc(m.alt||a.title)+'"></a><figcaption>'+esc(m.caption||'Capture officielle Rockstar Games.')+'</figcaption></figure>').join('')+'</div><p class="media-credit">Captures du jeu : Rockstar Games, publiées dans le guide de <a href="https://www.radiotimes.com/technology/gaming/gta-6-randys-wishlist-cars/" target="_blank" rel="noopener noreferrer">Radio Times</a>.</p></section>' : '')+
-    (a.sourceUrl ? '<aside class="article-sources" aria-label="Sources de l’article"><strong>Sources &amp; références</strong><a href="'+esc(a.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(a.sourceLabel || 'Consulter la source')+' ↗</a></aside>' : '')+
+    sourcesHtml+relatedHtml+
 '<div class="article-share">'+
   '<strong>PARTAGER CET ARTICLE</strong>'+
   '<button id="share-whatsapp">WhatsApp</button>'+
