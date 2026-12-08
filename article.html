@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Guide de la liste de Randy dans GTA 6 : déblocage, voitures recherchées, emplacements à Leonida et conseils de livraison.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="PIXEL FRANCOPHONE">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root {
   --ink: #111116;
@@ -502,6 +507,28 @@ html{scroll-padding-top:112px}
 @media(max-width:720px){header{padding:0 14px}.article-header-inner{display:block;padding:9px 0 7px}.article-header-inner .brand img{width:158px;max-height:38px}.article-site-nav{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;gap:3px;padding:5px 0 2px;overscroll-behavior-x:contain}.article-site-nav::-webkit-scrollbar{display:none}.article-site-nav a{min-height:35px;padding:0 10px;font-size:12px}html{scroll-padding-top:112px}}
 @media(prefers-reduced-motion:reduce){.article-site-nav a{transition:none}}
 
+
+/* PIXEL — Présentation éditoriale et SEO de l'article Randy */
+.article-visual{margin:28px 0 0;aspect-ratio:16/9;object-position:center 34%;background:#15121a}
+.article-hero-credit{margin:8px 2px 0;color:#77717f;font-size:12px;line-height:1.5}
+.article-hero-credit a{color:#7020c4;text-decoration:underline;text-underline-offset:3px}
+.article-toc{margin:30px 0 36px;padding:22px 24px;border:1px solid #e9e1f1;border-radius:16px;background:linear-gradient(145deg,#fcfaff,#f7f1ff)}
+.article-toc strong{display:block;margin-bottom:12px;font:700 23px/1.1 'Teko',sans-serif;letter-spacing:.04em}
+.article-toc ol{margin:0;padding-left:22px;columns:2;column-gap:28px}
+.article-toc li{break-inside:avoid;margin:7px 0;color:#5d5368;font-size:14px;line-height:1.5}
+.article-toc a{color:#6820b7;text-decoration:none;font-weight:650}
+.article-toc a:hover{text-decoration:underline;text-underline-offset:3px}
+.content-heading{scroll-margin-top:125px}
+.content-list{padding:18px 22px 18px 42px;margin:12px 0 28px;border:1px solid #eee8f5;border-radius:14px;background:#fcfbfe}
+.content-list li{padding-left:5px;margin:9px 0}
+.content strong{color:#21172e}
+.article-faq{margin:44px 0 30px;padding:24px;border:1px solid #e9e1f1;border-radius:18px;background:#fff}
+.article-faq h2{margin:0 0 15px;font:700 30px/1.1 'Teko',sans-serif}
+.article-faq details{border-top:1px solid #eeeaf2;padding:14px 0}
+.article-faq summary{cursor:pointer;font-weight:750;color:#292333;line-height:1.5}
+.article-faq details p{margin:10px 0 0;color:#5c5664;line-height:1.75}
+@media(max-width:620px){.article-toc{padding:18px}.article-toc ol{columns:1}.content-list{padding:15px 16px 15px 35px}.article-faq{padding:18px}.article-faq h2{font-size:27px}}
+
 </style>
 
 </head>
@@ -537,11 +564,14 @@ fetch('content/articles.json')
   setMeta('og:title', a.title, 'property');
   setMeta('og:description', a.excerpt || a.title, 'property');
   setMeta('og:url', canonical, 'property');
-  setMeta('og:image', a.image || '', 'property');
+  const absoluteImage = a.image ? new URL(a.image, location.href).href : '';
+  setMeta('og:image', absoluteImage, 'property');
+  setMeta('og:image:alt', a.imageAlt || a.title, 'property');
   setMeta('twitter:card', 'summary_large_image');
   setMeta('twitter:title', a.title);
   setMeta('twitter:description', a.excerpt || a.title);
-  setMeta('twitter:image', a.image || '');
+  setMeta('twitter:image', absoluteImage);
+  setMeta('twitter:image:alt', a.imageAlt || a.title);
   const structured = document.createElement('script');
   structured.type = 'application/ld+json';
   structured.textContent = JSON.stringify({
@@ -549,7 +579,9 @@ fetch('content/articles.json')
     '@type': a.type === 'news' ? 'NewsArticle' : 'Article',
     headline: a.title,
     description: a.excerpt,
-    image: a.image ? [a.image] : [],
+    image: absoluteImage ? [absoluteImage] : [],
+    keywords: ['GTA 6','liste de Randy','voitures GTA 6','emplacements GTA 6','Randy’s Wish List','Leonida'],
+    articleSection: a.category,
     datePublished: a.date,
     dateModified: a.updated || a.date,
     inLanguage: 'fr-FR',
@@ -558,6 +590,16 @@ fetch('content/articles.json')
     publisher: {'@type':'Organization',name:'PIXEL FRANCOPHONE'}
   });
   document.head.appendChild(structured);
+  if (Array.isArray(a.faq) && a.faq.length) {
+    const faqStructured = document.createElement('script');
+    faqStructured.type = 'application/ld+json';
+    faqStructured.textContent = JSON.stringify({
+      '@context':'https://schema.org',
+      '@type':'FAQPage',
+      mainEntity:a.faq.map(item=>({'@type':'Question',name:item.question,acceptedAnswer:{'@type':'Answer',text:item.answer}}))
+    });
+    document.head.appendChild(faqStructured);
+  }
 
 const blocks=String(a.content||'')
   .split(/\n\s*\n/)
@@ -570,7 +612,9 @@ const rendered=[];
 for(let i=0;i<blocks.length;i++){
   const raw=blocks[i].trim();
   if(raw.startsWith('## ')){
-    rendered.push('<h2 class="content-heading">'+inlineFormat(raw.slice(3))+'</h2>');
+    const headingText = raw.slice(3);
+    const headingId = 'section-' + headingText.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    rendered.push('<h2 id="'+headingId+'" class="content-heading">'+inlineFormat(headingText)+'</h2>');
     continue;
   }
   if(raw.toLowerCase()==='le conseil pixel'){
@@ -605,6 +649,9 @@ for(let i=0;i<blocks.length;i++){
   }
 }
 const paras=rendered.join('');
+const tocHeadings = [...String(a.content||'').matchAll(/^## (.+)$/gm)].map(match=>match[1]);
+const tocHtml = tocHeadings.length ? '<nav class="article-toc" aria-label="Sommaire de l’article"><strong>DANS CE GUIDE</strong><ol>'+tocHeadings.map(label=>{const id='section-'+label.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return '<li><a href="#'+id+'">'+esc(label)+'</a></li>';}).join('')+'</ol></nav>' : '';
+const faqHtml = Array.isArray(a.faq) && a.faq.length ? '<section class="article-faq"><h2>FAQ — QUESTIONS SUR LA LISTE DE RANDY</h2>'+a.faq.map(item=>'<details><summary>'+esc(item.question)+'</summary><p>'+esc(item.answer)+'</p></details>').join('')+'</section>' : '';
 // PIXEL — Navigation entre les articles
 const publishedArticles = items.filter(item => item.published === true);
 
@@ -640,9 +687,11 @@ const articleNavigation =
     new Date(a.date+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})+
     '</p>'+
     '<p class="lead">'+esc(a.excerpt)+'</p>'+
-    `<img class="article-visual" loading="eager" decoding="async" referrerpolicy="no-referrer" src="${esc(a.image)}" alt="${esc(a.imageAlt || a.title)}">`+
-'<div class="content">'+paras+'</div>'+
-    (Array.isArray(a.media) && a.media.length ? '<section class="article-gallery" aria-label="Captures officielles du jeu"><h2>EN IMAGES — CAPTURES DU JEU</h2><div class="article-gallery-grid">'+a.media.map((m,i)=>'<figure><a href="'+esc(m.src)+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="'+esc(m.src)+'" alt="'+esc(m.alt||a.title)+'"></a><figcaption>'+esc(m.caption||'Capture officielle Rockstar Games.')+'</figcaption></figure>').join('')+'</div><p class="media-credit">Images : Rockstar Games. Captures issues de la <a href="https://www.rockstargames.com/VI/media/screenshots" target="_blank" rel="noopener noreferrer">galerie officielle de captures</a>.</p></section>' : '')+
+    `<img class="article-visual" fetchpriority="high" loading="eager" decoding="async" referrerpolicy="no-referrer" src="${esc(a.image)}" alt="${esc(a.imageAlt || a.title)}">`+
+'<p class="article-hero-credit">Photo de Randy — <a href="https://www.gtavidb.net/database/characters/randy" target="_blank" rel="noopener noreferrer">source : GTA VI Database / Utopia VI Intel</a>.</p>'+
+tocHtml+
+'<div class="content">'+paras+'</div>'+faqHtml+
+    (Array.isArray(a.media) && a.media.length ? '<section class="article-gallery" aria-label="Captures officielles du jeu"><h2>EN IMAGES — CAPTURES DU JEU</h2><div class="article-gallery-grid">'+a.media.map((m,i)=>'<figure><a href="'+esc(m.src)+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="'+esc(m.src)+'" alt="'+esc(m.alt||a.title)+'"></a><figcaption>'+esc(m.caption||'Capture officielle Rockstar Games.')+'</figcaption></figure>').join('')+'</div><p class="media-credit">Captures du jeu : Rockstar Games, publiées dans le guide de <a href="https://www.radiotimes.com/technology/gaming/gta-6-randys-wishlist-cars/" target="_blank" rel="noopener noreferrer">Radio Times</a>.</p></section>' : '')+
     (a.sourceUrl ? '<aside class="article-sources" aria-label="Sources de l’article"><strong>Sources &amp; références</strong><a href="'+esc(a.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(a.sourceLabel || 'Consulter la source')+' ↗</a></aside>' : '')+
 '<div class="article-share">'+
   '<strong>PARTAGER CET ARTICLE</strong>'+
