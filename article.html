@@ -715,7 +715,7 @@ const tocHeadings = [...String(a.content||'').matchAll(/^## (.+)$/gm)].map(match
 const tocHtml = tocHeadings.length ? '<nav class="article-toc" aria-label="Sommaire de l’article"><strong>DANS CE GUIDE</strong><ol>'+tocHeadings.map(label=>{const id='section-'+label.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return '<li><a href="#'+id+'">'+esc(label)+'</a></li>';}).join('')+'</ol></nav>' : '';
 const faqHtml = Array.isArray(a.faq) && a.faq.length ? '<section class="article-faq"><h2>QUESTIONS FRÉQUENTES</h2>'+a.faq.map(item=>'<details><summary>'+esc(item.question)+'</summary><p>'+esc(item.answer)+'</p></details>').join('')+'</section>' : '';
 const relatedItems = Array.isArray(a.relatedArticles) ? a.relatedArticles.map(relatedSlug=>items.find(item=>item.slug===relatedSlug && item.published===true)).filter(Boolean) : [];
-const relatedHtml = relatedItems.length ? '<section class="article-related"><h2>À LIRE AUSSI</h2><div class="article-related-grid">'+relatedItems.map(item=>'<a class="article-related-link" href="article.html?slug='+encodeURIComponent(item.slug)+'"><span>'+esc(item.category||'PIXEL FRANCOPHONE')+'</span><strong>'+esc(item.title)+'</strong><em>Lire le guide →</em></a>').join('')+'</div></section>' : '';
+const relatedHtml = relatedItems.length ? '<section class="article-related"><h2>À LIRE AUSSI</h2><div class="article-related-grid">'+relatedItems.map(item=>'<a class="article-related-link" href="articles/'+encodeURIComponent(item.slug)+'/\"><span>'+esc(item.category||'PIXEL FRANCOPHONE')+'</span><strong>'+esc(item.title)+'</strong><em>Lire le guide →</em></a>').join('')+'</div></section>' : '';
 const sourceItems = Array.isArray(a.sourceLinks) ? a.sourceLinks.slice() : [];
 if (a.sourceUrl && !sourceItems.some(item=>item.url===a.sourceUrl)) sourceItems.unshift({url:a.sourceUrl,label:a.sourceLabel||'Consulter la source principale'});
 const sourcesHtml = sourceItems.length ? '<aside class="article-sources" aria-label="Sources de l’article"><strong>Sources &amp; références</strong><ul>'+sourceItems.map(item=>'<li><a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">'+esc(item.label||item.url)+'</a></li>').join('')+'</ul></aside>' : '';
@@ -733,14 +733,14 @@ const articleNavigation =
   '<nav class="article-navigation" aria-label="Navigation entre les articles">'+
 
   (previousArticle
-    ? '<a class="article-nav-link" href="article.html?slug='+encodeURIComponent(previousArticle.slug)+'">'+
+    ? '<a class="article-nav-link" href="articles/'+encodeURIComponent(previousArticle.slug)+'">'+
       '<span>← ARTICLE PRÉCÉDENT</span>'+
       '<strong>'+esc(previousArticle.title)+'</strong>'+
       '</a>'
     : '<span></span>')+
 
   (nextArticle
-    ? '<a class="article-nav-link" href="article.html?slug='+encodeURIComponent(nextArticle.slug)+'">'+
+    ? '<a class="article-nav-link" href="articles/'+encodeURIComponent(nextArticle.slug)+'">'+
       '<span>ARTICLE SUIVANT →</span>'+
       '<strong>'+esc(nextArticle.title)+'</strong>'+
       '</a>'
