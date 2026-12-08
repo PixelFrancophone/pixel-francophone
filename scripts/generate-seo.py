@@ -53,6 +53,10 @@ def article_html(a, all_articles):
         block = block.strip()
         if not block:
             continue
+        # The content editor uses explicit Markdown H2 markers. Strip the marker
+        # before rendering so headings are semantic H2 elements, never visible hashes.
+        if block.startswith("## "):
+            block = block[3:].strip()
         if block.lower() == "réponse rapide":
             body.append('<aside class="quick-answer"><h2>À retenir en 20 secondes</h2>')
         elif body and body[-1].startswith('<aside class="quick-answer"') and not body[-1].endswith('</aside>'):
