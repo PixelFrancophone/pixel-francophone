@@ -248,8 +248,11 @@ article h1{{max-width:820px;margin:17px 0 12px;font-size:clamp(42px,7vw,72px);li
 
 def add_page_meta(path, content):
     if path in NOINDEX:
-        if not re.search(r'<meta\s+name=["\']robots["\']', content, re.I):
-            content = re.sub(r"</head>", '<meta name="robots" content="noindex,follow"></head>', content, count=1, flags=re.I)
+        robots_tag = '<meta name="robots" content="noindex,follow">'
+        if re.search(r'<meta\s+name=["\']robots["\'][^>]*>', content, re.I):
+            content = re.sub(r'<meta\s+name=["\']robots["\'][^>]*>', robots_tag, content, count=1, flags=re.I)
+        else:
+            content = re.sub(r"</head>", robots_tag + "</head>", content, count=1, flags=re.I)
         return content
     title = re.search(r"<title>(.*?)</title>", content, re.I | re.S)
     desc = re.search(r'<meta\s+name=["\']description["\']\s+content=["\']([^"\']*)["\']', content, re.I)
