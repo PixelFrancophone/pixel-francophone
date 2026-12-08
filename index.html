@@ -143,7 +143,8 @@
 @media(max-width:850px){.links{display:none}.menu{display:block}.nav-cta{display:none}.hero-grid{grid-template-columns:1fr;gap:25px}.controller-stage{height:310px}.quick{grid-template-columns:repeat(2,1fr)}.feature{grid-template-columns:1fr}.feature-copy{padding:5px}.cards{grid-template-columns:repeat(2,1fr)}.universes{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.wrap{width:min(var(--max),calc(100% - 30px))}.hero{padding:43px 0 30px}.hero h1{letter-spacing:-2.5px}.controller-stage{height:245px}.quick{gap:8px}.quick a{padding:12px;font-size:12px}.qicon{width:31px;height:31px}.section{padding:38px 0}.cards{grid-template-columns:1fr}.thumb{height:145px}.section-head{align-items:start;flex-wrap:wrap}.section-head input{margin:10px 0 0;width:100%}.universes{grid-template-columns:repeat(2,1fr)}.about{padding:23px;display:block}.about .btn{margin-top:17px}.foot{align-items:start;flex-direction:column}}
 h1,h2,h3,.thumb{font-family:'Teko',sans-serif}nav,.tag,.kicker,.eyebrow,.btn,.nav-cta,.quick a,.stage-label,.universe{font-family:'Rajdhani',sans-serif}.hero h1 span{letter-spacing:.3px}@media(max-width:560px){.hero h1{font-size:clamp(54px,15vw,72px);line-height:.9}.section-head h2{font-size:38px}.feature-copy h3{font-size:36px}}
 /* PIXEL — Toute la carte d’article est une zone de lien */
-.card-link{display:block;height:100%;color:inherit;text-decoration:none}
+.card{cursor:pointer;-webkit-tap-highlight-color:rgba(146,43,255,.12)}
+.card-link{display:block;height:100%;color:inherit;text-decoration:none;touch-action:manipulation}
 .card-link:focus-visible{outline:3px solid var(--purple);outline-offset:-3px;border-radius:16px}
 .card-link .text-link{cursor:pointer}
 
@@ -969,7 +970,7 @@ const matchesCategory =
   });
 
   root.innerHTML = items.map((a, i) => `
-    <article class="card">
+    <article class="card" data-article-url="articles/${encodeURIComponent(a.slug)}/">
       <a class="card-link" href="articles/${encodeURIComponent(a.slug)}/" aria-label="Lire l’article : ${esc(a.title)}">
         ${a.image
           ? `<img class="article-image" src="${esc(a.image)}" alt="${esc(a.imageAlt || a.title)}" loading="lazy" decoding="async">`
@@ -988,9 +989,17 @@ const matchesCategory =
   document.getElementById('emptyState').style.display =
     items.length ? 'none' : 'block';
 
-  // PIXEL — Affichage direct et fiable des cartes, y compris sur mobile
+  // PIXEL — Toute la carte ouvre l’article au toucher comme au clic.
+  // Le lien « Lire l’article » conserve sa navigation native.
   root.querySelectorAll('.card').forEach(card => {
     card.classList.add('is-visible');
+    card.addEventListener('click', event => {
+      if (event.target.closest('.text-link')) return;
+      const url = card.dataset.articleUrl;
+      if (!url) return;
+      event.preventDefault();
+      window.location.assign(new URL(url, document.baseURI).href);
+    });
   });
 }
 
