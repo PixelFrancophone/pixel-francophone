@@ -135,6 +135,9 @@ jobs:
               assert 'name="robots" content="index, follow"' in source, f"Atlas page is not indexable: {route}"
               assert expected in sitemap_locs, f"Atlas page missing from sitemap: {route}"
           import re
+          atlas_home = (root / "atlas" / "index.html").read_text(encoding="utf-8")
+          atlas_words = len(re.sub(r"<[^>]+>", " ", atlas_home).split())
+          assert atlas_words >= 280, f"Atlas landing page is too thin: {atlas_words} words"
           for name in ("index.html", "actualites.html", "guides.html", "cartes.html", "carte-leonida.html", "personnages.html", "apropos.html", "mentions-legales.html", "contact.html"):
               page = root / name
               assert page.is_file(), f"Missing public page: {name}"
