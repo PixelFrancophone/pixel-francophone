@@ -4,11 +4,14 @@ import re
 
 ROOT = Path("_site")
 CONSENT_ASSET = ROOT / "assets" / "analytics-consent.js"
+COUNTER_ASSET = ROOT / "assets" / "qualified-visit-counter.js"
 
 if not ROOT.is_dir():
     raise SystemExit("Expected deployment staging directory _site was not found.")
 if not CONSENT_ASSET.is_file():
     raise SystemExit("Missing assets/analytics-consent.js.")
+if not COUNTER_ASSET.is_file():
+    raise SystemExit("Missing assets/qualified-visit-counter.js.")
 
 updated = 0
 for page in ROOT.rglob("*.html"):
@@ -25,6 +28,10 @@ for page in ROOT.rglob("*.html"):
     if marker not in content:
         relative_asset = os.path.relpath(CONSENT_ASSET, page.parent).replace(os.sep, "/")
         tags.append(f'<script src="{relative_asset}" defer {marker}></script>')
+    counter_marker = "data-pixel-qualified-visit-counter"
+    if counter_marker not in content:
+        relative_counter = os.path.relpath(COUNTER_ASSET, page.parent).replace(os.sep, "/")
+        tags.append(f'<script src="{relative_counter}" defer {counter_marker}></script>')
     if tags or removed:
         injection = ("\n" + "\n".join(tags)) if tags else ""
         if tags and re.search(r"</body\s*>", content, flags=re.IGNORECASE):
