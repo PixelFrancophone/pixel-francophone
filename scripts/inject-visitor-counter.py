@@ -31,14 +31,14 @@ updated = 0
 for page in ROOT.rglob("*.html"):
     content = page.read_text(encoding="utf-8")
     content, removed = re.subn(
-        r'<script\\b[^>]*data-pixel-visitor-counter[^>]*>\\s*</script>\\s*',
+        r'<script\b[^>]*data-pixel-visitor-counter[^>]*>\s*</script>\s*',
         "",
         content,
         flags=re.IGNORECASE,
     )
     if "data-pixel-public-visit-counter" not in content:
         content, footer_count = re.subn(
-            r"</footer\\s*>",
+            r"</footer\s*>",
             lambda match: COUNTER_MARKUP + match.group(0),
             content,
             count=1,
@@ -58,9 +58,9 @@ for page in ROOT.rglob("*.html"):
         tags.append(f'<script src="{relative_counter}" defer {counter_marker}></script>')
 
     if tags:
-        injection = "\\n" + "\\n".join(tags)
-        if re.search(r"</body\\s*>", content, flags=re.IGNORECASE):
-            content = re.sub(r"</body\\s*>", lambda match: injection + match.group(0), content, count=1, flags=re.IGNORECASE)
+        injection = "\n" + "\n".join(tags)
+        if re.search(r"</body\s*>", content, flags=re.IGNORECASE):
+            content = re.sub(r"</body\s*>", lambda match: injection + match.group(0), content, count=1, flags=re.IGNORECASE)
         else:
             content += injection
     if tags or removed or footer_count:
