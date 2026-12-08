@@ -563,28 +563,48 @@ const blocks=String(a.content||'')
   .split(/\n\s*\n/)
   .filter(Boolean);
 
-const paras=blocks.map((p,i)=>{
-  const heading=p.trim().match(/^(\d+)\.\s+(.+)$/);
+const inlineFormat = value => esc(value)
+  .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
-  if(heading){
-    return '<h2 class="content-heading">'+
-      esc(heading[1])+'. '+esc(heading[2])+
-      '</h2>';
+const rendered=[];
+for(let i=0;i<blocks.length;i++){
+  const raw=blocks[i].trim();
+  if(raw.startsWith('## ')){
+    rendered.push('<h2 class="content-heading">'+inlineFormat(raw.slice(3))+'</h2>');
+    continue;
   }
-
-  if(p.trim().toLowerCase()==='le conseil pixel'){
-    return '<aside class="pixel-tip">'+
-      '<h2>LE CONSEIL PIXEL</h2>';
+  if(raw.toLowerCase()==='le conseil pixel'){
+    rendered.push('<aside class="pixel-tip"><h2>LE CONSEIL PIXEL</h2>');
+    continue;
   }
-
-  const paragraph='<p>'+esc(p).replace(/\n/g,'<br>')+'</p>';
-
+  if(raw.startsWith('- ')){
+    const items=[];
+    while(i<blocks.length && blocks[i].trim().startsWith('- ')){
+      items.push('<li>'+inlineFormat(blocks[i].trim().slice(2))+'</li>');
+      i++;
+    }
+    i--;
+    rendered.push('<ul class="content-list">'+items.join('')+'</ul>');
+    continue;
+  }
+  if(/^\d+\.\s+/.test(raw)){
+    const items=[];
+    while(i<blocks.length && /^\d+\.\s+/.test(blocks[i].trim())){
+      items.push('<li>'+inlineFormat(blocks[i].trim().replace(/^\d+\.\s+/,''))+'</li>');
+      i++;
+    }
+    i--;
+    rendered.push('<ol class="content-list">'+items.join('')+'</ol>');
+    continue;
+  }
+  const paragraph='<p>'+inlineFormat(raw).replace(/\n/g,'<br>')+'</p>';
   if(i>0 && blocks[i-1].trim().toLowerCase()==='le conseil pixel'){
-    return paragraph+'</aside>';
+    rendered.push(paragraph+'</aside>');
+  } else {
+    rendered.push(paragraph);
   }
-
-  return paragraph;
-}).join('');
+}
+const paras=rendered.join('');
 // PIXEL — Navigation entre les articles
 const publishedArticles = items.filter(item => item.published === true);
 
