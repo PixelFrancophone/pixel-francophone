@@ -1,5 +1,102 @@
 [
   {
+    "title": "GTA 6 : ce pigeon qui aurait fait planter le jeu devient viral",
+    "slug": "gta-6-pigeon-fait-planter-jeu-bug-insolite-decembre-2026",
+    "category": "Insolite / Bugs",
+    "type": "news",
+    "universe": "GTA VI",
+    "excerpt": "Une séquence de stream montre un pigeon immobile dans GTA VI, puis un crash après que le joueur lui a tiré dessus. Un incident spectaculaire, mais pas encore la preuve d’un bug généralisé.",
+    "image": "",
+    "imageAlt": "",
+    "published": true,
+    "date": "2026-12-08",
+    "updated": "2026-12-08",
+    "sourceUrl": "https://rockstarintel.com/gta-vi-has-a-bird-that-can-crash-the-entire-game/",
+    "sourceLabel": "RockstarINTEL — vidéo virale du pigeon dans GTA VI",
+    "relatedArticles": [
+      "gta-6-mise-a-jour-8-decembre-2026-correctifs-missions",
+      "gta-vi-mise-a-jour-930-087-001-correctifs"
+    ],
+    "content": "Une séquence insolite de **GTA VI circule le 8 décembre 2026** : pendant un stream, un joueur remarque un pigeon figé dans les airs près d’une tour radio. Il décide de tirer sur l’oiseau. Celui-ci tombe sans changer de posture, puis le jeu plante peu après. L’extrait a rapidement attiré l’attention des communautés GTA.\n\nL’histoire est amusante, mais il faut garder la tête froide : une vidéo montre un incident ponctuel. Elle ne démontre pas que les pigeons provoquent régulièrement des plantages chez tous les joueurs, ni que le problème est reproductible.\n\n## Ce que montre la séquence\n\nSelon le compte rendu de RockstarINTEL, l’incident a été observé pendant un direct du streamer Yomo. Un pigeon semblait suspendu dans les airs à proximité d’une tour radio. Après que le joueur lui a tiré dessus, l’animal est tombé en conservant une animation inhabituelle, puis GTA VI s’est fermé.\n\nLa vidéo relayée sur les réseaux sociaux explique l’essentiel de la viralité : la scène est étrange, facile à comprendre et ressemble à un bug typique d’un jeu en monde ouvert. Mais le clip ne donne pas accès aux journaux techniques de la console et ne permet pas d’identifier la cause du crash.\n\n## Un bug isolé, pas une panne générale\n\nÀ ce stade, aucune donnée publique ne permet de conclure que les oiseaux sont responsables d’un problème généralisé. Le plantage peut être lié à une anomalie d’animation, à une interaction particulière ou à un autre élément survenu au même moment. Sans reproduction indépendante, il serait abusif de présenter le pigeon comme une cause certaine.\n\nIl faut aussi distinguer cet incident des problèmes de stabilité plus classiques : un crash peut avoir de nombreuses origines, et une succession de deux événements dans une vidéo ne prouve pas automatiquement un lien de cause à effet.\n\n## Le clin d’œil « Birds Aren’t Real » dans Leonida\n\nL’histoire fait sourire une partie de la communauté parce que GTA VI contient déjà une référence à la théorie satirique « Birds Aren’t Real ». Dans un lieu des Riquezas Keys, des messages et graffitis invitent les visiteurs à se méfier des oiseaux, avec notamment des slogans absurdes autour de leur prétendue fonction de surveillance.\n\nCette référence est une plaisanterie intégrée à l’univers du jeu. Elle ne constitue évidemment pas une explication du crash observé pendant le stream. Le rapprochement entre le pigeon bugué et cet easter egg relève surtout de l’humour des joueurs.\n\n## La mise à jour du 8 décembre corrige-t-elle ce problème ?\n\nLes comptes rendus du correctif publié aujourd’hui citent plusieurs corrections de missions, de sauvegardes, de modèles de personnages et d’affichage. Ils ne mentionnent pas explicitement un pigeon figé ni un crash provoqué par un animal.\n\nIl est donc impossible d’affirmer que cette mise à jour corrige l’incident de la vidéo. Si tu as rencontré un plantage similaire, note la zone, la mission éventuelle, les actions effectuées juste avant le crash et la version du jeu. Ces détails aideront à distinguer un bug reproductible d’un événement isolé.\n\n## Le conseil PIXEL\n\nProfite de Leonida et de ses détails insolites, mais ne cherche pas à reproduire volontairement un crash sur ta partie principale. Si le jeu se ferme, relance-le, vérifie que la mise à jour disponible est installée et signale le problème à l’assistance Rockstar avec les circonstances précises.\n\n## À retenir\n\nUn pigeon figé dans les airs aurait précédé le crash d’une partie de GTA VI pendant un stream. La séquence est bien rapportée et fait le tour des communautés, mais **rien ne prouve pour l’instant que ce soit un bug fréquent ou une cause de plantage reproductible**. L’easter egg « Birds Aren’t Real » ajoute une coïncidence amusante, pas une explication technique.",
+    "faq": [
+      {
+        "question": "Un pigeon peut-il vraiment faire planter GTA 6 ?",
+        "answer": "Une vidéo relayée le 8 décembre montre un crash après qu’un joueur a tiré sur un pigeon figé dans les airs. Un seul extrait ne prouve pas que le phénomène soit fréquent ou reproductible."
+      },
+      {
+        "question": "Où le bug du pigeon a-t-il été observé ?",
+        "answer": "Le compte rendu situe la scène près d’une tour radio pendant un stream du joueur Yomo. Les informations publiques ne permettent pas de préciser une cause technique."
+      },
+      {
+        "question": "La mise à jour du 8 décembre corrige-t-elle le bug du pigeon ?",
+        "answer": "Les correctifs rapportés aujourd’hui ne citent pas explicitement cet incident. Il n’est donc pas possible de confirmer qu’il a été corrigé."
+      }
+    ],
+    "sourceLinks": [
+      {
+        "url": "https://rockstarintel.com/gta-vi-has-a-bird-that-can-crash-the-entire-game/",
+        "label": "RockstarINTEL — séquence du pigeon et contexte de l’easter egg"
+      },
+      {
+        "url": "https://gameinformer.com/2026/12/08/grand-theft-auto-vi-latest-update-fixes-broken-story-missions-autosave-and-player-model",
+        "label": "Game Informer — correctifs GTA VI rapportés le 8 décembre"
+      }
+    ]
+  },
+  {
+    "title": "GTA 6 : la mise à jour du 8 décembre corrige trois missions bloquées",
+    "slug": "gta-6-mise-a-jour-8-decembre-2026-correctifs-missions",
+    "category": "Mise à jour",
+    "type": "news",
+    "universe": "GTA VI",
+    "excerpt": "Le correctif signalé le 8 décembre pour GTA 6 s’attaque à Fully Catered, Power Play et The Cartel Heist, ainsi qu’à plusieurs bugs de sauvegarde, d’affichage et de police. Voici ce qui est rapporté et ce qui reste à confirmer.",
+    "image": "assets/gta6-leonida-keys.jpg",
+    "imageAlt": "Illustration de l’univers de Leonida dans GTA VI ; image d’ambiance, sans représenter les bugs corrigés.",
+    "published": true,
+    "date": "2026-12-08",
+    "updated": "2026-12-08",
+    "sourceUrl": "https://gameinformer.com/2026/12/08/grand-theft-auto-vi-latest-update-fixes-broken-story-missions-autosave-and-player-model",
+    "sourceLabel": "Game Informer — correctif GTA VI du 8 décembre 2026",
+    "relatedArticles": [
+      "gta-vi-mise-a-jour-930-087-001-correctifs",
+      "bien-commencer-gta-6",
+      "gta-vi-mise-a-jour-23-novembre-correctifs"
+    ],
+    "content": "Un nouveau correctif de **GTA 6 est signalé ce 8 décembre 2026** sur PlayStation 5 et Xbox Series X|S. Les informations publiées aujourd’hui mettent surtout l’accent sur trois missions qui pouvaient empêcher les joueurs de progresser : **Fully Catered**, **Power Play** et **The Cartel Heist**. La mise à jour s’attaque aussi à des problèmes de sauvegarde automatique, à des anomalies visuelles et à plusieurs comportements incorrects du jeu.\n\nCette publication fait le point sur les changements rapportés par la presse spécialisée. Une précaution est nécessaire : au moment de notre vérification, la page d’assistance Rockstar consultée affiche toujours les notes de la mise à jour du 30 novembre. Nous distinguons donc les informations relayées aujourd’hui des notes directement consultables sur le site officiel.\n\n## Réponse rapide\n\n- **Date du correctif signalé :** 8 décembre 2026.\n- **Plateformes concernées :** PlayStation 5 et Xbox Series X|S.\n- **Missions citées :** Fully Catered, Power Play et The Cartel Heist.\n- **Autres corrections rapportées :** sauvegardes automatiques, modèles de personnages, niveaux de recherche, affichage et textes localisés.\n- **Versions et tailles :** des médias spécialisés rapportent PS5 01.003.001 et Xbox 1.0.3.1, avec des téléchargements d’environ 612 Mo et 1,77 Go. Ces chiffres ne sont pas publiés sur la page d’assistance Rockstar consultée et peuvent varier selon la région.\n\n## Les trois missions concernées\n\nLe point le plus important pour les joueurs qui avancent dans l’histoire concerne les blocages de missions. D’après le récapitulatif publié par Game Informer le 8 décembre, Rockstar a corrigé plusieurs situations qui empêchaient une mission de progresser normalement.\n\n- **Fully Catered :** la mission pouvait apparaître deux fois dans la liste et provoquer un plantage au moment de la terminer.\n- **Power Play :** certains joueurs ne pouvaient pas photographier les éléments demandés ou retourner le tableau blanc nécessaire à l’objectif.\n- **The Cartel Heist :** après une mort pendant la mission, les sacs d’explosifs pouvaient manquer dans le van, empêchant de poursuivre correctement la séquence.\n\nCes corrections sont particulièrement importantes parce qu’elles touchent directement à la progression. Un bug graphique peut gêner une session, mais un objectif impossible à valider peut obliger à recommencer une partie de mission ou à attendre un correctif.\n\n## Sauvegarde automatique et stabilité\n\nLe correctif est également présenté comme une amélioration de la sauvegarde automatique. Les informations publiées aujourd’hui mentionnent des problèmes où les sauvegardes ne fonctionnaient pas comme prévu. Si tu as rencontré un avertissement ou un comportement inhabituel, vérifie après l’installation que ta progression est bien enregistrée avant de quitter le jeu.\n\nCela ne signifie pas qu’il faut supprimer tes sauvegardes ou recommencer une partie. Garde tes données existantes et laisse le jeu terminer une sauvegarde avant de fermer l’application. En cas de doute, vérifie la date et l’heure de la dernière sauvegarde disponible sur ta console.\n\n## Les autres bugs corrigés\n\nPlusieurs anomalies de présentation et de comportement sont aussi citées dans les comptes rendus du correctif :\n\n- des effets de chaleur à l’image qui ne s’affichaient pas correctement ;\n- des modèles de personnages qui pouvaient fusionner visuellement ou devenir invisibles ;\n- un joueur susceptible de rester bloqué dans le garage de Joey’s Mod Shop ;\n- un problème de collision avec la carte lors de l’utilisation du téléphone en jeu ;\n- des niveaux de recherche qui n’étaient pas appliqués correctement ;\n- des liens incorrects sur certaines vignettes du menu Boutique ;\n- des apparitions tardives ou brusques de détails visuels à distance (LOD) ;\n- plusieurs problèmes de textes dans les langues prises en charge.\n\nLes notes relayées ne permettent pas d’affirmer que chaque bug signalé par la communauté est désormais corrigé. Si un problème précis persiste après la mise à jour, il faut le traiter comme un cas encore à vérifier et non comme une anomalie forcément résolue.\n\n## Quelle version installer sur PS5 et Xbox ?\n\nRockstarINTEL rapporte les numéros de version **01.003.001 sur PS5** et **1.0.3.1 sur Xbox Series X|S**. Le même média indique une taille d’environ **612 Mo sur PS5** et **1,77 Go sur Xbox**, avec de possibles variations régionales.\n\nCes informations sont des relevés relayés par un média spécialisé, pas des tailles officiellement garanties par Rockstar. Le moyen le plus fiable de savoir si le correctif est disponible reste de vérifier les mises à jour depuis le menu de la console. Le déploiement peut aussi être progressif : l’absence immédiate de téléchargement ne signifie pas nécessairement que ta console rencontre un problème.\n\n## Attention aux numéros de mise à jour\n\nLa nomenclature peut prêter à confusion. Les articles publiés aujourd’hui parlent d’une version 1.0.3.1 côté Xbox et 01.003.001 côté PS5, tandis que certaines pages reprennent encore l’identifiant technique de la précédente mise à jour. Pour éviter de mélanger les correctifs, nous retenons ici les numéros de version console rapportés le 8 décembre et la date de publication de l’article.\n\nLa page Rockstar Support consultée lors de la rédaction présente toujours les notes de la mise à jour 930.087.001 du 30 novembre. Nous mettrons à jour cet article si Rockstar publie une page officielle distincte permettant de confirmer l’identifiant technique et la liste complète du correctif du 8 décembre.\n\n## Le conseil PIXEL\n\nSi tu joues actuellement à GTA 6, installe le correctif lorsqu’il apparaît sur ta console, puis relance le jeu normalement. Si une mission précédemment bloquée reste inaccessible, vérifie d’abord que le jeu est bien à jour et recharge une sauvegarde récente plutôt que d’effacer tes données. Note le nom de la mission et les circonstances du blocage : ce sont les informations les plus utiles pour signaler un problème persistant.\n\n## À retenir\n\nLe correctif du 8 décembre est surtout une mise à jour de fiabilité : il vise trois missions problématiques, la sauvegarde automatique, des bugs de personnages et plusieurs défauts d’affichage. Les numéros de version et tailles de téléchargement sont rapportés par la presse spécialisée ; la confirmation documentaire complète de Rockstar reste à surveiller.",
+    "faq": [
+      {
+        "question": "Quelle est la nouvelle mise à jour de GTA 6 du 8 décembre 2026 ?",
+        "answer": "Des médias spécialisés rapportent un correctif pour PS5 et Xbox Series X|S, avec les versions console 01.003.001 et 1.0.3.1. La page Rockstar Support consultée affiche encore les notes du 30 novembre."
+      },
+      {
+        "question": "Quelles missions de GTA 6 sont corrigées ?",
+        "answer": "Les comptes rendus du 8 décembre citent Fully Catered, Power Play et The Cartel Heist, qui pouvaient être bloquées par différents problèmes d’objectifs."
+      },
+      {
+        "question": "Quelle est la taille de la mise à jour GTA 6 du 8 décembre ?",
+        "answer": "RockstarINTEL rapporte environ 612 Mo sur PS5 et 1,77 Go sur Xbox Series X|S. Ces tailles sont des relevés relayés par la presse et peuvent varier selon la région."
+      },
+      {
+        "question": "Le correctif ajoute-t-il du nouveau contenu ?",
+        "answer": "Les informations publiées le 8 décembre décrivent principalement des corrections de bugs. Elles ne signalent pas de nouvelle mission, de mode ou de contenu majeur."
+      }
+    ],
+    "sourceLinks": [
+      {
+        "url": "https://rockstarintel.com/new-gta-vi-update-released-1-0-3-1-rollout-details/",
+        "label": "RockstarINTEL — versions console et tailles rapportées"
+      },
+      {
+        "url": "https://rockstarintel.com/new-gta-vi-update-released-full-1-0-3-1-patch-notes-revealed/",
+        "label": "RockstarINTEL — récapitulatif des correctifs du 8 décembre"
+      },
+      {
+        "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+        "label": "Rockstar Support — notes officielles de la mise à jour précédente du 30 novembre"
+      }
+    ]
+  },
+  {
     "title": "GTA 6 : liste de Randy – voitures et emplacements",
     "slug": "gta-6-liste-randy-emplacements-voitures-recompenses",
     "category": "Guides & astuces",
