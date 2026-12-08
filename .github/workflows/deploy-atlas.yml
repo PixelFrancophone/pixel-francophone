@@ -143,6 +143,7 @@ jobs:
           text_sitemap = (root / "sitemap.txt").read_text(encoding="utf-8").splitlines()
           assert len(text_sitemap) == len(urls), f"Text sitemap has {len(text_sitemap)} URLs; XML sitemap has {len(urls)}"
           assert len(text_sitemap) == len(set(text_sitemap)), "Text sitemap contains duplicate URLs"
+          assert all(base + "/atlas/" + route in text_sitemap for route in atlas_routes), "Text sitemap is missing an Atlas route"
           assert all(url.startswith(base + "/") for url in text_sitemap), "Text sitemap contains a non-canonical or external URL"
           robots = (root / "robots.txt").read_text(encoding="utf-8")
           assert "Sitemap: https://pixelfrancophone.github.io/pixel-francophone/sitemap.xml" in robots
