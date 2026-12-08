@@ -70,12 +70,19 @@
     else startTimer();
   });
 
-  window.addEventListener("storage", event => {
-    if (event.key === OPT_OUT_KEY && event.newValue === "1") {
+  function syncOptOutPreference() {
+    if (optedOut()) {
       stopTimer();
       sent = true;
+    } else if (!sent) {
+      startTimer();
     }
+  }
+
+  window.addEventListener("storage", event => {
+    if (event.key === OPT_OUT_KEY) syncOptOutPreference();
   });
+  window.addEventListener("pixel:aggregate-counter-preference", syncOptOutPreference);
 
   startTimer();
 })();
