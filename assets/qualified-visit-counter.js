@@ -13,12 +13,18 @@
   }
 
   function alreadyCountedInTab() {
-    try { return sessionStorage.getItem(COUNTED_KEY) === "1"; }
-    catch (_) { return false; }
+    try {
+      const previous = Number(sessionStorage.getItem(COUNTED_KEY) || 0);
+      if (previous > 0 && Date.now() - previous < 30 * 60 * 1000) {
+        sessionStorage.setItem(COUNTED_KEY, String(Date.now()));
+        return true;
+      }
+    } catch (_) {}
+    return false;
   }
 
   function markCountedInTab() {
-    try { sessionStorage.setItem(COUNTED_KEY, "1"); } catch (_) {}
+    try { sessionStorage.setItem(COUNTED_KEY, String(Date.now())); } catch (_) {}
   }
 
   if (optedOut() || alreadyCountedInTab()) return;
