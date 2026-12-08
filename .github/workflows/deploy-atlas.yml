@@ -97,6 +97,7 @@ jobs:
           ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
           urls = sitemap.findall("s:url", ns)
           sitemap_locs = {node.findtext("s:loc", namespaces=ns) for node in urls}
+          base = "https://pixelfrancophone.github.io/pixel-francophone"
           assert len(urls) >= 14, f"Expected at least 14 sitemap URLs, got {len(urls)}"
           atlas_routes = ("", "about/", "documentation/", "credits/", "contributing/", "changelog/", "licenses/")
           for route in atlas_routes:
@@ -109,7 +110,6 @@ jobs:
               assert 'name="robots" content="index, follow"' in source, f"Atlas page is not indexable: {route}"
               assert expected in sitemap_locs, f"Atlas page missing from sitemap: {route}"
           import re
-          base = "https://pixelfrancophone.github.io/pixel-francophone"
           for name in ("index.html", "actualites.html", "guides.html", "cartes.html", "carte-leonida.html", "personnages.html", "apropos.html", "mentions-legales.html", "contact.html"):
               page = root / name
               assert page.is_file(), f"Missing public page: {name}"
