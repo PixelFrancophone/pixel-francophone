@@ -40,6 +40,9 @@ def article_html(a, all_articles):
         "gta-vi-disponible-leonida-ouvre-ses-portes": "GTA VI : Leonida ouvre ses portes",
         "gta-6-plateformes-editions-ps5-xbox": "GTA 6 : plateformes, éditions et version Ultimate",
         "gta-6-liste-randy-emplacements-voitures-recompenses": "GTA 6 : voitures de Randy, emplacements et récompenses",
+        "monster-futo-gta-6-port-gellhorn": "GTA 6 : trouver la Karin Monster Futo",
+        "truffade-thrax-andrew-node-gta-6-no-flusher": "GTA 6 : obtenir la Truffade Thrax d’Andrew Node",
+        "gta-vi-mise-a-jour-23-novembre-correctifs": "GTA VI : correctifs de la mise à jour du 23 novembre",
     }.get(slug, title)
     url = f"{BASE}/articles/{slug}/"
     image_url = a.get("image")
