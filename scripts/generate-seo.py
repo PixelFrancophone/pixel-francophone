@@ -67,7 +67,8 @@ def article_html(a, all_articles):
             continue
         # The content editor uses explicit Markdown H2 markers. Strip the marker
         # before rendering so headings are semantic H2 elements, never visible hashes.
-        if block.startswith("## "):
+        explicit_heading = block.startswith("## ")
+        if explicit_heading:
             block = block[3:].strip()
         if block.lower() == "réponse rapide":
             body.append('<aside class="quick-answer"><h2>À retenir en 20 secondes</h2>')
@@ -77,7 +78,7 @@ def article_html(a, all_articles):
             body.append('<aside class="tip"><h2>Le conseil PIXEL</h2>')
         elif body and body[-1].startswith('<aside class="tip"') and not body[-1].endswith('</aside>'):
             body.append(f"<p>{inline(block).replace(chr(10), '<br>')}</p></aside>")
-        elif len(block) < 100 and len(block.split()) <= 12 and not re.search(r"[.!]$", block) and "\n" not in block:
+        elif explicit_heading or (len(block) < 100 and len(block.split()) <= 12 and not re.search(r"[.!?]$", block) and "\n" not in block):
             heading_id = f"section-{len(heading_items) + 1}"
             heading_items.append((heading_id, block))
             body.append(f'<h2 id="{heading_id}">{esc(block)}</h2>')
@@ -89,9 +90,9 @@ def article_html(a, all_articles):
                     if not re.match(r"^(?:https?:)?//|^data:", media_src, re.I):
                         media_src = BASE + "/" + media_src.lstrip("./")
                     figures.append(
-                        f'<figure><img loading="lazy" decoding="async" src="{esc(media_src)}" alt="{esc(media_item.get("alt") or block)}"><figcaption>{esc(media_item.get("caption") or "")}</figcaption></figure>'
+                        f'<figure class="inline-media"><img loading="lazy" decoding="async" src="{esc(media_src)}" alt="{esc(media_item.get("alt") or block)}"><figcaption>{esc(media_item.get("caption") or "")}</figcaption></figure>'
                     )
-                body.append('<div class="gallery vehicle-gallery">' + "".join(figures) + '</div>')
+                body.append('<div class="editorial-visuals">' + "".join(figures) + '</div>')
         elif len(block.splitlines()) > 1 and all(line.strip().startswith("- ") for line in block.splitlines()):
             items = "".join(
                 f"<li>{inline(line.strip()[2:])}</li>"
@@ -249,7 +250,7 @@ article h1{{max-width:820px;margin:17px 0 12px;font-size:clamp(42px,7vw,72px);li
 .guide-toc{{padding:24px 26px;border:1px solid #e9def4;border-radius:18px;background:linear-gradient(145deg,#fcfaff,#f5edff)}}
 .guide-toc strong{{font-size:25px}}
 .guide-toc ol{{columns:2;column-gap:30px}}
-.guide-toc li{{break-inside:avoid;padding:3px 0}}
+.guide-toc li{{break-inside:avoid;padding:3px 0}}.editorial-visuals{{margin:30px 0 38px}}.editorial-visuals .inline-media{{margin:0;border:1px solid #e8def1;border-radius:20px;overflow:hidden;background:#17152d;box-shadow:0 16px 38px rgba(35,18,50,.10)}}.editorial-visuals .inline-media img{{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:#17152d}}.editorial-visuals figcaption{{padding:13px 17px 15px;background:#fff;color:#655b70;font-size:13px}}.article-body>h2{{scroll-margin-top:135px}}.article-body>p:first-child{{font-size:19px;color:#43384d}}.article-body>p:first-child::first-letter{{float:left;margin:8px 10px 0 0;color:#8d3dd0;font-size:3.3em;font-weight:900;line-height:.75}}
 .related,.article-faq{{margin:40px 0;padding:24px;border:1px solid #e9e1f1;border-radius:18px;background:#fcfaff}}
 .related h2,.article-faq h2{{margin-top:0}}
 .related a{{color:#7020c4;font-weight:750}}
