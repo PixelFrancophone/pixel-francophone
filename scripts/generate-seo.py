@@ -62,7 +62,7 @@ def article_html(a, all_articles):
             body.append(f'<h2 id="{heading_id}">{esc(block)}</h2>')
         elif len(block.splitlines()) > 1 and all(re.match(r"^\d+\.\s+", line.strip()) for line in block.splitlines()):
             items = "".join(
-                f"<li>{inline(re.sub(r'^\d+\.\s+', '', line.strip()))}</li>"
+                f"<li>{inline(line.strip().split('.', 1)[1].strip())}</li>"
                 for line in block.splitlines()
             )
             body.append(f'<ol class="guide-steps">{items}</ol>')
