@@ -39,7 +39,7 @@ def article_html(a, all_articles):
         "comparer-vehicules-gta-6": "GTA VI : comparer les véhicules sans stats inventées",
         "gta-vi-disponible-leonida-ouvre-ses-portes": "GTA VI : Leonida ouvre ses portes",
         "gta-6-plateformes-editions-ps5-xbox": "GTA 6 : plateformes, éditions et version Ultimate",
-        "gta-6-liste-randy-emplacements-voitures-recompenses": "GTA 6 : voitures de Randy, emplacements et gains",
+        "gta-6-liste-randy-emplacements-voitures-recompenses": "GTA 6 : voitures de Randy, emplacements et récompenses",
     }.get(slug, title)
     url = f"{BASE}/articles/{slug}/"
     image_url = a.get("image")
