@@ -10,6 +10,15 @@ ROOT = REPO / "_site"
 BASE = "https://pixelfrancophone.github.io/pixel-francophone"
 PRIVATE = ("compte.html", "profil.html", "abonnements.html", "abonnes.html", "fil-activite.html", "communaute.html")
 NOINDEX = PRIVATE + ("article.html",)
+NOINDEX_DESCRIPTIONS = {
+    "compte.html": "Connectez-vous ou créez votre compte PIXEL FRANCOPHONE pour accéder aux fonctions communautaires.",
+    "profil.html": "Consultez et gérez les informations de votre profil PIXEL FRANCOPHONE.",
+    "abonnements.html": "Gérez vos abonnements et retrouvez les créateurs suivis sur PIXEL FRANCOPHONE.",
+    "abonnes.html": "Consultez les membres qui suivent votre profil sur PIXEL FRANCOPHONE.",
+    "fil-activite.html": "Retrouvez les publications et les activités récentes de la communauté PIXEL FRANCOPHONE.",
+    "communaute.html": "Accédez aux échanges et aux activités de la communauté PIXEL FRANCOPHONE.",
+    "article.html": "Consultez les articles et guides de PIXEL FRANCOPHONE sur GTA VI et les jeux vidéo.",
+}
 PUBLIC = ("index.html", "actualites.html", "guides.html", "cartes.html", "carte-leonida.html", "personnages.html", "apropos.html", "mentions-legales.html", "contact.html")
 
 def esc(value):
@@ -256,6 +265,10 @@ def add_page_meta(path, content):
             content = re.sub(r'<meta\s+name=["\']robots["\'][^>]*>', robots_tag, content, count=1, flags=re.I)
         else:
             content = re.sub(r"</head>", robots_tag + "</head>", content, count=1, flags=re.I)
+        if not re.search(r'<meta\s+name=["\']description["\']', content, re.I):
+            description = esc(NOINDEX_DESCRIPTIONS.get(path, "Espace privé PIXEL FRANCOPHONE."))
+            description_tag = '<meta name="description" content="' + description + '">'
+            content = re.sub(r"</head>", description_tag + "</head>", content, count=1, flags=re.I)
         return content
     title = re.search(r"<title>(.*?)</title>", content, re.I | re.S)
     desc = re.search(r'<meta\s+name=["\']description["\']\s+content=["\']([^"\']*)["\']', content, re.I)
