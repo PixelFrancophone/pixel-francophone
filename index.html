@@ -142,6 +142,11 @@
     .section-head input{margin-left:auto}footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot strong{font:700 22px/1 'Teko';letter-spacing:.4px;text-transform:uppercase;color:var(--ink)}.foot a:hover{color:var(--purple)}
 @media(max-width:850px){.links{display:none}.menu{display:block}.nav-cta{display:none}.hero-grid{grid-template-columns:1fr;gap:25px}.controller-stage{height:310px}.quick{grid-template-columns:repeat(2,1fr)}.feature{grid-template-columns:1fr}.feature-copy{padding:5px}.cards{grid-template-columns:repeat(2,1fr)}.universes{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.wrap{width:min(var(--max),calc(100% - 30px))}.hero{padding:43px 0 30px}.hero h1{letter-spacing:-2.5px}.controller-stage{height:245px}.quick{gap:8px}.quick a{padding:12px;font-size:12px}.qicon{width:31px;height:31px}.section{padding:38px 0}.cards{grid-template-columns:1fr}.thumb{height:145px}.section-head{align-items:start;flex-wrap:wrap}.section-head input{margin:10px 0 0;width:100%}.universes{grid-template-columns:repeat(2,1fr)}.about{padding:23px;display:block}.about .btn{margin-top:17px}.foot{align-items:start;flex-direction:column}}
 h1,h2,h3,.thumb{font-family:'Teko',sans-serif}nav,.tag,.kicker,.eyebrow,.btn,.nav-cta,.quick a,.stage-label,.universe{font-family:'Rajdhani',sans-serif}.hero h1 span{letter-spacing:.3px}@media(max-width:560px){.hero h1{font-size:clamp(54px,15vw,72px);line-height:.9}.section-head h2{font-size:38px}.feature-copy h3{font-size:36px}}
+/* PIXEL — Toute la carte d’article est une zone de lien */
+.card-link{display:block;height:100%;color:inherit;text-decoration:none}
+.card-link:focus-visible{outline:3px solid var(--purple);outline-offset:-3px;border-radius:16px}
+.card-link .text-link{cursor:pointer}
+
 /* PIXEL — Images des cartes articles */
 .article-image {
   width: 100%;
@@ -965,16 +970,18 @@ const matchesCategory =
 
   root.innerHTML = items.map((a, i) => `
     <article class="card">
-      ${a.image
-        ? `<img class="article-image" src="${esc(a.image)}" alt="${esc(a.imageAlt || a.title)}" loading="lazy" decoding="async">`
-        : `<div class="thumb">${String(i + 1).padStart(2, '0')}</div>`}
-      <div class="card-body">
-        <span class="tag">${esc(a.category || 'Gaming')}</span>
-        <p class="card-date">${a.date ? new Date(a.date + 'T12:00:00').toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'}) : ''}</p>
-        <h3>${esc(a.title)}</h3>
-        <p>${esc(a.excerpt || '')}</p>
-        <a class="text-link" href="articles/${encodeURIComponent(a.slug)}/">Lire l'article ↗</a>
-      </div>
+      <a class="card-link" href="articles/${encodeURIComponent(a.slug)}/" aria-label="Lire l’article : ${esc(a.title)}">
+        ${a.image
+          ? `<img class="article-image" src="${esc(a.image)}" alt="${esc(a.imageAlt || a.title)}" loading="lazy" decoding="async">`
+          : `<div class="thumb">${String(i + 1).padStart(2, '0')}</div>`}
+        <div class="card-body">
+          <span class="tag">${esc(a.category || 'Gaming')}</span>
+          <p class="card-date">${a.date ? new Date(a.date + 'T12:00:00').toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'}) : ''}</p>
+          <h3>${esc(a.title)}</h3>
+          <p>${esc(a.excerpt || '')}</p>
+          <span class="text-link">Lire l'article ↗</span>
+        </div>
+      </a>
     </article>
   `).join('');
 
