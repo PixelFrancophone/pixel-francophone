@@ -53,19 +53,143 @@
       {
         "url": "https://gta.guide/gta-6/guides/randy-wish-list-cars",
         "label": "GTA Guide — carte et secteurs de recherche"
+      },
+      {
+        "url": "https://www.radiotimes.com/technology/gaming/gta-6-randys-wishlist-cars/",
+        "label": "Radio Times — captures des véhicules de la liste de Randy"
       }
     ],
     "media": [
       {
         "src": "assets/randy-zones.svg",
-        "alt": "Infographie PIXEL des secteurs où chercher les voitures de Randy dans GTA 6",
-        "caption": "Repères par secteur : ce schéma aide à organiser la recherche, mais ne remplace pas les marqueurs précis de la carte interactive.",
+        "alt": "Schéma des grands secteurs de recherche des voitures de Randy dans Leonida",
+        "caption": "Vue d’ensemble des secteurs cités dans les guides ; les points précis sont indiqués dans les étapes du guide.",
         "afterHeading": "Les zones à connaître"
       },
       {
-        "src": "assets/randy-vehicles.svg",
-        "alt": "Illustration de quatre silhouettes automobiles représentant des modèles recherchés par Randy",
-        "caption": "Illustrations originales de repérage, non contractuelles : compare toujours les modèles aux photos envoyées par Randy dans le jeu.",
+        "src": "https://images.production.immediate.co.uk/volatile/sites/3/2026/11/gta-6-randys-wishlist-granforma-zorrusso-3830450.jpg?quality=90&fit=1600",
+        "alt": "Capture de jeu de GTA VI montrant la Granforma Zorrusso",
+        "caption": "Granforma Zorrusso — capture de GTA VI publiée par Radio Times.",
+        "afterHeading": "Reconnaître les modèles"
+      },
+      {
+        "src": "https://images.production.immediate.co.uk/volatile/sites/3/2026/11/gta-6-randys-wishlist-pegassi-vitello-56d09c8.jpg?quality=90&fit=1600",
+        "alt": "Capture de jeu de GTA VI montrant la Pegassi Vitello",
+        "caption": "Pegassi Vitello — capture de GTA VI publiée par Radio Times.",
+        "afterHeading": "Reconnaître les modèles"
+      },
+      {
+        "src": "https://images.production.immediate.co.uk/volatile/sites/3/2026/11/gta-6-randys-wishlist-invetero-coquette-d10-d826b4b.jpg?quality=90&fit=1600",
+        "alt": "Capture de jeu de GTA VI montrant la Invetero Coquette D10",
+        "caption": "Invetero Coquette D10 — capture de GTA VI publiée par Radio Times.",
+        "afterHeading": "Reconnaître les modèles"
+      },
+      {
+        "src": "https://images.production.immediate.co.uk/volatile/sites/3/2026/11/gta-6-randys-wishlist-pegassi-96-infernus-6dc4376.jpg?quality=90&fit=1600",
+        "alt": "Capture de jeu de GTA VI montrant la Pegassi '96 Infernus",
+        "caption": "Pegassi '96 Infernus — capture de GTA VI publiée par Radio Times.",
+        "afterHeading": "Reconnaître les modèles"
+      },
+      {
+        "src": "https://images.production.immediate.co.uk/volatile/sites/3/2026/11/gta-6-randys-wishlist-Pegassi-Tempesta-b99e3bd.jpg?quality=90&fit=1600",
+        "alt": "Capture de jeu de GTA VI montrant la Pegassi Tempesta",
+        "caption": "Pegassi Tempesta — capture de GTA VI publiée par Radio Times.",
+        "afterHeading": "Reconnaître les modèles"
+      },
+      {
+        "src": "https://images.production.immediate.co.uk/volatile/sites/3/2026/11/gta-6-randys-wishlist-ascot-paragon-648136c.jpg?quality=90&fit=1600",
+        "alt": "Capture de jeu de GTA VI montrant la Ascot Paragon",
+        "caption": "Ascot Paragon — capture de GTA VI publiée par Radio Times.",
+        "afterHeading": "Reconnaître les modèles"
+      },
+      {
+        "src": "https://images.production.immediate.co.uk/volatile/sites/3/2026/11/gta-6-randys-wishlist-bravado-banshee-ff3bbb9.jpg?quality=90&fit=1600",
+        "alt": "Capture de jeu de GTA VI montrant la Bravado Banshee",
+        "caption": "Bravado Banshee — capture de GTA VI publiée par Radio Times.",
+        "afterHeading": "Reconnaître les modèles"
+      },
+      {
+        "src": "https://images.production.immediate.co.uk/volatile/sites/3/2026/11/gta-6-randys-wishlist-bravado-gauntlet-hellfire-243b267.jpg?quality=90&fit=1600",
+        "alt": "Capture de jeu de GTA VI montrant la Bravado Gauntlet Hellfire",
+        "caption": "Bravado Gauntlet Hellfire — capture de GTA VI publiée par Radio Times.",
+        "afterHeading": "Reconnaître les modèles"
+      },
+      {
+        "src": "https://images.production.immediate.co.uk/volatile/sites/3/2026/11/gta-6-randys-wishlist-gallivanter-baller-st-d-2f17f3f.jpg?quality=90&fit=1600",
+        "alt": "Capture de jeu de GTA VI montrant la Gallivanter Baller ST-D",
+        "caption": "Gallivanter Baller ST-D — capture de GTA VI publiée par Radio Times.",
+        "afterHeading": "Reconnaître les modèles"
+      },
+      {
+        "src": "https://images.production.immediate.co.uk/volatile/sites/3/2026/11/gta-6-randys-wishlist-pfister-neon-a1b5a85.jpg?quality=90&fit=1600",
+        "alt": "Capture de jeu de GTA VI montrant la Pfister Neon",
+        "caption": "Pfister Neon — capture de GTA VI publiée par Radio Times.",
+        "afterHeading": "Reconnaître les modèles"
+      },
+      {
+        "src": "https://images.production.immediate.co.uk/volatile/sites/3/2026/11/gta-6-randys-wishlist-Mamba-GT-95fd620.jpg?quality=90&fit=1600",
+        "alt": "Capture de jeu de GTA VI montrant la Declasse '64 Mamba GT",
+        "caption": "Declasse '64 Mamba GT — capture de GTA VI publiée par Radio Times.",
+        "afterHeading": "Reconnaître les modèles"
+      },
+      {
+        "src": "https://images.production.immediate.co.uk/volatile/sites/3/2026/11/gta-6-randys-wishlist-Grotti-Itali-RSX-ca0b0f2.jpg?quality=90&fit=1600",
+        "alt": "Capture de jeu de GTA VI montrant la Grotti Itali RSX",
+        "caption": "Grotti Itali RSX — capture de GTA VI publiée par Radio Times.",
+        "afterHeading": "Reconnaître les modèles"
+      },
+      {
+        "src": "https://images.production.immediate.co.uk/volatile/sites/3/2026/11/gta-6-randys-wishlist-Ubermecht-Cypher-a348a37.jpg?quality=90&fit=1600",
+        "alt": "Capture de jeu de GTA VI montrant la Übermacht Cypher",
+        "caption": "Übermacht Cypher — capture de GTA VI publiée par Radio Times.",
+        "afterHeading": "Reconnaître les modèles"
+      },
+      {
+        "src": "https://images.production.immediate.co.uk/volatile/sites/3/2026/11/gta-6-randys-wishlist-piccia-furia-dff1b6b.jpg?quality=90&fit=1600",
+        "alt": "Capture de jeu de GTA VI montrant la Piccia Furia",
+        "caption": "Piccia Furia — capture de GTA VI publiée par Radio Times.",
+        "afterHeading": "Reconnaître les modèles"
+      },
+      {
+        "src": "https://images.production.immediate.co.uk/volatile/sites/3/2026/11/gta-6-randys-wishlist-benefactor-dubsta-39f2886.jpg?quality=90&fit=1600",
+        "alt": "Capture de jeu de GTA VI montrant la Benefactor Dubsta",
+        "caption": "Benefactor Dubsta — capture de GTA VI publiée par Radio Times.",
+        "afterHeading": "Reconnaître les modèles"
+      },
+      {
+        "src": "https://images.production.immediate.co.uk/volatile/sites/3/2026/11/gta-6-randys-wishlist-buckingham-jubilee-4308f3e.jpg?quality=90&fit=1600",
+        "alt": "Capture de jeu de GTA VI montrant la Buckingham Jubilee",
+        "caption": "Buckingham Jubilee — capture de GTA VI publiée par Radio Times.",
+        "afterHeading": "Reconnaître les modèles"
+      },
+      {
+        "src": "https://images.production.immediate.co.uk/volatile/sites/3/2026/11/gta-6-randys-wishlist-buckingham-windsor-drop-4fc6160.jpg?quality=90&fit=1600",
+        "alt": "Capture de jeu de GTA VI montrant la Buckingham Windsor Drop",
+        "caption": "Buckingham Windsor Drop — capture de GTA VI publiée par Radio Times.",
+        "afterHeading": "Reconnaître les modèles"
+      },
+      {
+        "src": "https://images.production.immediate.co.uk/volatile/sites/3/2026/11/gta-6-randys-wishlist-grotti-Carbonizzare-a9b0f9a.jpg?quality=90&fit=1600",
+        "alt": "Capture de jeu de GTA VI montrant la Grotti Carbonizzare",
+        "caption": "Grotti Carbonizzare — capture de GTA VI publiée par Radio Times.",
+        "afterHeading": "Reconnaître les modèles"
+      },
+      {
+        "src": "https://images.production.immediate.co.uk/volatile/sites/3/2026/11/gta-6-randys-wishlist-Pegassi-Toros-2d990bf.jpg?quality=90&fit=1600",
+        "alt": "Capture de jeu de GTA VI montrant la Pegassi Toros",
+        "caption": "Pegassi Toros — capture de GTA VI publiée par Radio Times.",
+        "afterHeading": "Reconnaître les modèles"
+      },
+      {
+        "src": "https://images.production.immediate.co.uk/volatile/sites/3/2026/11/gta-6-randys-wishlist-Ocelot-Jugular-8e36ab8.jpg?quality=90&fit=1600",
+        "alt": "Capture de jeu de GTA VI montrant la Ocelot Jugular",
+        "caption": "Ocelot Jugular — capture de GTA VI publiée par Radio Times.",
+        "afterHeading": "Reconnaître les modèles"
+      },
+      {
+        "src": "https://images.production.immediate.co.uk/volatile/sites/3/2026/11/gta-6-randys-wishlist-truffade-thrax-af1e4ea.jpg?quality=90&fit=1600",
+        "alt": "Capture de jeu de GTA VI montrant la Truffade Thrax",
+        "caption": "Truffade Thrax — capture de GTA VI publiée par Radio Times.",
         "afterHeading": "Reconnaître les modèles"
       }
     ]
