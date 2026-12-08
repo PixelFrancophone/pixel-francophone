@@ -387,7 +387,7 @@ for route in atlas_routes:
 <p>For the detailed controls and evidence method, read the <a href="/pixel-francophone/atlas/documentation/">Atlas documentation</a>. For cartography, dataset revisions and attribution, consult the <a href="/pixel-francophone/atlas/credits/">map sources and credits</a>.</p>
 </section>"""
         content = content.replace("</article>", atlas_guide + "</article>", 1)
-    canonical_tag = f'<link rel="canonical" href="{canonical}>'
+    canonical_tag = f'<link rel="canonical" href="{canonical}">'
     if '<link rel="canonical"' in content:
         content = re.sub(r'<link rel="canonical"[^>]*>', lambda _: canonical_tag, content, count=1, flags=re.I)
     else:
