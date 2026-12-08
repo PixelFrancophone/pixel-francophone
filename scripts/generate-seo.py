@@ -19,7 +19,7 @@ NOINDEX_DESCRIPTIONS = {
     "communaute.html": "Accédez aux échanges et aux activités de la communauté PIXEL FRANCOPHONE.",
     "article.html": "Consultez les articles et guides de PIXEL FRANCOPHONE sur GTA VI et les jeux vidéo.",
 }
-PUBLIC = ("index.html", "actualites.html", "guides.html", "cartes.html", "carte-leonida.html", "personnages.html", "apropos.html", "mentions-legales.html", "contact.html")
+PUBLIC = ("index.html", "actualites.html", "mises-a-jour-gta-6.html", "guides.html", "cartes.html", "carte-leonida.html", "personnages.html", "apropos.html", "mentions-legales.html", "contact.html")
 
 def esc(value):
     return html.escape(str(value or ""), quote=True)
