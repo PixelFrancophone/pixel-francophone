@@ -36,7 +36,7 @@ def article_html(a, all_articles):
         "gta-vi-reglages-metriques-francais": "GTA VI : kilomètres, Celsius et heure sur 24 h",
         "bande-originale-gta-vi-34-morceaux": "GTA VI : l’album passe à 57 titres",
         "bien-commencer-gta-6": "GTA 6 : bien commencer à Leonida, guide pratique",
-        "comparer-vehicules-gta-6": "GTA VI : comparer les véhicules sans stats inventées",
+        "comparer-vehicules-gta-6": "GTA 6 : comparer les véhicules rares",
         "gta-vi-disponible-leonida-ouvre-ses-portes": "GTA VI : Leonida ouvre ses portes",
         "gta-6-plateformes-editions-ps5-xbox": "GTA 6 : plateformes, éditions et version Ultimate",
         "gta-6-liste-randy-emplacements-voitures-recompenses": "GTA 6 : voitures de Randy, emplacements et récompenses",
