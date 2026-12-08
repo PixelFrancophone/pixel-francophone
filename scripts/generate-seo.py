@@ -147,8 +147,16 @@ def article_html(a, all_articles):
         "publisher": {"@type": "Organization", "name": "PIXEL FRANCOPHONE", "logo": {"@type": "ImageObject", "url": BASE + "/pixel-logo-final.png"}},
         "isAccessibleForFree": True
     }
-    if image_url:
-        schema["image"] = [image_url]
+    schema_images = [image_url] if image_url else []
+    for media_item in (a.get("media") or []):
+        media_src = media_item.get("src")
+        if media_src:
+            if not re.match(r"^(?:https?:)?//|^data:", media_src, re.I):
+                media_src = BASE + "/" + media_src.lstrip("./")
+            if media_src not in schema_images:
+                schema_images.append(media_src)
+    if schema_images:
+        schema["image"] = schema_images
     og_image_meta = f'<meta property="og:image" content="{image}">' if image_url else ""
     twitter_image_meta = f'<meta name="twitter:image" content="{image}">' if image_url else ""
     parent_name = "Guides GTA VI" if a.get("type") == "guide" or a.get("category") == "Guides & astuces" else "Actualités"
