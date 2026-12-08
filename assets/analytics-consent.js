@@ -2,6 +2,7 @@
   "use strict";
   const MEASUREMENT_ID = "G-7ME4RXK8B1";
   const CONSENT_KEY = "pixel_ga4_consent_v1";
+  const COUNTER_OPTOUT_KEY = "pixel_aggregate_counter_optout_v1";
   let choice = null;
   try { choice = localStorage.getItem(CONSENT_KEY); } catch (_) {}
 
@@ -109,7 +110,26 @@
       const heading = document.createElement("h2");
       heading.textContent = "Mesure d’audience";
       const paragraph = document.createElement("p");
-      paragraph.textContent = "Avec votre accord, Google Analytics mesure la fréquentation et les pages consultées afin de nous aider à améliorer le site. Google Analytics reste désactivé tant que vous n’avez pas fait votre choix, que vous pourrez modifier à tout moment.";
+      paragraph.textContent = "Avec votre accord, Google Analytics mesure la fréquentation et les pages consultées. Il reste désactivé tant que vous n’avez pas accepté.";
+      const counterInfo = document.createElement("p");
+      counterInfo.textContent = "Séparément, un compteur interne ajoute un total quotidien lorsqu’un onglet reste visible au moins une seconde. Il ne crée aucun identifiant de visiteur ni historique individuel et fonctionne même si vous refusez Google Analytics. Vous pouvez vous y opposer ci-dessous.";
+      const counterOptOut = document.createElement("button");
+      counterOptOut.type = "button";
+      counterOptOut.className = "px-counter-optout";
+      let counterDisabled = false;
+      try { counterDisabled = localStorage.getItem(COUNTER_OPTOUT_KEY) === "1"; } catch (_) {}
+      counterOptOut.textContent = counterDisabled ? "Réactiver le compteur anonyme" : "M’opposer au compteur anonyme";
+      counterOptOut.style.cssText = "display:block;margin:0 0 12px;border:1px solid #ded2e9;border-radius:9px;padding:10px 12px;background:#fff;color:#34283f;font:700 12px Inter,Arial,sans-serif;cursor:pointer;";
+      counterOptOut.addEventListener("click", () => {
+        let disabled = false;
+        try {
+          disabled = localStorage.getItem(COUNTER_OPTOUT_KEY) !== "1";
+          if (disabled) localStorage.setItem(COUNTER_OPTOUT_KEY, "1");
+          else localStorage.removeItem(COUNTER_OPTOUT_KEY);
+        } catch (_) {}
+        counterOptOut.textContent = disabled ? "Réactiver le compteur anonyme" : "M’opposer au compteur anonyme";
+        window.dispatchEvent(new CustomEvent("pixel:aggregate-counter-preference", { detail: { optedOut: disabled } }));
+      });
       const policy = document.createElement("a");
       policy.href = "/pixel-francophone/mentions-legales.html#mesure-audience-google";
       policy.textContent = "En savoir plus sur les données utilisées";
@@ -125,7 +145,7 @@
       accept.textContent = "Accepter";
       accept.addEventListener("click", () => saveConsent("accepted"));
       actions.append(refuse, accept);
-      panel.append(heading, paragraph, policy, actions);
+      panel.append(heading, paragraph, counterInfo, counterOptOut, policy, actions);
       wrap.insertBefore(panel, manage);
       manage.setAttribute("aria-expanded", "true");
     }
