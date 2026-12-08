@@ -7,6 +7,32 @@
   const COUNTED_KEY = "pixel_qualified_visit_counted_v1";
   const REQUIRED_VISIBLE_MS = 1000;
 
+  const numberFormat = new Intl.NumberFormat("fr-FR");
+  async function refreshPublicTotals() {
+    try {
+      const response = await fetch(ENDPOINT, {
+        method: "GET",
+        mode: "cors",
+        headers: { "apikey": PUBLISHABLE_KEY },
+        credentials: "omit",
+        cache: "no-store"
+      });
+      if (!response.ok) return;
+      const totals = await response.json();
+      document.querySelectorAll("[data-pixel-visit-today]").forEach(node => {
+        node.textContent = numberFormat.format(Number(totals.today) || 0);
+      });
+      document.querySelectorAll("[data-pixel-visit-total]").forEach(node => {
+        node.textContent = numberFormat.format(Number(totals.total) || 0);
+      });
+    } catch (_) {
+      // Keep placeholders if the public aggregate endpoint is unavailable.
+    }
+  }
+
+  // The public aggregate is readable regardless of the analytics-cookie choice.
+  void refreshPublicTotals();
+
   function optedOut() {
     try { return localStorage.getItem(OPT_OUT_KEY) === "1"; }
     catch (_) { return false; }
@@ -56,6 +82,8 @@
       body: "{}",
       keepalive: true,
       credentials: "omit"
+    }).then(response => {
+      if (response.ok) void refreshPublicTotals();
     }).catch(() => {
       // No retry: a failed request must not create repeated counts.
     });
