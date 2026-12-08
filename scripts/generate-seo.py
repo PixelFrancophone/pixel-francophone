@@ -366,6 +366,30 @@ for rel in PUBLIC:
     if (ROOT / rel).exists():
         loc = BASE + "/" if rel == "index.html" else BASE + "/" + rel
         entries.append(f"<url><loc>{loc}</loc></url>")
+
+# Normalize canonical URLs for the separately built Atlas and expose its public routes.
+atlas_routes = ("", "about/", "documentation/", "credits/", "contributing/", "changelog/", "licenses/")
+atlas_urls = []
+for route in atlas_routes:
+    page = ROOT / "atlas" / route / "index.html"
+    if not page.exists():
+        continue
+    canonical = BASE + "/atlas/" + route
+    content = page.read_text(encoding="utf-8")
+    canonical_tag = f'<link rel="canonical" href="{canonical}">'
+    if '<link rel="canonical"' in content:
+        content = re.sub(r'<link rel="canonical"[^>]*>', lambda _: canonical_tag, content, count=1, flags=re.I)
+    else:
+        content = content.replace("</head>", canonical_tag + "</head>", 1)
+    og_url_tag = f'<meta property="og:url" content="{canonical}">'
+    if '<meta property="og:url"' in content:
+        content = re.sub(r'<meta property="og:url"[^>]*>', lambda _: og_url_tag, content, count=1, flags=re.I)
+    else:
+        content = content.replace("</head>", og_url_tag + "</head>", 1)
+    page.write_text(content, encoding="utf-8")
+    atlas_urls.append(canonical)
+    entries.append(f"<url><loc>{canonical}</loc></url>")
+
 for a in published:
     loc = BASE + "/articles/" + a["slug"] + "/"
     lastmod = f"<lastmod>{esc(a['updated'])}</lastmod>" if a.get("updated") else ""
@@ -378,6 +402,7 @@ text_urls = [
     for rel in PUBLIC if (ROOT / rel).exists()
 ]
 text_urls.extend(BASE + "/articles/" + a["slug"] + "/" for a in published)
+text_urls.extend(atlas_urls)
 (ROOT / "sitemap.txt").write_text("\n".join(text_urls) + "\n", encoding="utf-8")
 (ROOT / "robots.txt").write_text(
     f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/sitemap.txt\n",
