@@ -6,8 +6,8 @@
     "type": "news",
     "universe": "GTA VI",
     "excerpt": "Une vidéo montre un pigeon figé dans GTA 6 avant un crash. Mais le clip date du 27 novembre 2026, avant le correctif du 30 novembre sur les animaux immobiles.",
-    "image": "assets/gta6-pigeon-editorial.svg",
-    "imageAlt": "Illustration originale d’un pigeon figé au-dessus de Leonida, avec des fragments graphiques évoquant un bug.",
+    "image": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_27.0d2e~w_r93hmh.jpg?akim=1&imdensity=1&imwidth=1600",
+    "imageAlt": "Capture officielle de Vice City dans GTA VI, utilisée comme illustration de contexte ; elle ne montre pas le pigeon du clip viral.",
     "published": true,
     "date": "2026-12-08",
     "updated": "2026-12-08",
@@ -45,6 +45,10 @@
       {
         "url": "https://rockstarintel.com/gta-vi-has-a-bird-that-can-crash-the-entire-game/",
         "label": "RockstarINTEL — récit de la séquence virale"
+      },
+      {
+        "url": "https://www.rockstargames.com/VI/media/screenshots",
+        "label": "Rockstar Games — galerie officielle de captures d’écran GTA VI"
       }
     ],
     "seoTitle": "GTA 6 : le pigeon qui faisait planter le jeu, vidéo et patch",
@@ -60,10 +64,10 @@
     "heroLabel": "LE PIGEON BUGUÉ",
     "media": [
       {
-        "src": "assets/gta6-pigeon-timeline.svg",
-        "alt": "Chronologie : vidéo du 27 novembre, correctif du 30 novembre, cas précis non confirmé",
-        "caption": "La vidéo précède le correctif du 30 novembre ; les notes ne nomment pas le pigeon.",
-        "afterHeading": "Le patch du 30 novembre a-t-il corrigé le pigeon figé ?"
+        "src": "https://www.rockstargames.com/VI/_next/static/media/Mount_Kalaga_National_Park_02.0f24dhopdprvx.jpg?akim=1&imdensity=1&imwidth=1600",
+        "alt": "Capture officielle du parc national du mont Kalaga dans GTA VI, montrant un environnement naturel de Leonida.",
+        "caption": "Autre capture officielle de GTA VI : un aperçu de la faune et des paysages de Leonida. Cette image n’est pas une capture du bug du pigeon.",
+        "afterHeading": "Le clin d’œil « Birds Aren’t Real » dans Leonida"
       }
     ]
   },
@@ -74,8 +78,8 @@
     "type": "news",
     "universe": "GTA VI",
     "excerpt": "Le correctif GTA 6 du 8 décembre 2026 s’attaque à trois missions bloquées, aux sauvegardes automatiques et à plusieurs bugs sur PS5 et Xbox. Voici les changements rapportés.",
-    "image": "assets/gta6-patch-december-editorial.svg",
-    "imageAlt": "Illustration éditoriale d’une mise à jour dans une ville côtière nocturne de Leonida.",
+    "image": "https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_Robbery_landscape.09c8a~do21h4p.jpg?akim=1&imdensity=1&imwidth=1600",
+    "imageAlt": "Capture officielle de GTA VI montrant Jason et Lucia dans une scène de braquage.",
     "published": true,
     "date": "2026-12-08",
     "updated": "2026-12-08",
@@ -117,6 +121,10 @@
       {
         "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
         "label": "Rockstar Support — notes officielles de la mise à jour précédente du 30 novembre"
+      },
+      {
+        "url": "https://www.rockstargames.com/VI/media/screenshots",
+        "label": "Rockstar Games — galerie officielle de captures d’écran GTA VI"
       }
     ],
     "seoTitle": "GTA 6 : patch du 8 décembre, missions et correctifs",
@@ -133,9 +141,9 @@
     ],
     "media": [
       {
-        "src": "assets/gta6-patch-missions.svg",
-        "alt": "Infographie des missions Fully Catered, Power Play et The Cartel Heist",
-        "caption": "Les trois missions citées dans les comptes rendus du 8 décembre.",
+        "src": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_20.18c75478u52nf.jpg?akim=1&imdensity=1&imwidth=1600",
+        "alt": "Capture officielle de Vice City dans GTA VI, issue de la galerie Rockstar.",
+        "caption": "Capture d’écran officielle de GTA VI — Rockstar Games. Image de contexte, et non capture des missions corrigées.",
         "afterHeading": "GTA 6 : que contient le patch du 8 décembre 2026 ?"
       }
     ]
