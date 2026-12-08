@@ -376,7 +376,18 @@ for route in atlas_routes:
         continue
     canonical = BASE + "/atlas/" + route
     content = page.read_text(encoding="utf-8")
-    canonical_tag = f'<link rel="canonical" href="{canonical}">'
+    if not route:
+        atlas_guide = """<section class="atlas-seo-guide" aria-labelledby="atlas-use-title">
+<h2 id="atlas-use-title">How to use the GTA 6 Leonida map</h2>
+<p>Search by landmark name, category, tag or source identifier. Use the filters to narrow the results, then select a marker to inspect its record, coordinates, source references and uncertainty label. The Atlas uses a shared in-game coordinate plane; its X and Y values are not real-world latitude and longitude. A place record can describe an identity or an estimated position, so read the source notes before treating a location as confirmed.</p>
+<h2>Understand the evidence labels</h2>
+<p><strong>Confirmed</strong> means an official visual source supports the identity or existence of a place; it does not automatically confirm its community-mapped position. <strong>Supported</strong> identifies a community record with usable source context. <strong>Approximate</strong> marks an estimated position, generalized cartography or reconstructed geometry. <strong>Unknown</strong> means that a name, coordinate or source detail is missing or uncertain. These labels explain the evidence available; they are not a score and should not be treated as interchangeable.</p>
+<h2>Save your personal discoveries</h2>
+<p>Use the Atlas as a guest to keep favorites, notes, collections and personal markers in this browser. Personal edits are stored locally in IndexedDB and remain separate from the public source catalogue. Export a versioned JSON backup to preserve your work or move it to another browser. Clearing this site's local data can remove those records, so keep a backup if the notes matter to you.</p>
+<p>For the detailed controls and evidence method, read the <a href="/pixel-francophone/atlas/documentation/">Atlas documentation</a>. For cartography, dataset revisions and attribution, consult the <a href="/pixel-francophone/atlas/credits/">map sources and credits</a>.</p>
+</section>"""
+        content = content.replace("</article>", atlas_guide + "</article>", 1)
+    canonical_tag = f'<link rel="canonical" href="{canonical}>'
     if '<link rel="canonical"' in content:
         content = re.sub(r'<link rel="canonical"[^>]*>', lambda _: canonical_tag, content, count=1, flags=re.I)
     else:
