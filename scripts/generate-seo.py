@@ -61,14 +61,17 @@ def article_html(a, all_articles):
             heading_id = f"section-{len(heading_items) + 1}"
             heading_items.append((heading_id, block))
             body.append(f'<h2 id="{heading_id}">{esc(block)}</h2>')
-            for media_item in (a.get("media") or []):
-                if media_item.get("afterHeading") == block and media_item.get("src"):
+            matching_media = [m for m in (a.get("media") or []) if m.get("afterHeading") == block and m.get("src")]
+            if matching_media:
+                figures = []
+                for media_item in matching_media:
                     media_src = media_item["src"]
                     if not re.match(r"^(?:https?:)?//|^data:", media_src, re.I):
                         media_src = BASE + "/" + media_src.lstrip("./")
-                    body.append(
-                        f'<figure class="inline-media"><img loading="lazy" decoding="async" src="{esc(media_src)}" alt="{esc(media_item.get("alt") or block)}"><figcaption>{esc(media_item.get("caption") or "")}</figcaption></figure>'
+                    figures.append(
+                        f'<figure><img loading="lazy" decoding="async" src="{esc(media_src)}" alt="{esc(media_item.get("alt") or block)}"><figcaption>{esc(media_item.get("caption") or "")}</figcaption></figure>'
                     )
+                body.append('<div class="gallery vehicle-gallery">' + "".join(figures) + '</div>')
         elif len(block.splitlines()) > 1 and all(line.strip().startswith("- ") for line in block.splitlines()):
             items = "".join(
                 f"<li>{inline(line.strip()[2:])}</li>"
