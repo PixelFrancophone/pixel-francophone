@@ -3,6 +3,8 @@ name: Build and deploy PixelFrancophone with Leonida Atlas
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -220,5 +222,6 @@ jobs:
         run: sleep 10
 
       - name: Deploy to GitHub Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         id: deployment
         uses: actions/deploy-pages@v5
