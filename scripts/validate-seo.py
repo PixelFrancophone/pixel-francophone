@@ -1,21 +1,43 @@
 #!/usr/bin/env python3
-"""Validate generated JSON-LD blocks before publishing the site."""
+"""Validate generated structured data, canonical metadata and sitemap coverage."""
 import json
+import re
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "_site"
+BASE = "https://pixelfrancophone.github.io/pixel-francophone"
+PUBLIC = (
+    "index.html", "actualites.html", "mises-a-jour-gta-6.html",
+    "guides.html", "cartes.html", "carte-leonida.html",
+    "personnages.html", "apropos.html", "mentions-legales.html", "contact.html",
+)
+NOINDEX = (
+    "compte.html", "profil.html", "abonnements.html", "abonnes.html",
+    "fil-activite.html", "communaute.html", "article.html",
+)
 
-class JsonLdParser(HTMLParser):
+class PageParser(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.in_jsonld = False
-        self.buffer = []
-        self.blocks = []
+        self.canonicals, self.robots = [], []
+        self.titles = self.descriptions = 0
+        self.in_jsonld, self.buffer, self.blocks = False, [], []
 
     def handle_starttag(self, tag, attrs):
-        if tag.lower() == "script":
-            attrs = dict(attrs)
+        attrs, tag = dict(attrs), tag.lower()
+        if tag == "link" and attrs.get("rel", "").lower() == "canonical":
+            self.canonicals.append(attrs.get("href", ""))
+        elif tag == "meta":
+            name = attrs.get("name", "").lower()
+            if name == "robots":
+                self.robots.append(attrs.get("content", "").lower())
+            elif name == "description" and attrs.get("content", "").strip():
+                self.descriptions += 1
+        elif tag == "title":
+            self.titles += 1
+        elif tag == "script":
             self.in_jsonld = attrs.get("type", "").lower() == "application/ld+json"
             if self.in_jsonld:
                 self.buffer = []
@@ -27,20 +49,102 @@ class JsonLdParser(HTMLParser):
     def handle_endtag(self, tag):
         if tag.lower() == "script" and self.in_jsonld:
             self.blocks.append("".join(self.buffer))
-            self.in_jsonld = False
-            self.buffer = []
+            self.in_jsonld, self.buffer = False, []
 
-checked = 0
+def fail(message):
+    raise SystemExit("SEO validation failed: " + message)
+
+if not ROOT.is_dir():
+    fail(f"generated site directory not found: {ROOT}")
+
+canonical_urls = set()
+for rel in PUBLIC:
+    page = ROOT / rel
+    if not page.is_file():
+        fail(f"public page is missing: {rel}")
+    parser = PageParser()
+    parser.feed(page.read_text(encoding="utf-8"))
+    expected = BASE + ("/" if rel == "index.html" else "/" + rel)
+    if parser.canonicals != [expected]:
+        fail(f"{rel}: expected exactly one canonical {expected!r}, got {parser.canonicals!r}")
+    if parser.titles != 1 or parser.descriptions != 1:
+        fail(f"{rel}: expected exactly one title and one non-empty meta description")
+    if any("noindex" in value for value in parser.robots):
+        fail(f"{rel}: public page is marked noindex")
+    canonical_urls.add(expected)
+
+for rel in NOINDEX:
+    page = ROOT / rel
+    if page.is_file():
+        parser = PageParser()
+        parser.feed(page.read_text(encoding="utf-8"))
+        if not any("noindex" in value for value in parser.robots):
+            fail(f"{rel}: expected a noindex robots directive")
+
+articles_file = ROOT / "content" / "articles.json"
+if not articles_file.is_file():
+    fail("content/articles.json is missing from generated site")
+articles = json.loads(articles_file.read_text(encoding="utf-8"))
+slugs = [a.get("slug") for a in articles if a.get("published") is True]
+if any(not slug for slug in slugs) or len(slugs) != len(set(slugs)):
+    fail("published articles contain an empty or duplicate slug")
+
+for slug in slugs:
+    page = ROOT / "articles" / slug / "index.html"
+    if not page.is_file():
+        fail(f"static article page is missing: {slug}")
+    parser = PageParser()
+    parser.feed(page.read_text(encoding="utf-8"))
+    expected = f"{BASE}/articles/{slug}/"
+    if parser.canonicals != [expected]:
+        fail(f"article {slug}: expected exactly one canonical {expected!r}")
+    if any("noindex" in value for value in parser.robots):
+        fail(f"article {slug}: page is marked noindex")
+    canonical_urls.add(expected)
+
+checked_jsonld = 0
 for page in ROOT.rglob("*.html"):
-    parser = JsonLdParser()
+    parser = PageParser()
     parser.feed(page.read_text(encoding="utf-8"))
     for index, block in enumerate(parser.blocks, 1):
         try:
             json.loads(block)
         except json.JSONDecodeError as error:
-            raise SystemExit(f"Invalid JSON-LD in {page} block {index}: {error}")
-        checked += 1
+            fail(f"invalid JSON-LD in {page.relative_to(ROOT)} block {index}: {error}")
+        checked_jsonld += 1
+if checked_jsonld == 0:
+    fail("no JSON-LD blocks found in generated HTML")
 
-if checked == 0:
-    raise SystemExit("No JSON-LD blocks found in generated HTML.")
-print(f"JSON-LD validation passed: {checked} structured-data blocks parsed.")
+sitemap_path = ROOT / "sitemap.xml"
+if not sitemap_path.is_file():
+    fail("sitemap.xml is missing")
+try:
+    sitemap_root = ET.parse(sitemap_path).getroot()
+except ET.ParseError as error:
+    fail(f"sitemap.xml is not valid XML: {error}")
+ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+sitemap_urls = [
+    node.text.strip() for node in sitemap_root.findall(".//sm:loc", ns)
+    if node.text and node.text.strip()
+]
+if not sitemap_urls:
+    fail("sitemap.xml contains no URL entries")
+if len(sitemap_urls) != len(set(sitemap_urls)):
+    fail("sitemap.xml contains duplicate URL entries")
+for url in sitemap_urls:
+    if not re.match(r"^https://[^/?#]+/[^?#]*$", url):
+        fail(f"sitemap URL is not an absolute clean HTTPS URL: {url}")
+missing = sorted(canonical_urls - set(sitemap_urls))
+if missing:
+    fail("canonical public pages missing from sitemap.xml: " + ", ".join(missing))
+
+robots_path = ROOT / "robots.txt"
+if not robots_path.is_file():
+    fail("robots.txt is missing")
+if f"Sitemap: {BASE}/sitemap.xml" not in robots_path.read_text(encoding="utf-8"):
+    fail("robots.txt does not reference the canonical sitemap.xml")
+
+print(
+    f"SEO validation passed: {len(PUBLIC)} public pages, {len(slugs)} static articles, "
+    f"{len(sitemap_urls)} sitemap URLs, {checked_jsonld} JSON-LD blocks."
+)
