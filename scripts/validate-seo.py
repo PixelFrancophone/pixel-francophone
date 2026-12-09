@@ -69,6 +69,26 @@ def fail(message):
 if not ROOT.is_dir():
     fail(f"generated site directory not found: {ROOT}")
 
+# Guard against accidental truncation of the interactive Leonida map page.
+map_page = ROOT / "carte-leonida.html"
+if not map_page.is_file():
+    fail("interactive Leonida map page is missing")
+map_html = map_page.read_text(encoding="utf-8")
+required_map_features = (
+    "const map=L.map('map'",
+    "mapFilters",
+    "mapNearby",
+    "mapMeasure",
+    "exportMapBackup",
+    "importMapBackup",
+    "initCloudSync",
+    "renderWeapons.importState",
+    "renderWaink.importState",
+)
+missing_map_features = [feature for feature in required_map_features if feature not in map_html]
+if missing_map_features:
+    fail("interactive Leonida map is missing expected features: " + ", ".join(missing_map_features))
+
 canonical_urls = set()
 for rel in PUBLIC:
     page = ROOT / rel
