@@ -14,6 +14,8 @@ PUBLIC = (
     "guides.html", "cartes.html", "carte-leonida.html",
     "personnages.html", "apropos.html", "mentions-legales.html", "contact.html",
 )
+ATLAS_ROUTES = ("", "about/", "documentation/", "credits/", "contributing/", "changelog/", "licenses/")
+
 NOINDEX = (
     "compte.html", "profil.html", "abonnements.html", "abonnes.html",
     "fil-activite.html", "communaute.html", "article.html",
@@ -22,7 +24,7 @@ NOINDEX = (
 class PageParser(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.canonicals, self.robots = [], []
+        self.canonicals, self.robots, self.og_urls = [], [], []
         self.titles = self.descriptions = 0
         self.in_head = False
         self.in_jsonld, self.buffer, self.blocks = False, [], []
@@ -36,6 +38,8 @@ class PageParser(HTMLParser):
                 self.canonicals.append(attrs.get("href", ""))
             elif tag == "meta":
                 name = attrs.get("name", "").lower()
+                if attrs.get("property", "").lower() == "og:url":
+                    self.og_urls.append(attrs.get("content", ""))
                 if name == "robots":
                     self.robots.append(attrs.get("content", "").lower())
                 elif name == "description" and attrs.get("content", "").strip():
@@ -120,6 +124,21 @@ for article in (a for a in articles if a.get("published") is True):
     if source_url and not re.match(r"^https://", source_url, re.I):
         fail(f"{slug}: sourceUrl must use HTTPS")
 
+for route in ATLAS_ROUTES:
+    page = ROOT / "atlas" / route / "index.html"
+    if not page.is_file():
+        fail(f"Atlas public route is missing: atlas/{route}index.html")
+    parser = PageParser()
+    parser.feed(page.read_text(encoding="utf-8"))
+    expected = BASE + "/atlas/" + route
+    if parser.canonicals != [expected]:
+        fail(f"Atlas route {route!r}: expected exactly one canonical {expected!r}")
+    if parser.og_urls != [expected]:
+        fail(f"Atlas route {route!r}: expected exactly one og:url {expected!r}")
+    if not any("index" in value and "noindex" not in value for value in parser.robots):
+        fail(f"Atlas route {route!r}: expected an indexable robots directive")
+    canonical_urls.add(expected)
+
 for slug in slugs:
     page = ROOT / "articles" / slug / "index.html"
     if not page.is_file():
@@ -177,5 +196,5 @@ if f"Sitemap: {BASE}/sitemap.xml" not in robots_path.read_text(encoding="utf-8")
 
 print(
     f"SEO validation passed: {len(PUBLIC)} public pages, {len(slugs)} static articles, "
-    f"{len(sitemap_urls)} sitemap URLs, {checked_jsonld} JSON-LD blocks."
+    f"{len(ATLAS_ROUTES)} Atlas routes, {len(sitemap_urls)} sitemap URLs, {checked_jsonld} JSON-LD blocks."
 )
