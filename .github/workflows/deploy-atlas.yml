@@ -241,11 +241,138 @@ jobs:
           mkdir -p _site
           tar --exclude='./.git' --exclude='./.github' --exclude='./_site' -cf - . | tar -xf - -C _site
 
+      - name: Checkout Leonida Atlas
+        uses: actions/checkout@v5
+        with:
+          repository: lmdatech/gta6-leonida-atlas
+          ref: main
+          path: atlas-source
+
+      - name: Normalize Atlas public route canonicals
+        working-directory: atlas-source
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          replacements = {
+              "src/app/seo.ts": (
+                  'const path = project ? `${prefix}/${relative}` : `${prefix}/`;',
+                  'const path = project ? `${prefix}/${relative}/` : `${prefix}/`;',
+              ),
+              "src/features/explorer/public-path.ts": (
+                  'return publicPath(encodeURIComponent(page));',
+                  'return publicPath(page ? `${encodeURIComponent(page)}/` : "");',
+              ),
+              "src/app/App.tsx": (
+                  ': `${import.meta.env.BASE_URL}about`;',
+                  ': `${import.meta.env.BASE_URL}about/`;',
+              ),
+          }
+          for name, (old, new) in replacements.items():
+              path = Path(name)
+              source = path.read_text(encoding="utf-8")
+              assert old in source, f"Expected SEO route source not found in {name}"
+              path.write_text(source.replace(old, new, 1), encoding="utf-8")
+          PY
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v5
+        with:
+          version: 10.6.5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22.13.1
+          cache: pnpm
+          cache-dependency-path: atlas-source/pnpm-lock.yaml
+
+      - name: Install Atlas dependencies
+        working-directory: atlas-source
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Atlas for its subdirectory
+        working-directory: atlas-source
+        env:
+          ATLAS_BASE_PATH: /pixel-francophone/atlas/
+          ATLAS_OUT_DIR: dist
+          VITE_ATLAS_SITE_ORIGIN: https://pixelfrancophone.github.io
+        run: pnpm run build
+
+      - name: Add Atlas to PixelFrancophone
+        run: |
+          test -f atlas-source/dist/index.html
+          mkdir -p _site/atlas
+          cp -a atlas-source/dist/. _site/atlas/
+          touch _site/.nojekyll _site/atlas/.nojekyll
+          test -f _site/atlas/index.html
+
       - name: Validate SEO generator syntax
-        run: python3 -m py_compile scripts/generate-seo.py scripts/validate-seo.py
+        run: python3 -m py_compile scripts/generate-seo.py scripts/validate-seo.py scripts/inject-visitor-counter.py
 
       - name: Generate static SEO pages and sitemap
         run: python3 scripts/generate-seo.py
 
-      - name: Validate public pages, articles, canonicals and sitemap
+      - name: Create alternate sitemap filename
+        run: cp _site/sitemap.xml _site/sitemap-pixel.xml
+
+      - name: Create sitemap index
+        run: |
+          cat > _site/sitemap-index.xml <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+            <sitemap>
+              <loc>https://pixelfrancophone.github.io/pixel-francophone/sitemap-pixel.xml</loc>
+            </sitemap>
+          </sitemapindex>
+          EOF
+
+      - name: Validate public pages, articles, Atlas routes and sitemap
         run: python3 scripts/validate-seo.py
+
+      - name: Install privacy controls
+        run: python3 scripts/inject-visitor-counter.py
+
+      - name: Validate browser scripts
+        run: |
+          node --check assets/analytics-consent.js
+          node --check assets/qualified-visit-counter.js
+
+      - name: Validate deployment artifact parity
+        run: |
+          python3 - <<'PY'
+          import json
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          root = Path("_site")
+          base = "https://pixelfrancophone.github.io/pixel-francophone"
+          ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          sitemap = ET.parse(root / "sitemap.xml").getroot()
+          urls = [node.text for node in sitemap.findall("s:url/s:loc", ns)]
+          assert len(urls) == 39, f"Expected 39 canonical URLs (10 pages, 7 Atlas routes, 22 articles), got {len(urls)}"
+          assert len(urls) == len(set(urls)), "Sitemap contains duplicate URLs"
+          for name in ("sitemap-pixel.xml", "sitemap-index.xml", "sitemap.txt", "robots.txt", "feed.xml"):
+              assert (root / name).is_file(), f"Missing generated file: {name}"
+          index = ET.parse(root / "sitemap-index.xml").getroot()
+          index_urls = [node.text for node in index.findall("s:sitemap/s:loc", ns)]
+          assert index_urls == [base + "/sitemap-pixel.xml"], f"Unexpected sitemap index targets: {index_urls}"
+          text_urls = (root / "sitemap.txt").read_text(encoding="utf-8").splitlines()
+          assert len(text_urls) == len(urls) and len(text_urls) == len(set(text_urls)), "Text sitemap does not match XML sitemap"
+          assert set(text_urls) == set(urls), "Text and XML sitemaps contain different URLs"
+          articles = json.loads((root / "content/articles.json").read_text(encoding="utf-8"))
+          published = [a for a in articles if a.get("published") is True and a.get("slug")]
+          assert len(published) == 22, f"Expected 22 published articles, got {len(published)}"
+          feed = ET.parse(root / "feed.xml").getroot()
+          atom = {"a": "http://www.w3.org/2005/Atom"}
+          entries = {x.findtext("a:id", namespaces=atom) for x in feed.findall("a:entry", atom)}
+          for article in published:
+              assert f'{base}/articles/{article["slug"]}/' in entries, f"Atom feed missing {article['slug']}"
+          robots = (root / "robots.txt").read_text(encoding="utf-8")
+          assert f"Sitemap: {base}/sitemap.xml" in robots
+          assert f"Sitemap: {base}/sitemap.txt" in robots
+          for page in root.rglob("*.html"):
+              source = page.read_text(encoding="utf-8")
+              assert "data-pixel-analytics-consent" in source, f"Analytics consent missing in {page}"
+              assert "data-pixel-qualified-visit-counter" in source, f"Qualified visit counter missing in {page}"
+              assert "data-pixel-visitor-counter" not in source, f"Legacy counter remains in {page}"
+          print(f"Deployment artifact parity passed: {len(urls)} sitemap URLs, 7 Atlas routes, {len(published)} articles.")
+          PY
