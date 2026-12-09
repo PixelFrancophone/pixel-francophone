@@ -2,6 +2,7 @@
 """Validate generated structured data, canonical metadata and sitemap coverage."""
 import json
 import re
+from datetime import date
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
@@ -88,6 +89,29 @@ articles = json.loads(articles_file.read_text(encoding="utf-8"))
 slugs = [a.get("slug") for a in articles if a.get("published") is True]
 if any(not slug for slug in slugs) or len(slugs) != len(set(slugs)):
     fail("published articles contain an empty or duplicate slug")
+
+for article in (a for a in articles if a.get("published") is True):
+    slug = article["slug"]
+    try:
+        published_date = date.fromisoformat(article.get("date", ""))
+    except (TypeError, ValueError):
+        fail(f"{slug}: missing or invalid publication date")
+    modified = article.get("updated")
+    if modified:
+        try:
+            modified_date = date.fromisoformat(modified)
+        except (TypeError, ValueError):
+            fail(f"{slug}: invalid updated date")
+        if modified_date < published_date:
+            fail(f"{slug}: updated date is earlier than publication date")
+    if article.get("type") == "news" and not (article.get("sourceUrl") or article.get("sourceLinks")):
+        fail(f"{slug}: news article has no source reference")
+    for source in article.get("sourceLinks") or []:
+        if not source.get("label") or not re.match(r"^https://", source.get("url", ""), re.I):
+            fail(f"{slug}: sourceLinks entries require a label and HTTPS URL")
+    source_url = article.get("sourceUrl")
+    if source_url and not re.match(r"^https://", source_url, re.I):
+        fail(f"{slug}: sourceUrl must use HTTPS")
 
 for slug in slugs:
     page = ROOT / "articles" / slug / "index.html"
