@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Black Moth Kamacho — illustration éditoriale</title>
+<desc id="desc">Illustration originale stylisée d’un véhicule de type 4x4 tout-terrain, créée pour le guide Black Moth Kamacho. Ce visuel n’est pas une capture du jeu.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f8a5ae"/><stop offset=".48" stop-color="#9b5b9c"/><stop offset="1" stop-color="#171a35"/></linearGradient>
+ <linearGradient id="body" x2=".15" y2="1"><stop stop-color="#d69a58"/><stop offset=".4" stop-color="#333b39"/><stop offset="1" stop-color="#171b2b"/></linearGradient>
+ <linearGradient id="road" x2="0" y2="1"><stop stop-color="#34324d"/><stop offset="1" stop-color="#111522"/></linearGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="1250" cy="270" r="130" fill="#ffd7b1" opacity=".8"/>
+<path d="M0 470 Q240 420 460 470 T900 455 T1600 440 V680 H0Z" fill="#332849" opacity=".8"/>
+<g fill="#28223c"><path d="M1030 520V330h65v190zm85 0V285h78v235zm95 0V365h60v155zm82 0V310h88v210zm-430 0V390h75v130z"/></g>
+<g stroke="#21182f" stroke-width="18" fill="none" stroke-linecap="round"><path d="M120 570Q150 390 135 205M135 225Q60 170 20 195M135 225Q190 155 255 165M135 225Q100 135 82 90"/><path d="M1460 565Q1435 400 1450 220M1450 240Q1380 185 1330 210M1450 240Q1510 160 1575 170"/></g>
+<path d="M0 665L1600 620V900H0Z" fill="url(#road)"/>
+<path d="M0 745L1600 700M0 810L1600 765" stroke="#f08eaa" stroke-width="4" opacity=".35"/>
+<g transform="translate(0 10)">
+ <ellipse cx="650" cy="690" rx="560" ry="55" fill="#080b16" opacity=".6"/>
+ <path d="M170 490 L260 400 L850 400 L980 485 L1110 510 L1150 665 L110 665 Z" fill="url(#body)" stroke="#d69a58" stroke-width="9" stroke-linejoin="round"/>
+ <path d="M320 425 L810 425 L920 500 L270 500 Z" fill="#152a43" stroke="#b5d7e8" stroke-width="8" stroke-linejoin="round"/>
+ <path d="M600 430L570 535M760 440L820 535" stroke="#9eb9cc" stroke-width="7" opacity=".7"/>
+ <path d="M155 590L265 575M1020 575L1110 600" stroke="#d69a58" stroke-width="13" stroke-linecap="round"/>
+ <path d="M140 620L190 620M1080 620L1130 620" stroke="#fff0cb" stroke-width="18" stroke-linecap="round"/>
+ <g fill="#101321" stroke="#aab4ca" stroke-width="16">
+  <circle cx="300" cy="650" r="76"/><circle cx="950" cy="650" r="76"/>
+ </g>
+ <g fill="none" stroke="#d69a58" stroke-width="8">
+  <circle cx="300" cy="650" r="34"/><circle cx="950" cy="650" r="34"/>
+ </g>
+</g>
+<rect x="70" y="58" width="1120" height="235" rx="28" fill="#17152d" opacity=".9"/>
+<text x="112" y="120" fill="#d69a58" font-family="Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="6">PIXEL FRANCOPHONE · ILLUSTRATION ÉDITORIALE</text>
+<text x="108" y="205" fill="#fff" font-family="Arial,sans-serif" font-size="66" font-weight="900">Black Moth Kamacho</text>
+<text x="112" y="258" fill="#f7c7dd" font-family="Arial,sans-serif" font-size="31" font-weight="700" letter-spacing="2">WATSON BAY · VÉHICULE TOUT-TERRAIN</text>
+<text x="1110" y="835" fill="#fff" opacity=".78" font-family="Arial,sans-serif" font-size="22" text-anchor="end">VISUEL ORIGINAL · NON CAPTURE DU JEU</text>
+</svg>
