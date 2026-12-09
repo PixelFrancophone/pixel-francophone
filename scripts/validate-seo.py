@@ -24,21 +24,25 @@ class PageParser(HTMLParser):
         super().__init__()
         self.canonicals, self.robots = [], []
         self.titles = self.descriptions = 0
+        self.in_head = False
         self.in_jsonld, self.buffer, self.blocks = False, [], []
 
     def handle_starttag(self, tag, attrs):
         attrs, tag = dict(attrs), tag.lower()
-        if tag == "link" and attrs.get("rel", "").lower() == "canonical":
-            self.canonicals.append(attrs.get("href", ""))
-        elif tag == "meta":
-            name = attrs.get("name", "").lower()
-            if name == "robots":
-                self.robots.append(attrs.get("content", "").lower())
-            elif name == "description" and attrs.get("content", "").strip():
-                self.descriptions += 1
-        elif tag == "title":
-            self.titles += 1
-        elif tag == "script":
+        if tag == "head":
+            self.in_head = True
+        if self.in_head:
+            if tag == "link" and attrs.get("rel", "").lower() == "canonical":
+                self.canonicals.append(attrs.get("href", ""))
+            elif tag == "meta":
+                name = attrs.get("name", "").lower()
+                if name == "robots":
+                    self.robots.append(attrs.get("content", "").lower())
+                elif name == "description" and attrs.get("content", "").strip():
+                    self.descriptions += 1
+            elif tag == "title":
+                self.titles += 1
+        if tag == "script":
             self.in_jsonld = attrs.get("type", "").lower() == "application/ld+json"
             if self.in_jsonld:
                 self.buffer = []
@@ -48,9 +52,12 @@ class PageParser(HTMLParser):
             self.buffer.append(data)
 
     def handle_endtag(self, tag):
-        if tag.lower() == "script" and self.in_jsonld:
+        tag = tag.lower()
+        if tag == "script" and self.in_jsonld:
             self.blocks.append("".join(self.buffer))
             self.in_jsonld, self.buffer = False, []
+        elif tag == "head":
+            self.in_head = False
 
 def fail(message):
     raise SystemExit("SEO validation failed: " + message)
