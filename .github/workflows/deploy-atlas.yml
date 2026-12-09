@@ -13,11 +13,12 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pixel-francophone-pages-deploy
+  group: pixel-francophone-pages-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build-and-deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -225,3 +226,26 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         id: deployment
         uses: actions/deploy-pages@v5
+
+  seo-pr-check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout PixelFrancophone
+        uses: actions/checkout@v5
+
+      - name: Prepare website files
+        run: |
+          mkdir -p _site
+          tar --exclude='./.git' --exclude='./.github' --exclude='./_site' -cf - . | tar -xf - -C _site
+
+      - name: Validate SEO generator syntax
+        run: python3 -m py_compile scripts/generate-seo.py scripts/validate-seo.py
+
+      - name: Generate static SEO pages and sitemap
+        run: python3 scripts/generate-seo.py
+
+      - name: Validate public pages, articles, canonicals and sitemap
+        run: python3 scripts/validate-seo.py
