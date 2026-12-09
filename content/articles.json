@@ -982,7 +982,13 @@
         "answer": "Pas nécessairement. Les intitulés et les options disponibles peuvent varier selon la plateforme et les mises à jour. Fiez-vous aux menus affichés dans votre version du jeu."
       }
     ],
-    "updated": "2026-12-09"
+    "updated": "2026-12-09",
+    "sourceLinks": [
+      {
+        "label": "Documentation publique de Leonida Atlas — favoris, notes, collections et marqueurs personnels",
+        "url": "https://pixelfrancophone.github.io/pixel-francophone/atlas/documentation/"
+      }
+    ]
   },
   {
     "title": "Carte interactive PIXEL : explorer Leonida et garder ses repères",
@@ -1074,6 +1080,10 @@
       {
         "url": "https://discoverleonida.app/guides/standout-vehicles/",
         "label": "Discover Leonida — guide communautaire des véhicules remarquables"
+      },
+      {
+        "label": "Documentation publique de Leonida Atlas — favoris, notes, collections et marqueurs personnels",
+        "url": "https://pixelfrancophone.github.io/pixel-francophone/atlas/documentation/"
       }
     ],
     "updated": "2026-12-09"
@@ -1325,6 +1335,10 @@
       {
         "label": "GamesRadar — récupération de la Growler rose et code du garage",
         "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-growler-pink-porsche/"
+      },
+      {
+        "label": "Documentation publique de Leonida Atlas — favoris, notes, collections et marqueurs personnels",
+        "url": "https://pixelfrancophone.github.io/pixel-francophone/atlas/documentation/"
       }
     ],
     "updated": "2026-12-09"
