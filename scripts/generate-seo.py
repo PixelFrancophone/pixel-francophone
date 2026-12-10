@@ -475,7 +475,7 @@ for label, path, description in llms_pages:
 llms_lines.extend(["", "## Articles publiés", ""])
 for a in sorted(published, key=lambda x: x.get("date") or "", reverse=True):
     url = BASE + "/articles/" + a["slug"] + "/"
-    summary = re.sub(r"\\s+", " ", str(a.get("excerpt") or "")).strip()
+    summary = re.sub(r"\s+", " ", str(a.get("excerpt") or "")).strip()
     llms_lines.append(f"- [{a.get('title')}]({url})" + (f" : {summary}" if summary else ""))
 llms_lines.extend([
     "",
