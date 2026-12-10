@@ -493,4 +493,4 @@ llms_lines.extend([
     "Ce fichier est un guide facultatif destiné à faciliter la compréhension du site. Il ne remplace ni robots.txt, ni sitemap.xml, et ne garantit pas l'exploration, l'indexation ou la citation.",
     ""
 ])
-(ROOT / "llms.txt").write_text("\\n".join(llms_lines), encoding="utf-8")
+(ROOT / "llms.txt").write_text("\n".join(llms_lines), encoding="utf-8")
