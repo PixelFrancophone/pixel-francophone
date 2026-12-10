@@ -443,3 +443,54 @@ for a in sorted(published, key=lambda x: x.get("date") or "", reverse=True):
 feed = '<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>PIXEL FRANCOPHONE — Actualités jeux vidéo</title><id>' + BASE + '/</id><link href="' + BASE + '/feed.xml" rel="self"/><link href="' + BASE + '/actualites.html"/><updated>' + date.today().isoformat() + 'T12:00:00Z</updated><subtitle>Actualités, guides et analyses gaming en français.</subtitle>' + "".join(feed_entries) + '</feed>\n'
 (ROOT / "feed.xml").write_text(feed, encoding="utf-8")
 print(f"SEO build: {len(PUBLIC)} pages, {len(published)} static articles, {len(entries)} sitemap URLs, Atom feed generated in {ROOT}.")
+
+
+# Publish a concise, machine-readable content guide for AI-assisted discovery.
+# This is an optional convention, not an indexing protocol or a ranking guarantee.
+llms_lines = [
+    "# PIXEL FRANCOPHONE",
+    "",
+    "> Média indépendant francophone consacré à GTA VI : actualités, guides, analyses et outils pour explorer Leonida.",
+    "",
+    "Site : " + BASE + "/",
+    "",
+    "## Pages principales",
+]
+llms_pages = [
+    ("Accueil", "index.html", "Présentation du média et dernières publications."),
+    ("Actualités GTA VI", "actualites.html", "Actualités et informations datées sur GTA VI."),
+    ("Guides GTA VI", "guides.html", "Guides pratiques et explications en français."),
+    ("Carte interactive de Leonida", "carte-leonida.html", "Carte interactive et repères communautaires de Leonida."),
+    ("Cartes et Atlas", "cartes.html", "Accès aux cartes et à l'Atlas."),
+    ("Personnages", "personnages.html", "Informations sur les personnages de GTA VI."),
+    ("À propos", "apropos.html", "Présentation du projet et de sa ligne éditoriale."),
+    ("Documentation de l'Atlas", "atlas/documentation/", "Fonctionnement, filtres et méthode de lecture des données de l'Atlas."),
+    ("Sources et crédits de l'Atlas", "atlas/credits/", "Sources cartographiques, crédits et attribution."),
+]
+for label, path, description in llms_pages:
+    target = ROOT / path / "index.html" if path.endswith("/") else ROOT / path
+    if target.exists():
+        url = BASE + "/" if path == "index.html" else BASE + "/" + path
+        llms_lines.append(f"- [{label}]({url}) : {description}")
+llms_lines.extend(["", "## Articles publiés", ""])
+for a in sorted(published, key=lambda x: x.get("date") or "", reverse=True):
+    url = BASE + "/articles/" + a["slug"] + "/"
+    summary = re.sub(r"\\s+", " ", str(a.get("excerpt") or "")).strip()
+    llms_lines.append(f"- [{a.get('title')}]({url})" + (f" : {summary}" if summary else ""))
+llms_lines.extend([
+    "",
+    "## Flux et index",
+    f"- Flux Atom : {BASE}/feed.xml",
+    f"- Sitemap XML : {BASE}/sitemap.xml",
+    "",
+    "## Principes éditoriaux",
+    "- Privilégier les sources officielles et les références vérifiables.",
+    "- Distinguer les faits confirmés, les informations rapportées et les hypothèses.",
+    "- Les positions ou données cartographiques incertaines doivent être présentées comme approximatives ou inconnues.",
+    "- Les espaces de compte et les contenus privés ne sont pas des ressources publiques.",
+    "- PIXEL FRANCOPHONE est un projet indépendant de fans, non affilié à Rockstar Games ni à Take-Two Interactive.",
+    "",
+    "Ce fichier est un guide facultatif destiné à faciliter la compréhension du site. Il ne remplace ni robots.txt, ni sitemap.xml, et ne garantit pas l'exploration, l'indexation ou la citation.",
+    ""
+])
+(ROOT / "llms.txt").write_text("\\n".join(llms_lines), encoding="utf-8")
