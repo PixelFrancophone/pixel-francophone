@@ -93,6 +93,16 @@ jobs:
           test -f atlas-source/dist/index.html
           mkdir -p _site/atlas
           cp -a atlas-source/dist/. _site/atlas/
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path("_site/atlas/licenses/index.html")
+          source = page.read_text(encoding="utf-8")
+          old = 'href="third-party-licenses.txt"'
+          new = 'href="/pixel-francophone/atlas/third-party-licenses.txt"'
+          assert old in source, "Atlas third-party license link changed; review the upstream page"
+          page.write_text(source.replace(old, new, 1), encoding="utf-8")
+          assert Path("_site/atlas/third-party-licenses.txt").is_file(), "Atlas third-party license file is missing"
+          PY
           touch _site/.nojekyll _site/atlas/.nojekyll
           test -f _site/atlas/index.html
           echo "Atlas entry point installed at _site/atlas/index.html"
@@ -303,6 +313,16 @@ jobs:
           test -f atlas-source/dist/index.html
           mkdir -p _site/atlas
           cp -a atlas-source/dist/. _site/atlas/
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path("_site/atlas/licenses/index.html")
+          source = page.read_text(encoding="utf-8")
+          old = 'href="third-party-licenses.txt"'
+          new = 'href="/pixel-francophone/atlas/third-party-licenses.txt"'
+          assert old in source, "Atlas third-party license link changed; review the upstream page"
+          page.write_text(source.replace(old, new, 1), encoding="utf-8")
+          assert Path("_site/atlas/third-party-licenses.txt").is_file(), "Atlas third-party license file is missing"
+          PY
           touch _site/.nojekyll _site/atlas/.nojekyll
           test -f _site/atlas/index.html
 
