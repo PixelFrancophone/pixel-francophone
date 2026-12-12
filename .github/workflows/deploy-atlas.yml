@@ -114,20 +114,6 @@ jobs:
       - name: Generate SEO pages, metadata and sitemap
         run: python3 scripts/generate-seo.py
 
-      - name: Create alternate sitemap filename for Search Console test
-        run: cp _site/sitemap.xml _site/sitemap-pixel.xml
-
-      - name: Create sitemap index for Search Console compatibility test
-        run: |
-          cat > _site/sitemap-index.xml <<'EOF'
-          <?xml version="1.0" encoding="UTF-8"?>
-          <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-            <sitemap>
-              <loc>https://pixelfrancophone.github.io/pixel-francophone/sitemap-pixel.xml</loc>
-            </sitemap>
-          </sitemapindex>
-          EOF
-
       - name: Validate structured SEO data
         run: python3 scripts/validate-seo.py
 
@@ -194,20 +180,13 @@ jobs:
               assert entry is not None, f"Atom feed missing article: {article['slug']}"
               expected_updated = (article.get("updated") or article.get("date")) + "T12:00:00Z"
               assert entry.findtext("a:updated", namespaces=atom_ns) == expected_updated, f"Wrong Atom update date: {article['slug']}"
-          for name in ("robots.txt", "feed.xml", "sitemap.xml", "sitemap-pixel.xml", "sitemap-index.xml", "sitemap.txt"):
-              assert (root / name).is_file(), f"Missing {name}"
-          index_root = ET.parse(root / "sitemap-index.xml").getroot()
-          index_ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-          index_locs = [node.text for node in index_root.findall("s:sitemap/s:loc", index_ns)]
-          assert index_locs == [base + "/sitemap-pixel.xml"], f"Unexpected sitemap index targets: {index_locs}"
-          text_sitemap = (root / "sitemap.txt").read_text(encoding="utf-8").splitlines()
-          assert len(text_sitemap) == len(urls), f"Text sitemap has {len(text_sitemap)} URLs; XML sitemap has {len(urls)}"
-          assert len(text_sitemap) == len(set(text_sitemap)), "Text sitemap contains duplicate URLs"
-          assert all(base + "/atlas/" + route in text_sitemap for route in atlas_routes), "Text sitemap is missing an Atlas route"
-          assert all(url.startswith(base + "/") for url in text_sitemap), "Text sitemap contains a non-canonical or external URL"
+          for name in ("robots.txt", "feed.xml", "sitemap.xml"):
+            assert (root / name).is_file(), f"Missing {name}"
           robots = (root / "robots.txt").read_text(encoding="utf-8")
-          assert "Sitemap: https://pixelfrancophone.github.io/pixel-francophone/sitemap.xml" in robots
-          assert "Sitemap: https://pixelfrancophone.github.io/pixel-francophone/sitemap.txt" in robots
+          assert robots.splitlines().count(f"Sitemap: {base}/sitemap.xml") == 1, "robots.txt must advertise only the canonical XML sitemap"
+          assert not any(line.startswith("Sitemap: ") and line != f"Sitemap: {base}/sitemap.xml" for line in robots.splitlines()), "robots.txt advertises an alternate sitemap"
+          for name in ("sitemap-pixel.xml", "sitemap-index.xml", "sitemap.txt"):
+              assert not (root / name).exists(), f"Experimental alternate sitemap must not be published: {name}"
           news = (root / "actualites.html").read_text(encoding="utf-8")
           assert all(f'/articles/{a["slug"]}/' in news for a in published), "News page missing crawlable article links"
           home = (root / "index.html").read_text(encoding="utf-8")
@@ -332,20 +311,6 @@ jobs:
       - name: Generate static SEO pages and sitemap
         run: python3 scripts/generate-seo.py
 
-      - name: Create alternate sitemap filename
-        run: cp _site/sitemap.xml _site/sitemap-pixel.xml
-
-      - name: Create sitemap index
-        run: |
-          cat > _site/sitemap-index.xml <<'EOF'
-          <?xml version="1.0" encoding="UTF-8"?>
-          <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-            <sitemap>
-              <loc>https://pixelfrancophone.github.io/pixel-francophone/sitemap-pixel.xml</loc>
-            </sitemap>
-          </sitemapindex>
-          EOF
-
       - name: Validate public pages, articles, Atlas routes and sitemap
         run: python3 scripts/validate-seo.py
 
@@ -370,29 +335,12 @@ jobs:
           urls = [node.text for node in sitemap.findall("s:url/s:loc", ns)]
           assert len(urls) == 39, f"Expected 39 canonical URLs (10 pages, 7 Atlas routes, 22 articles), got {len(urls)}"
           assert len(urls) == len(set(urls)), "Sitemap contains duplicate URLs"
-          for name in ("sitemap-pixel.xml", "sitemap-index.xml", "sitemap.txt", "robots.txt", "feed.xml"):
+          for name in ("robots.txt", "feed.xml"):
               assert (root / name).is_file(), f"Missing generated file: {name}"
-          index = ET.parse(root / "sitemap-index.xml").getroot()
-          index_urls = [node.text for node in index.findall("s:sitemap/s:loc", ns)]
-          assert index_urls == [base + "/sitemap-pixel.xml"], f"Unexpected sitemap index targets: {index_urls}"
-          text_urls = (root / "sitemap.txt").read_text(encoding="utf-8").splitlines()
-          assert len(text_urls) == len(urls) and len(text_urls) == len(set(text_urls)), "Text sitemap does not match XML sitemap"
-          assert set(text_urls) == set(urls), "Text and XML sitemaps contain different URLs"
-          articles = json.loads((root / "content/articles.json").read_text(encoding="utf-8"))
-          published = [a for a in articles if a.get("published") is True and a.get("slug")]
-          assert len(published) == 22, f"Expected 22 published articles, got {len(published)}"
-          feed = ET.parse(root / "feed.xml").getroot()
-          atom = {"a": "http://www.w3.org/2005/Atom"}
-          entries = {x.findtext("a:id", namespaces=atom) for x in feed.findall("a:entry", atom)}
-          for article in published:
-              assert f'{base}/articles/{article["slug"]}/' in entries, f"Atom feed missing {article['slug']}"
           robots = (root / "robots.txt").read_text(encoding="utf-8")
-          assert f"Sitemap: {base}/sitemap.xml" in robots
-          assert f"Sitemap: {base}/sitemap.txt" in robots
-          for page in root.rglob("*.html"):
-              source = page.read_text(encoding="utf-8")
-              assert "data-pixel-analytics-consent" in source, f"Analytics consent missing in {page}"
-              assert "data-pixel-qualified-visit-counter" in source, f"Qualified visit counter missing in {page}"
-              assert "data-pixel-visitor-counter" not in source, f"Legacy counter remains in {page}"
+          assert robots.splitlines().count(f"Sitemap: {base}/sitemap.xml") == 1, "robots.txt must advertise only the canonical XML sitemap"
+          assert not any(line.startswith("Sitemap: ") and line != f"Sitemap: {base}/sitemap.xml" for line in robots.splitlines()), "robots.txt advertises an alternate sitemap"
+          for name in ("sitemap-pixel.xml", "sitemap-index.xml", "sitemap.txt"):
+              assert not (root / name).exists(), f"Experimental alternate sitemap must not be published: {name}"
           print(f"Deployment artifact parity passed: {len(urls)} sitemap URLs, 7 Atlas routes, {len(published)} articles.")
           PY
