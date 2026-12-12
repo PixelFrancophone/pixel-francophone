@@ -342,5 +342,18 @@ jobs:
           assert not any(line.startswith("Sitemap: ") and line != f"Sitemap: {base}/sitemap.xml" for line in robots.splitlines()), "robots.txt advertises an alternate sitemap"
           for name in ("sitemap-pixel.xml", "sitemap-index.xml", "sitemap.txt"):
               assert not (root / name).exists(), f"Experimental alternate sitemap must not be published: {name}"
+          articles = json.loads((root / "content/articles.json").read_text(encoding="utf-8"))
+          published = [a for a in articles if a.get("published") is True and a.get("slug")]
+          assert len(published) == 22, f"Expected 22 published articles, got {len(published)}"
+          feed = ET.parse(root / "feed.xml").getroot()
+          atom = {"a": "http://www.w3.org/2005/Atom"}
+          entries = {x.findtext("a:id", namespaces=atom) for x in feed.findall("a:entry", atom)}
+          for article in published:
+              assert f'{base}/articles/{article["slug"]}/' in entries, f"Atom feed missing {article['slug']}"
+          for page in root.rglob("*.html"):
+              source = page.read_text(encoding="utf-8")
+              assert "data-pixel-analytics-consent" in source, f"Analytics consent missing in {page}"
+              assert "data-pixel-qualified-visit-counter" in source, f"Qualified visit counter missing in {page}"
+              assert "data-pixel-visitor-counter" not in source, f"Legacy counter remains in {page}"
           print(f"Deployment artifact parity passed: {len(urls)} sitemap URLs, 7 Atlas routes, {len(published)} articles.")
           PY
