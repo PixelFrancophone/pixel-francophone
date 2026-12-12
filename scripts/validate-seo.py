@@ -211,8 +211,13 @@ if missing:
 robots_path = ROOT / "robots.txt"
 if not robots_path.is_file():
     fail("robots.txt is missing")
-if f"Sitemap: {BASE}/sitemap.xml" not in robots_path.read_text(encoding="utf-8"):
-    fail("robots.txt does not reference the canonical sitemap.xml")
+robots_text = robots_path.read_text(encoding="utf-8")
+if robots_text.splitlines().count(f"Sitemap: {BASE}/sitemap.xml") != 1:
+    fail("robots.txt must reference the canonical sitemap.xml exactly once")
+if any(line.startswith("Sitemap: ") and line != f"Sitemap: {BASE}/sitemap.xml" for line in robots_text.splitlines()):
+    fail("robots.txt must not advertise alternate sitemaps")
+if any((ROOT / name).exists() for name in ("sitemap.txt", "sitemap-index.xml", "sitemap-pixel.xml")):
+    fail("experimental alternate sitemap files must not be published")
 
 print(
     f"SEO validation passed: {len(PUBLIC)} public pages, {len(slugs)} static articles, "
