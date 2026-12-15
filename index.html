@@ -1031,7 +1031,13 @@ const matchesCategory =
 
     fetch('content/articles.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{articles=Array.isArray(d)?d:[];render()}).catch(()=>{document.getElementById('emptyState').textContent='Les publications seront bientôt disponibles.'});
 search.addEventListener('input',render);
-    categoryFilter.addEventListener('change', render);
+    categoryFilter.addEventListener('change', () => {
+  if (categoryFilter.value === 'carte') {
+    window.location.assign(new URL('carte-leonida.html', document.baseURI).href);
+    return;
+  }
+  render();
+});
 universeFilter.addEventListener('change', render);
 // PIXEL — Détection de la connexion membre
 const supabaseClient = window.supabase.createClient(
