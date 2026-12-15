@@ -391,11 +391,67 @@ for route in atlas_routes:
     canonical = BASE + "/atlas/" + route
     content = page.read_text(encoding="utf-8")
     if not route:
+        # The upstream Atlas is English-first. Localize its static entry page and
+        # search metadata for PIXEL's French-speaking audience without changing
+        # the interactive application or its underlying data.
+        localized_copy = {
+            'aria-label="Project pages"': 'aria-label="Pages de l’Atlas"',
+            '<span class="project-brand">LEONIDA ATLAS</span>': '<span class="project-brand">ATLAS DE LEONIDA</span>',
+            '<p class="project-eyebrow">INDEPENDENT COMMUNITY PROJECT</p>': '<p class="project-eyebrow">PROJET COMMUNAUTAIRE INDÉPENDANT</p>',
+            '<h1 id="atlas-introduction-title">GTA 6 Leonida Atlas</h1>': '<h1 id="atlas-introduction-title">Atlas interactif de GTA 6 : Leonida</h1>',
+            '<p class="project-lead">Explore an approximate community map of Leonida, inspect cited location evidence and keep personal favorites, notes and collections in your browser.</p>': '<p class="project-lead">Explorez la carte communautaire indicative de Leonida, consultez les sources des lieux et organisez vos favoris, notes et collections dans votre navigateur.</p>',
+            '<h2>Sources and approximate geography</h2>': '<h2>Sources et géographie indicative</h2>',
+            '<p>The map uses Yanis v16 cartography and GTADB landmark records. Community-estimated positions are distinct from official Rockstar location evidence. This is not an official map, and absent coverage remains unknown.</p>': '<p>La carte s’appuie sur la cartographie Yanis v16 et les fiches de lieux de GTADB. Les positions estimées par la communauté sont distinguées des éléments visuels officiels de Rockstar. PIXEL FRANCOPHONE est un projet indépendant, non affilié à Rockstar Games ; les zones qui ne sont pas documentées restent signalées comme inconnues.</p>',
+            'Read the map guide and evidence labels': 'Consulter le guide de la carte et les niveaux de fiabilité',
+            'inspect the map sources and attribution': 'consulter les sources et les crédits cartographiques',
+            '<h2>Your personal atlas</h2>': '<h2>Votre Atlas personnel</h2>',
+            'The interactive map opens with JavaScript. Explore as a guest, save favorites, write notes and organize collections locally in this browser. An optional 3D reconstruction uses the same approximate coordinate frame.': 'La carte interactive se charge avec JavaScript. Vous pouvez l’explorer sans compte, enregistrer des favoris, rédiger des notes et organiser vos collections dans ce navigateur. Une reconstruction 3D facultative utilise le même repère de coordonnées indicatif.',
+            'Open the optional 3D explorer': 'Ouvrir l’explorateur 3D (optionnel)',
+            'About the GTA 6 Leonida Atlas': 'À propos de l’Atlas de Leonida',
+            'How to Use the GTA 6 Leonida Atlas': 'Guide d’utilisation de l’Atlas',
+            'Yanis v16 and Leonida Atlas Credits': 'Sources et crédits cartographiques',
+            'Contributing to the Leonida Atlas': 'Contribuer à l’Atlas',
+            'Leonida Atlas Release History': 'Historique des mises à jour',
+            'Leonida Atlas Code and Content Licenses': 'Licences du code et des contenus',
+        }
+        for original, translated in localized_copy.items():
+            if original not in content:
+                raise SystemExit(f"Expected Atlas entry copy not found for localization: {original}")
+            content = content.replace(original, translated, 1)
+        content, lang_count = re.subn(r'<html\\s+lang="[^"]+"', '<html lang="fr"', content, count=1, flags=re.I)
+        if lang_count != 1:
+            raise SystemExit("Atlas entry HTML language attribute could not be localized.")
+        metadata = (
+            (r'<title>.*?</title>', '<title>Carte interactive GTA 6 de Leonida | PIXEL FRANCOPHONE</title>', "title"),
+            (r'<meta content="[^"]*" name="description"\\s*/>', '<meta content="Carte communautaire de GTA 6 : explorez Leonida, consultez les sources des lieux et organisez vos découvertes avec l’Atlas interactif de PIXEL FRANCOPHONE." name="description"/>', "description"),
+            (r'<meta content="[^"]*" property="og:title"\\s*/>', '<meta content="Carte interactive GTA 6 de Leonida | PIXEL FRANCOPHONE" property="og:title"/>', "Open Graph title"),
+            (r'<meta content="[^"]*" property="og:description"\\s*/>', '<meta content="Carte communautaire de GTA 6 : explorez Leonida, consultez les sources des lieux et organisez vos découvertes avec l’Atlas interactif de PIXEL FRANCOPHONE." property="og:description"/>', "Open Graph description"),
+            (r'<meta content="[^"]*" name="twitter:title"\\s*/>', '<meta content="Carte interactive GTA 6 de Leonida | PIXEL FRANCOPHONE" name="twitter:title"/>', "Twitter title"),
+            (r'<meta content="[^"]*" name="twitter:description"\\s*/>', '<meta content="Carte communautaire de GTA 6 : explorez Leonida, consultez les sources des lieux et organisez vos découvertes avec l’Atlas interactif de PIXEL FRANCOPHONE." name="twitter:description"/>', "Twitter description"),
+        )
+        for pattern, replacement, label in metadata:
+            content, count = re.subn(pattern, replacement, content, count=1, flags=re.I)
+            if count != 1:
+                raise SystemExit(f"Expected Atlas {label} metadata not found.")
+        if 'property="og:locale"' not in content:
+            content = content.replace("</head>", '<meta content="fr_FR" property="og:locale"/></head>', 1)
+        if 'application/ld+json' not in content:
+            atlas_schema = {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "name": "Carte interactive GTA 6 de Leonida | PIXEL FRANCOPHONE",
+                "description": "Carte communautaire de GTA 6 : explorez Leonida, consultez les sources des lieux et organisez vos découvertes avec l’Atlas interactif de PIXEL FRANCOPHONE.",
+                "url": canonical,
+                "inLanguage": "fr-FR",
+                "isPartOf": {"@type": "WebSite", "name": "PIXEL FRANCOPHONE", "url": BASE + "/"}
+            }
+            atlas_ld = json_script(atlas_schema)
+            content = content.replace("</head>", f'<script type="application/ld+json">{atlas_ld}</script></head>', 1)
         atlas_guide = """<section class="atlas-seo-guide" aria-labelledby="atlas-use-title">
 <h2 id="atlas-use-title">Comment utiliser la carte GTA 6 de Leonida</h2>
 <p>Recherchez un lieu par son nom, sa catégorie, ses étiquettes ou sa référence de source. Affinez les résultats avec les filtres, puis sélectionnez un marqueur pour consulter sa fiche, ses coordonnées et les éléments qui documentent son emplacement. L’Atlas utilise un repère de coordonnées propre à la carte du jeu : les axes X et Y ne correspondent pas à des coordonnées GPS. Un lieu peut être identifié sans que sa position exacte soit confirmée ; consultez donc toujours les indications de fiabilité et les sources associées.</p>
 <h2>Comprendre les niveaux de fiabilité</h2>
-<p><strong>Confirmé</strong> indique qu’une source visuelle officielle étaye l’identité ou l’existence d’un lieu, sans garantir automatiquement la précision de son positionnement communautaire. <strong>Étayer</strong> désigne une fiche communautaire accompagnée d’éléments de contexte exploitables. <strong>Approximatif</strong> signale une position estimée, une carte généralisée ou une géométrie reconstituée. <strong>Inconnu</strong> signifie qu’un nom, une coordonnée ou une source reste manquant ou incertain. Ces libellés décrivent le niveau de preuve disponible : ils ne constituent pas une note de qualité.</p>
+<p><strong>Confirmé</strong> indique qu’une source visuelle officielle étaye l’identité ou l’existence d’un lieu, sans garantir automatiquement la précision de son positionnement communautaire. <strong>Étayé</strong> désigne une fiche communautaire accompagnée d’éléments de contexte exploitables. <strong>Approximatif</strong> signale une position estimée, une carte généralisée ou une géométrie reconstituée. <strong>Inconnu</strong> signifie qu’un nom, une coordonnée ou une source reste manquant ou incertain. Ces libellés décrivent le niveau de preuve disponible : ils ne constituent pas une note de qualité.</p>
 <h2>Organiser son exploration</h2>
 <p>Utilisez les favoris et les listes de suivi disponibles pour retrouver vos découvertes, notamment les armes uniques et les scans WAiNK. L’Atlas propose aussi des outils de sauvegarde locale : exportez régulièrement vos données au format JSON si vous souhaitez conserver une copie ou la transférer vers un autre navigateur. Gardez votre fichier de sauvegarde dans un emplacement sûr.</p>
 <h2>Guides pratiques pour la carte interactive</h2>
