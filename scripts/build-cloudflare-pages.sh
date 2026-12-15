@@ -41,14 +41,15 @@ for name, (old, new) in replacements.items():
     path.write_text(source.replace(old, new, 1), encoding="utf-8")
 PY
 
-npm install --global pnpm@10.6.5
+# Use an isolated, pinned pnpm package; Cloudflare may already provide a pnpm shim.
+# This avoids npm EEXIST collisions with the preinstalled global executable.
 (
   cd atlas-source
-  pnpm install --frozen-lockfile
+  npm exec --yes --package=pnpm@10.6.5 -- pnpm install --frozen-lockfile
   ATLAS_BASE_PATH="$ATLAS_BASE_PATH" \
   ATLAS_OUT_DIR=dist \
   VITE_ATLAS_SITE_ORIGIN="$PIXEL_SITE_ORIGIN" \
-  pnpm run build
+  npm exec --yes --package=pnpm@10.6.5 -- pnpm run build
 )
 
 test -f atlas-source/dist/index.html
