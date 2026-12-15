@@ -418,16 +418,16 @@ for route in atlas_routes:
             if original not in content:
                 raise SystemExit(f"Expected Atlas entry copy not found for localization: {original}")
             content = content.replace(original, translated, 1)
-        content, lang_count = re.subn(r'<html\\s+lang="[^"]+"', '<html lang="fr"', content, count=1, flags=re.I)
+        content, lang_count = re.subn(r'<html\s+lang="[^"]+"', '<html lang="fr"', content, count=1, flags=re.I)
         if lang_count != 1:
             raise SystemExit("Atlas entry HTML language attribute could not be localized.")
         metadata = (
             (r'<title>.*?</title>', '<title>Carte interactive GTA 6 de Leonida | PIXEL FRANCOPHONE</title>', "title"),
-            (r'<meta content="[^"]*" name="description"\\s*/>', '<meta content="Carte communautaire de GTA 6 : explorez Leonida, consultez les sources des lieux et organisez vos découvertes avec l’Atlas interactif de PIXEL FRANCOPHONE." name="description"/>', "description"),
-            (r'<meta content="[^"]*" property="og:title"\\s*/>', '<meta content="Carte interactive GTA 6 de Leonida | PIXEL FRANCOPHONE" property="og:title"/>', "Open Graph title"),
-            (r'<meta content="[^"]*" property="og:description"\\s*/>', '<meta content="Carte communautaire de GTA 6 : explorez Leonida, consultez les sources des lieux et organisez vos découvertes avec l’Atlas interactif de PIXEL FRANCOPHONE." property="og:description"/>', "Open Graph description"),
-            (r'<meta content="[^"]*" name="twitter:title"\\s*/>', '<meta content="Carte interactive GTA 6 de Leonida | PIXEL FRANCOPHONE" name="twitter:title"/>', "Twitter title"),
-            (r'<meta content="[^"]*" name="twitter:description"\\s*/>', '<meta content="Carte communautaire de GTA 6 : explorez Leonida, consultez les sources des lieux et organisez vos découvertes avec l’Atlas interactif de PIXEL FRANCOPHONE." name="twitter:description"/>', "Twitter description"),
+            (r'<meta content="[^"]*" name="description"\s*/>', '<meta content="Carte communautaire de GTA 6 : explorez Leonida, consultez les sources des lieux et organisez vos découvertes avec l’Atlas interactif de PIXEL FRANCOPHONE." name="description"/>', "description"),
+            (r'<meta content="[^"]*" property="og:title"\s*/>', '<meta content="Carte interactive GTA 6 de Leonida | PIXEL FRANCOPHONE" property="og:title"/>', "Open Graph title"),
+            (r'<meta content="[^"]*" property="og:description"\s*/>', '<meta content="Carte communautaire de GTA 6 : explorez Leonida, consultez les sources des lieux et organisez vos découvertes avec l’Atlas interactif de PIXEL FRANCOPHONE." property="og:description"/>', "Open Graph description"),
+            (r'<meta content="[^"]*" name="twitter:title"\s*/>', '<meta content="Carte interactive GTA 6 de Leonida | PIXEL FRANCOPHONE" name="twitter:title"/>', "Twitter title"),
+            (r'<meta content="[^"]*" name="twitter:description"\s*/>', '<meta content="Carte communautaire de GTA 6 : explorez Leonida, consultez les sources des lieux et organisez vos découvertes avec l’Atlas interactif de PIXEL FRANCOPHONE." name="twitter:description"/>', "Twitter description"),
         )
         for pattern, replacement, label in metadata:
             content, count = re.subn(pattern, replacement, content, count=1, flags=re.I)
