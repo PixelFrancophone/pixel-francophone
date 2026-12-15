@@ -2,13 +2,14 @@
 """Validate generated structured data, canonical metadata and sitemap coverage."""
 import json
 import re
+import os
 from datetime import date
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "_site"
-BASE = "https://pixelfrancophone.github.io/pixel-francophone"
+BASE = os.environ.get("PIXEL_SITE_BASE_URL", "https://pixelfrancophone.github.io/pixel-francophone").rstrip("/")
 PUBLIC = (
     "index.html", "actualites.html", "mises-a-jour-gta-6.html",
     "guides.html", "cartes.html", "carte-leonida.html",

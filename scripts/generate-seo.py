@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Build search-friendly static pages, metadata, feeds and sitemap for GitHub Pages."""
-import html, json, re
+import html, json, re, os
 from pathlib import Path
 from datetime import date
 from urllib.parse import urljoin
 
 REPO = Path(__file__).resolve().parents[1]
 ROOT = REPO / "_site"
-BASE = "https://pixelfrancophone.github.io/pixel-francophone"
+BASE = os.environ.get("PIXEL_SITE_BASE_URL", "https://pixelfrancophone.github.io/pixel-francophone").rstrip("/")
 PRIVATE = ("compte.html", "profil.html", "abonnements.html", "abonnes.html", "fil-activite.html", "communaute.html")
 NOINDEX = PRIVATE + ("article.html",)
 NOINDEX_DESCRIPTIONS = {

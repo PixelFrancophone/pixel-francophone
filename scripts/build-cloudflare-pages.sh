@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT"
+
+# The production Pages hostname is deliberately fixed: preview builds must not
+# publish preview URLs as canonical URLs or in the sitemap.
+export PIXEL_SITE_BASE_URL="${PIXEL_SITE_BASE_URL:-https://pixel-francophone.pages.dev}"
+export PIXEL_SITE_ORIGIN="${PIXEL_SITE_ORIGIN:-$PIXEL_SITE_BASE_URL}"
+export ATLAS_BASE_PATH="/atlas/"
+
+rm -rf _site atlas-source
+mkdir -p _site
+tar --exclude='./.git' --exclude='./.github' --exclude='./_site' --exclude='./atlas-source' -cf - . | tar -xf - -C _site
+
+git clone --depth 1 --branch main https://github.com/lmdatech/gta6-leonida-atlas.git atlas-source
+
+python3 - <<'PY'
+from pathlib import Path
+replacements = {
+    "src/app/seo.ts": (
+        'const path = project ? `${prefix}/${relative}` : `${prefix}/`;',
+        'const path = project ? `${prefix}/${relative}/` : `${prefix}/`;',
+    ),
+    "src/features/explorer/public-path.ts": (
+        'return publicPath(encodeURIComponent(page));',
+        'return publicPath(page ? `${encodeURIComponent(page)}/` : "");',
+    ),
+    "src/app/App.tsx": (
+        ': `${import.meta.env.BASE_URL}about`;',
+        ': `${import.meta.env.BASE_URL}about/`;',
+    ),
+}
+root = Path("atlas-source")
+for name, (old, new) in replacements.items():
+    path = root / name
+    source = path.read_text(encoding="utf-8")
+    if old not in source:
+        raise SystemExit(f"Expected Atlas source fragment not found: {name}")
+    path.write_text(source.replace(old, new, 1), encoding="utf-8")
+PY
+
+corepack enable
+corepack prepare pnpm@10.6.5 --activate
+(
+  cd atlas-source
+  pnpm install --frozen-lockfile
+  ATLAS_BASE_PATH="$ATLAS_BASE_PATH" \
+  ATLAS_OUT_DIR=dist \
+  VITE_ATLAS_SITE_ORIGIN="$PIXEL_SITE_ORIGIN" \
+  pnpm run build
+)
+
+test -f atlas-source/dist/index.html
+mkdir -p _site/atlas
+cp -a atlas-source/dist/. _site/atlas/
+python3 - <<'PY'
+from pathlib import Path
+page = Path("_site/atlas/licenses/index.html")
+source = page.read_text(encoding="utf-8")
+old = 'href="third-party-licenses.txt"'
+new = 'href="/atlas/third-party-licenses.txt"'
+if old not in source:
+    raise SystemExit("Atlas third-party license link changed; review upstream before deployment.")
+page.write_text(source.replace(old, new, 1), encoding="utf-8")
+if not Path("_site/atlas/third-party-licenses.txt").is_file():
+    raise SystemExit("Atlas third-party license file is missing.")
+PY
+
+touch _site/.nojekyll _site/atlas/.nojekyll
+python3 -m py_compile scripts/generate-seo.py scripts/validate-seo.py scripts/inject-visitor-counter.py
+python3 scripts/generate-seo.py
+python3 scripts/validate-seo.py
+python3 scripts/inject-visitor-counter.py
+node --check _site/assets/analytics-consent.js
+node --check _site/assets/qualified-visit-counter.js
+
+# Existing HTML links and assets were authored for the GitHub Pages project
+# subpath. Keep them working on the Pages root hostname during the parallel test.
+cat > _site/_redirects <<'EOF'
+/pixel-francophone / 301
+/pixel-francophone/* /:splat 301
+EOF
+
+test -f _site/index.html
+test -f _site/atlas/index.html
+test -f _site/sitemap.xml
+test -f _site/robots.txt
+printf 'Cloudflare Pages build completed: %s\n' "$PIXEL_SITE_BASE_URL"
