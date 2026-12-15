@@ -216,8 +216,26 @@ if robots_text.splitlines().count(f"Sitemap: {BASE}/sitemap.xml") != 1:
     fail("robots.txt must reference the canonical sitemap.xml exactly once")
 if any(line.startswith("Sitemap: ") and line != f"Sitemap: {BASE}/sitemap.xml" for line in robots_text.splitlines()):
     fail("robots.txt must not advertise alternate sitemaps")
-if any((ROOT / name).exists() for name in ("sitemap.txt", "sitemap-index.xml", "sitemap-pixel.xml")):
-    fail("experimental alternate sitemap files must not be published")
+# The plain-text sitemap is an intentional fallback for crawlers that fail
+# to process the XML endpoint. Keep both files synchronized and complete.
+text_sitemap_path = ROOT / "sitemap.txt"
+if not text_sitemap_path.is_file():
+    fail("sitemap.txt fallback is missing")
+text_sitemap_urls = [
+    line.strip() for line in text_sitemap_path.read_text(encoding="utf-8").splitlines()
+    if line.strip()
+]
+if not text_sitemap_urls:
+    fail("sitemap.txt contains no URL entries")
+if len(text_sitemap_urls) != len(set(text_sitemap_urls)):
+    fail("sitemap.txt contains duplicate URL entries")
+for url in text_sitemap_urls:
+    if not re.match(r"^https://[^/?#]+/[^?#]*$", url):
+        fail(f"text sitemap URL is not an absolute clean HTTPS URL: {url}")
+if set(text_sitemap_urls) != set(sitemap_urls):
+    fail("sitemap.txt and sitemap.xml do not contain the same URL set")
+if any((ROOT / name).exists() for name in ("sitemap-index.xml", "sitemap-pixel.xml")):
+    fail("unexpected alternate XML sitemap files must not be published")
 
 print(
     f"SEO validation passed: {len(PUBLIC)} public pages, {len(slugs)} static articles, "
