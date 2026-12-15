@@ -73,6 +73,61 @@ python3 -m py_compile scripts/generate-seo.py scripts/validate-seo.py scripts/in
 python3 scripts/generate-seo.py
 python3 scripts/validate-seo.py
 python3 scripts/inject-visitor-counter.py
+
+# Normalize internal navigation for the Cloudflare root hostname. The source
+# HTML was authored for GitHub Pages' /pixel-francophone/ project subpath;
+# leaving those links in place creates avoidable 301/308 hops on Pages.
+python3 - <<'PY'
+from pathlib import Path
+import re
+
+root = Path("_site")
+legacy_prefix = "https://pixelfrancophone.github.io/pixel-francophone/"
+clean_routes = {
+    "actualites.html": "/actualites",
+    "mises-a-jour-gta-6.html": "/mises-a-jour-gta-6",
+    "guides.html": "/guides",
+    "cartes.html": "/cartes",
+    "carte-leonida.html": "/carte-leonida",
+    "personnages.html": "/personnages",
+    "apropos.html": "/apropos",
+    "mentions-legales.html": "/mentions-legales",
+    "contact.html": "/contact",
+    "plan-du-site.html": "/plan-du-site",
+}
+rewrites = 0
+for page in root.rglob("*.html"):
+    source = page.read_text(encoding="utf-8")
+    original = source
+    # Convert the old absolute GitHub project prefix to this site's root.
+    source = source.replace(legacy_prefix, "/")
+    # Convert old project-subpath links such as /pixel-francophone/articles/...
+    source = re.sub(
+        r'(?P<attr>\\b(?:href|src)\\s*=\\s*["\\'])/pixel-francophone/',
+        r'\\g<attr>/',
+        source,
+        flags=re.I,
+    )
+    # Link directly to extensionless canonical top-level Pages routes.
+    for old, new in clean_routes.items():
+        source = re.sub(
+            r'(?P<attr>\\bhref\\s*=\\s*["\\'])' + re.escape(old) + r'(?P<suffix>[?#][^"\\']*)?(?P<quote>["\\'])',
+            lambda m: m.group("attr") + new + (m.group("suffix") or "") + m.group("quote"),
+            source,
+            flags=re.I,
+        )
+    if source != original:
+        rewrites += 1
+        page.write_text(source, encoding="utf-8")
+
+# Fail the build if a public HTML link still points through the old project path.
+for page in root.rglob("*.html"):
+    source = page.read_text(encoding="utf-8")
+    if re.search(r'\\b(?:href|src)\\s*=\\s*["\\'][^"\\']*/pixel-francophone/', source, re.I):
+        raise SystemExit(f"Legacy GitHub subpath link remains in {page}")
+print(f"Cloudflare internal-link normalization: {rewrites} HTML files updated.")
+PY
+
 node --check _site/assets/analytics-consent.js
 node --check _site/assets/qualified-visit-counter.js
 
