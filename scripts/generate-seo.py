@@ -392,13 +392,21 @@ for route in atlas_routes:
     content = page.read_text(encoding="utf-8")
     if not route:
         atlas_guide = """<section class="atlas-seo-guide" aria-labelledby="atlas-use-title">
-<h2 id="atlas-use-title">How to use the GTA 6 Leonida map</h2>
-<p>Search by landmark name, category, tag or source identifier. Use the filters to narrow the results, then select a marker to inspect its record, coordinates, source references and uncertainty label. The Atlas uses a shared in-game coordinate plane; its X and Y values are not real-world latitude and longitude. A place record can describe an identity or an estimated position, so read the source notes before treating a location as confirmed.</p>
-<h2>Understand the evidence labels</h2>
-<p><strong>Confirmed</strong> means an official visual source supports the identity or existence of a place; it does not automatically confirm its community-mapped position. <strong>Supported</strong> identifies a community record with usable source context. <strong>Approximate</strong> marks an estimated position, generalized cartography or reconstructed geometry. <strong>Unknown</strong> means that a name, coordinate or source detail is missing or uncertain. These labels explain the evidence available; they are not a score and should not be treated as interchangeable.</p>
-<h2>Save your personal discoveries</h2>
-<p>Use the Atlas to keep favorites, follow your exploration progress and use the supported checklists for unique weapons and WAiNK scans. The Atlas stores supported local data in this browser. Export a JSON backup to preserve that data or move it to another browser. Importing a backup replaces the supported local data already stored in this browser; it does not merge records. Export anything you want to keep before importing. Clearing this site's local data can remove those records, so keep a backup.</p>
-<p>For the detailed controls and evidence method, read the <a href="/pixel-francophone/atlas/documentation/">Atlas documentation</a>. For cartography, dataset revisions and attribution, consult the <a href="/pixel-francophone/atlas/credits/">map sources and credits</a>.</p>
+<h2 id="atlas-use-title">Comment utiliser la carte GTA 6 de Leonida</h2>
+<p>Recherchez un lieu par son nom, sa catégorie, ses étiquettes ou sa référence de source. Affinez les résultats avec les filtres, puis sélectionnez un marqueur pour consulter sa fiche, ses coordonnées et les éléments qui documentent son emplacement. L’Atlas utilise un repère de coordonnées propre à la carte du jeu : les axes X et Y ne correspondent pas à des coordonnées GPS. Un lieu peut être identifié sans que sa position exacte soit confirmée ; consultez donc toujours les indications de fiabilité et les sources associées.</p>
+<h2>Comprendre les niveaux de fiabilité</h2>
+<p><strong>Confirmé</strong> indique qu’une source visuelle officielle étaye l’identité ou l’existence d’un lieu, sans garantir automatiquement la précision de son positionnement communautaire. <strong>Étayer</strong> désigne une fiche communautaire accompagnée d’éléments de contexte exploitables. <strong>Approximatif</strong> signale une position estimée, une carte généralisée ou une géométrie reconstituée. <strong>Inconnu</strong> signifie qu’un nom, une coordonnée ou une source reste manquant ou incertain. Ces libellés décrivent le niveau de preuve disponible : ils ne constituent pas une note de qualité.</p>
+<h2>Organiser son exploration</h2>
+<p>Utilisez les favoris et les listes de suivi disponibles pour retrouver vos découvertes, notamment les armes uniques et les scans WAiNK. L’Atlas propose aussi des outils de sauvegarde locale : exportez régulièrement vos données au format JSON si vous souhaitez conserver une copie ou la transférer vers un autre navigateur. Gardez votre fichier de sauvegarde dans un emplacement sûr.</p>
+<h2>Guides pratiques pour la carte interactive</h2>
+<ul>
+<li><a href="/pixel-francophone/articles/utiliser-carte-interactive-gta-vi-leonida/">Prendre en main la carte de Leonida en sept étapes</a></li>
+<li><a href="/pixel-francophone/articles/rechercher-filtrer-lieux-carte-gta-vi/">Rechercher un lieu et filtrer les repères</a></li>
+<li><a href="/pixel-francophone/articles/sauvegarder-progression-carte-gta-vi/">Sauvegarder ses favoris et sa progression</a></li>
+<li><a href="/pixel-francophone/articles/suivre-armes-uniques-scans-waink-gta-vi/">Suivre les armes uniques et les scans WAiNK</a></li>
+<li><a href="/pixel-francophone/articles/comparer-vehicules-gta-6/">Repérer et comparer les véhicules remarquables</a></li>
+</ul>
+<p>Pour le détail des commandes et de la méthode de vérification, consultez la <a href="/pixel-francophone/atlas/documentation/">documentation de l’Atlas</a>. Les sources cartographiques, révisions du jeu de données et crédits sont présentés dans les <a href="/pixel-francophone/atlas/credits/">crédits et sources de la carte</a>. Vous pouvez aussi retrouver les autres <a href="/pixel-francophone/cartes.html">cartes de PIXEL</a> et nos <a href="/pixel-francophone/guides.html">guides GTA 6</a>.</p>
 </section>"""
         content = content.replace("</article>", atlas_guide + "</article>", 1)
     canonical_tag = f'<link rel="canonical" href="{canonical}">'
