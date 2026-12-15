@@ -418,8 +418,8 @@ for route in atlas_routes:
             if original not in content:
                 raise SystemExit(f"Expected Atlas entry copy not found for localization: {original}")
             content = content.replace(original, translated, 1)
-        content, conjunction_count = re.subn(r'(</a>\s*)or(\s*<a)', r'\1ou\2', content, count=1, flags=re.I)
-        if conjunction_count != 1 or re.search(r'</a>\s*or\s*<a', content, flags=re.I):
+        content, conjunction_count = re.subn(r'\s+or\s+', ' ou ', content, count=1, flags=re.I)
+        if conjunction_count != 1 or re.search(r'\s+or\s+', content, flags=re.I):
             raise SystemExit("English conjunction remains in the French Atlas entry.")
         content, lang_count = re.subn(r'<html\s+lang="[^"]+"', '<html lang="fr"', content, count=1, flags=re.I)
         if lang_count != 1:
