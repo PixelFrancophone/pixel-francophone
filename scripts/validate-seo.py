@@ -10,6 +10,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "_site"
 BASE = os.environ.get("PIXEL_SITE_BASE_URL", "https://pixelfrancophone.github.io/pixel-francophone").rstrip("/")
+CLEAN_HTML_URLS = BASE.endswith(".pages.dev")
+
+def public_page_url(rel):
+    """Match the canonical URL rules used by generate-seo.py."""
+    if rel == "index.html":
+        return BASE + "/"
+    path = rel[:-5] if CLEAN_HTML_URLS and rel.endswith(".html") else rel
+    return BASE + "/" + path
 PUBLIC = (
     "index.html", "actualites.html", "mises-a-jour-gta-6.html",
     "guides.html", "cartes.html", "carte-leonida.html",
@@ -98,7 +106,7 @@ for rel in PUBLIC:
         fail(f"public page is missing: {rel}")
     parser = PageParser()
     parser.feed(page.read_text(encoding="utf-8"))
-    expected = BASE + ("/" if rel == "index.html" else "/" + rel)
+    expected = public_page_url(rel)
     if parser.canonicals != [expected]:
         fail(f"{rel}: expected exactly one canonical {expected!r}, got {parser.canonicals!r}")
     if parser.titles != 1 or parser.descriptions != 1:
