@@ -19,7 +19,7 @@ NOINDEX_DESCRIPTIONS = {
     "communaute.html": "Accédez aux échanges et aux activités de la communauté PIXEL FRANCOPHONE.",
     "article.html": "Consultez les articles et guides de PIXEL FRANCOPHONE sur GTA VI et les jeux vidéo.",
 }
-PUBLIC = ("index.html", "actualites.html", "mises-a-jour-gta-6.html", "guides.html", "cartes.html", "carte-leonida.html", "personnages.html", "apropos.html", "mentions-legales.html", "contact.html")
+PUBLIC = ("index.html", "actualites.html", "mises-a-jour-gta-6.html", "guides.html", "cartes.html", "carte-leonida.html", "personnages.html", "apropos.html", "mentions-legales.html", "contact.html", "plan-du-site.html")
 
 def esc(value):
     return html.escape(str(value or ""), quote=True)
@@ -362,6 +362,40 @@ if home_page.exists():
         cards.append(f'<article class="card">{image}<div class="card-body"><span class="tag">{esc(a.get("category") or "Gaming")}</span><p class="card-date"><time datetime="{published_date}">Publié le {published_date}</time></p><h3>{esc(a.get("title"))}</h3><p>{esc(a.get("excerpt"))}</p><a class="text-link" href="{BASE}/articles/{esc(a["slug"])}/">Lire l’article ↗</a></div></article>')
     content = content.replace('<div class="cards" id="articleCards"></div>', '<div class="cards" id="articleCards">' + "".join(cards) + '</div>')
     home_page.write_text(content, encoding="utf-8")
+
+
+# Build a crawlable HTML directory so every public destination has a plain anchor path.
+site_map_page = ROOT / "plan-du-site.html"
+if site_map_page.exists():
+    content = site_map_page.read_text(encoding="utf-8")
+    article_links = "\n".join(
+        f'<li><a href="{BASE}/articles/{esc(a["slug"])}/">{esc(a.get("title"))}</a><span>{esc(a.get("excerpt") or "")}</span></li>'
+        for a in sorted(published, key=lambda x: x.get("date") or "", reverse=True)
+    )
+    if "<!-- PIXEL_ARTICLE_SITEMAP -->" not in content:
+        raise SystemExit("HTML sitemap article-list insertion marker is missing.")
+    content = content.replace("<!-- PIXEL_ARTICLE_SITEMAP -->", article_links, 1)
+    site_map_page.write_text(content, encoding="utf-8")
+
+# Add a consistent, crawlable HTML-sitemap path to public and article footers.
+footer_targets = [ROOT / rel for rel in PUBLIC]
+footer_targets.extend((ROOT / "articles").glob("*/index.html"))
+for page in footer_targets:
+    if not page.is_file():
+        continue
+    content = page.read_text(encoding="utf-8")
+    if "plan-du-site.html" in content:
+        continue
+    footer_end = content.rfind("</footer>")
+    if footer_end < 0:
+        continue
+    nav_end = content.rfind("</nav>", 0, footer_end)
+    link = f'<a href="{BASE}/plan-du-site.html">Plan du site</a>'
+    if nav_end >= 0:
+        content = content[:nav_end] + link + content[nav_end:]
+    else:
+        content = content[:footer_end] + f'<p><a href="{BASE}/plan-du-site.html">Plan du site</a></p>' + content[footer_end:]
+    page.write_text(content, encoding="utf-8")
 
 def absolute_sitemap_image(src):
     """Return an absolute HTTP(S) URL for an image sitemap entry."""
