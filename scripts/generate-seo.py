@@ -368,6 +368,7 @@ if home_page.exists():
 site_map_page = ROOT / "plan-du-site.html"
 if site_map_page.exists():
     content = site_map_page.read_text(encoding="utf-8")
+    content = content.replace("https://pixelfrancophone.github.io/pixel-francophone", BASE)
     article_links = "\n".join(
         f'<li><a href="{BASE}/articles/{esc(a["slug"])}/">{esc(a.get("title"))}</a><span>{esc(a.get("excerpt") or "")}</span></li>'
         for a in sorted(published, key=lambda x: x.get("date") or "", reverse=True)
