@@ -99,19 +99,21 @@ rewrites = 0
 for page in root.rglob("*.html"):
     source = page.read_text(encoding="utf-8")
     original = source
-    # Convert the old absolute GitHub project prefix to this site's root.
     source = source.replace(legacy_prefix, "/")
-    # Convert old project-subpath links such as /pixel-francophone/articles/...
     source = re.sub(
-        r'(?P<attr>\\b(?:href|src)\\s*=\\s*["\\'])/pixel-francophone/',
-        r'\\g<attr>/',
+        r"""(?P<attr>\b(?:href|src)\s*=\s*["'])/pixel-francophone/""",
+        r"\g<attr>/",
         source,
         flags=re.I,
     )
-    # Link directly to extensionless canonical top-level Pages routes.
     for old, new in clean_routes.items():
+        pattern = (
+            r"""(?P<attr>\bhref\s*=\s*["'])"""
+            + re.escape(old)
+            + r"""(?P<suffix>[?#][^"']*)?(?P<quote>["'])"""
+        )
         source = re.sub(
-            r'(?P<attr>\\bhref\\s*=\\s*["\\'])' + re.escape(old) + r'(?P<suffix>[?#][^"\\']*)?(?P<quote>["\\'])',
+            pattern,
             lambda m: m.group("attr") + new + (m.group("suffix") or "") + m.group("quote"),
             source,
             flags=re.I,
@@ -120,10 +122,9 @@ for page in root.rglob("*.html"):
         rewrites += 1
         page.write_text(source, encoding="utf-8")
 
-# Fail the build if a public HTML link still points through the old project path.
 for page in root.rglob("*.html"):
     source = page.read_text(encoding="utf-8")
-    if re.search(r'\\b(?:href|src)\\s*=\\s*["\\'][^"\\']*/pixel-francophone/', source, re.I):
+    if re.search(r"""\b(?:href|src)\s*=\s*["'][^"']*/pixel-francophone/""", source, re.I):
         raise SystemExit(f"Legacy GitHub subpath link remains in {page}")
 print(f"Cloudflare internal-link normalization: {rewrites} HTML files updated.")
 PY
