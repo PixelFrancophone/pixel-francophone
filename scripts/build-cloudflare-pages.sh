@@ -108,7 +108,7 @@ for page in root.rglob("*.html"):
     )
     for old, new in clean_routes.items():
         pattern = (
-            r"""(?P<attr>\bhref\s*=\s*["'])"""
+            r"""(?P<attr>\bhref\s*=\s*["'])/?"""
             + re.escape(old)
             + r"""(?P<suffix>[?#][^"']*)?(?P<quote>["'])"""
         )
