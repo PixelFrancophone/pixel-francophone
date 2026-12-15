@@ -93,7 +93,7 @@ for slug in slugs:
         raise SystemExit(f"Cloudflare build is missing the article route: {slug}")
     source = page.read_text(encoding="utf-8")
     expected = f"{base}/articles/{slug}/"
-    canonicals = re.findall(r'<link\\b(?=[^>]*\\brel=["\\']canonical["\\'])[^>]*href=["\\']([^"\\']+)', source, re.I)
+    canonicals = re.findall(r'<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"', source, re.I)
     if canonicals != [expected]:
         raise SystemExit(f"{slug}: expected its own canonical URL, found {canonicals!r}")
     if "<h1>" not in source or "PIXEL FRANCOPHONE" not in source:
