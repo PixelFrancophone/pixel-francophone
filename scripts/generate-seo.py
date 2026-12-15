@@ -8,6 +8,14 @@ from urllib.parse import urljoin
 REPO = Path(__file__).resolve().parents[1]
 ROOT = REPO / "_site"
 BASE = os.environ.get("PIXEL_SITE_BASE_URL", "https://pixelfrancophone.github.io/pixel-francophone").rstrip("/")
+CLEAN_HTML_URLS = BASE.endswith(".pages.dev")
+
+def public_page_url(rel):
+    """Return the public canonical URL for a top-level HTML page."""
+    if rel == "index.html":
+        return BASE + "/"
+    path = rel[:-5] if CLEAN_HTML_URLS and rel.endswith(".html") else rel
+    return BASE + "/" + path
 PRIVATE = ("compte.html", "profil.html", "abonnements.html", "abonnes.html", "fil-activite.html", "communaute.html")
 NOINDEX = PRIVATE + ("article.html",)
 NOINDEX_DESCRIPTIONS = {
@@ -191,7 +199,7 @@ def article_html(a, all_articles):
     twitter_image_meta = f'<meta name="twitter:image" content="{image}">' if image_url else ""
     parent_name = "Guides GTA VI" if a.get("type") == "guide" or a.get("category") == "Guides & astuces" else "Actualités"
     parent_path = "/guides.html" if parent_name == "Guides GTA VI" else "/actualites.html"
-    parent_url = BASE + parent_path
+    parent_url = BASE + (parent_path[:-5] if CLEAN_HTML_URLS and parent_path.endswith(".html") else parent_path)
     breadcrumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Accueil", "item": BASE + "/"},
         {"@type": "ListItem", "position": 2, "name": parent_name, "item": parent_url},
@@ -275,7 +283,7 @@ def add_page_meta(path, content):
     desc = re.search(r'<meta\s+name=["\']description["\']\s+content=["\']([^"\']*)["\']', content, re.I)
     if not title or not desc:
         return content
-    page_url = BASE + "/" if path == "index.html" else BASE + "/" + path
+    page_url = public_page_url(path)
     t, d = title.group(1).strip(), desc.group(1).strip()
     image = {
         "index.html": "https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_01.0naeahss9-1x6.jpg?akim=1&imdensity=1&imwidth=1600",
@@ -413,7 +421,7 @@ def absolute_sitemap_image(src):
 entries = []
 for rel in PUBLIC:
     if (ROOT / rel).exists():
-        loc = BASE + "/" if rel == "index.html" else BASE + "/" + rel
+        loc = public_page_url(rel)
         entries.append(f"<url><loc>{loc}</loc></url>")
 
 # Normalize canonical URLs for the separately built Atlas and expose its public routes.
@@ -532,7 +540,7 @@ sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sit
 (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
 # Plain-text URL list: independent fallback for crawlers that fail to parse XML.
 plain_urls = (
-    [BASE + "/" if rel == "index.html" else BASE + "/" + rel for rel in PUBLIC if (ROOT / rel).exists()]
+    [public_page_url(rel) for rel in PUBLIC if (ROOT / rel).exists()]
     + atlas_urls
     + [BASE + "/articles/" + a["slug"] + "/" for a in published]
 )
@@ -548,7 +556,7 @@ for a in sorted(published, key=lambda x: x.get("date") or "", reverse=True):
     updated_at = (a.get("updated") or a.get("date") or date.today().isoformat()) + "T12:00:00Z"
     link = BASE + "/articles/" + a["slug"] + "/"
     feed_entries.append(f'<entry><title>{esc(a.get("title"))}</title><id>{link}</id><link href="{link}"/><published>{published_at}</published><updated>{updated_at}</updated><summary type="text">{esc(a.get("excerpt"))}</summary></entry>')
-feed = '<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>PIXEL FRANCOPHONE — Actualités jeux vidéo</title><id>' + BASE + '/</id><link href="' + BASE + '/feed.xml" rel="self"/><link href="' + BASE + '/actualites.html"/><updated>' + date.today().isoformat() + 'T12:00:00Z</updated><subtitle>Actualités, guides et analyses gaming en français.</subtitle>' + "".join(feed_entries) + '</feed>\n'
+feed = '<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>PIXEL FRANCOPHONE — Actualités jeux vidéo</title><id>' + BASE + '/</id><link href="' + BASE + '/feed.xml" rel="self"/><link href="' + public_page_url("actualites.html") + '"/><updated>' + date.today().isoformat() + 'T12:00:00Z</updated><subtitle>Actualités, guides et analyses gaming en français.</subtitle>' + "".join(feed_entries) + '</feed>\n'
 (ROOT / "feed.xml").write_text(feed, encoding="utf-8")
 print(f"SEO build: {len(PUBLIC)} pages, {len(published)} static articles, {len(entries)} sitemap URLs, Atom feed generated in {ROOT}.")
 
@@ -578,7 +586,7 @@ llms_pages = [
 for label, path, description in llms_pages:
     target = ROOT / path / "index.html" if path.endswith("/") else ROOT / path
     if target.exists():
-        url = BASE + "/" if path == "index.html" else BASE + "/" + path
+        url = public_page_url(path)
         llms_lines.append(f"- [{label}]({url}) : {description}")
 llms_lines.extend(["", "## Articles publiés", ""])
 for a in sorted(published, key=lambda x: x.get("date") or "", reverse=True):
