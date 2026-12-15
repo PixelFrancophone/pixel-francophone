@@ -13,6 +13,7 @@ PUBLIC = (
     "index.html", "actualites.html", "mises-a-jour-gta-6.html",
     "guides.html", "cartes.html", "carte-leonida.html",
     "personnages.html", "apropos.html", "mentions-legales.html", "contact.html",
+    "plan-du-site.html",
 )
 ATLAS_ROUTES = ("", "about/", "documentation/", "credits/", "contributing/", "changelog/", "licenses/")
 
