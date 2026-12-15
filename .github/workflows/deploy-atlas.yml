@@ -152,7 +152,7 @@ jobs:
           atlas_home = (root / "atlas" / "index.html").read_text(encoding="utf-8")
           atlas_words = len(re.sub(r"<[^>]+>", " ", atlas_home).split())
           assert atlas_words >= 280, f"Atlas landing page is too thin: {atlas_words} words"
-          for name in ("index.html", "actualites.html", "guides.html", "cartes.html", "carte-leonida.html", "personnages.html", "apropos.html", "mentions-legales.html", "contact.html"):
+          for name in ("index.html", "actualites.html", "guides.html", "cartes.html", "carte-leonida.html", "personnages.html", "apropos.html", "mentions-legales.html", "contact.html", "plan-du-site.html"):
               page = root / name
               assert page.is_file(), f"Missing public page: {name}"
               source = page.read_text(encoding="utf-8")
@@ -174,6 +174,10 @@ jobs:
           atom = ET.parse(root / "feed.xml").getroot()
           atom_ns = {"a": "http://www.w3.org/2005/Atom"}
           feed_entries = {entry.findtext("a:id", namespaces=atom_ns): entry for entry in atom.findall("a:entry", atom_ns)}
+          plan_page = (root / "plan-du-site.html").read_text(encoding="utf-8")
+          assert "Atlas interactif communautaire de Leonida" in plan_page, "HTML sitemap is missing its Atlas entry"
+          for article in published:
+              assert f'{base}/articles/{article["slug"]}/' in plan_page, f"HTML sitemap missing article: {article['slug']}"
           for article in published:
               article_url = f'{base}/articles/{article["slug"]}/'
               entry = feed_entries.get(article_url)
@@ -336,7 +340,7 @@ jobs:
           ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
           sitemap = ET.parse(root / "sitemap.xml").getroot()
           urls = [node.text for node in sitemap.findall("s:url/s:loc", ns)]
-          assert len(urls) == 39, f"Expected 39 canonical URLs (10 pages, 7 Atlas routes, 22 articles), got {len(urls)}"
+          assert len(urls) == 40, f"Expected 40 canonical URLs (11 pages, 7 Atlas routes, 22 articles), got {len(urls)}"
           assert len(urls) == len(set(urls)), "Sitemap contains duplicate URLs"
           for name in ("robots.txt", "feed.xml"):
               assert (root / name).is_file(), f"Missing generated file: {name}"

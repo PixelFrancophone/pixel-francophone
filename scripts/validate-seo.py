@@ -160,6 +160,18 @@ for route in ATLAS_ROUTES:
         fail(f"Atlas route {route!r}: expected an indexable robots directive")
     canonical_urls.add(expected)
 
+html_sitemap = ROOT / "plan-du-site.html"
+if not html_sitemap.is_file():
+    fail("crawlable HTML sitemap is missing")
+html_sitemap_text = html_sitemap.read_text(encoding="utf-8")
+for slug in slugs:
+    if f"{BASE}/articles/{slug}/" not in html_sitemap_text:
+        fail(f"HTML sitemap is missing published article: {slug}")
+for route in ATLAS_ROUTES:
+    expected = BASE + "/atlas/" + route
+    if expected not in html_sitemap_text:
+        fail(f"HTML sitemap is missing Atlas route: {route}")
+
 for slug in slugs:
     page = ROOT / "articles" / slug / "index.html"
     if not page.is_file():
