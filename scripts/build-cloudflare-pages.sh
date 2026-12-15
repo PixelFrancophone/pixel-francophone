@@ -156,6 +156,24 @@ PY
 node --check _site/assets/analytics-consent.js
 node --check _site/assets/qualified-visit-counter.js
 
+# Keep the checked-in database definition aligned with the public counter API.
+python3 - <<'PY'
+from pathlib import Path
+
+sql = Path("supabase/site_qualified_visits.sql").read_text(encoding="utf-8")
+required = (
+    "public.increment_site_qualified_visits()",
+    "public.get_site_qualified_visit_totals()",
+    "Europe/Paris",
+    "enable row level security",
+    "grant execute on function public.get_site_qualified_visit_totals() to anon, service_role",
+)
+missing = [fragment for fragment in required if fragment.lower() not in sql.lower()]
+if missing:
+    raise SystemExit("Visitor-counter SQL is incomplete or out of sync: " + ", ".join(missing))
+print("Visitor-counter SQL consistency check passed.")
+PY
+
 # Existing HTML links and assets were authored for the GitHub Pages project
 # subpath. Keep them working on the Pages root hostname during the parallel test.
 cat > _site/_redirects <<'EOF'
