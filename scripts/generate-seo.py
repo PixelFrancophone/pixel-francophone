@@ -418,9 +418,15 @@ for route in atlas_routes:
             if original not in content:
                 raise SystemExit(f"Expected Atlas entry copy not found for localization: {original}")
             content = content.replace(original, translated, 1)
-        content, conjunction_count = re.subn(r'(</a>\s*)or(\s*<a)', r'\1ou\2', content, count=1, flags=re.I)
+        first_link = '<a href="/pixel-francophone/atlas/documentation/">'
+        second_link = '<a href="/pixel-francophone/atlas/credits/">'
+        first_start = content.index(first_link)
+        second_start = content.index(second_link, first_start + len(first_link))
+        link_section = content[first_start:second_start]
+        link_section, conjunction_count = re.subn(r'\bor\b', 'ou', link_section, count=1, flags=re.I)
         if conjunction_count != 1:
             raise SystemExit("Expected English conjunction between Atlas documentation links was not found.")
+        content = content[:first_start] + link_section + content[second_start:]
         content, lang_count = re.subn(r'<html\s+lang="[^"]+"', '<html lang="fr"', content, count=1, flags=re.I)
         if lang_count != 1:
             raise SystemExit("Atlas entry HTML language attribute could not be localized.")
