@@ -41,8 +41,7 @@ for name, (old, new) in replacements.items():
     path.write_text(source.replace(old, new, 1), encoding="utf-8")
 PY
 
-corepack enable
-corepack prepare pnpm@10.6.5 --activate
+npm install --global pnpm@10.6.5
 (
   cd atlas-source
   pnpm install --frozen-lockfile
