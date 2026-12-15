@@ -986,7 +986,7 @@ const selectedUniverse = universeFilter.value.toLocaleLowerCase('fr');
     const matchesSearch = text.includes(q);
 
 const type = (a.type || '').toLocaleLowerCase('fr');
-const normalizedType = type === 'dossier' ? 'carte' : type;
+const normalizedType = type === 'dossier' ? 'carte' : (type === 'news' ? 'actualités' : type);
 const matchesCategory =
   !selectedCategory || normalizedType === selectedCategory;
     const universe = (a.universe || 'gta vi').toLocaleLowerCase('fr');
