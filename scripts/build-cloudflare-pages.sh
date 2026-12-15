@@ -128,12 +128,9 @@ for page in root.rglob("*.html"):
     source = page.read_text(encoding="utf-8")
     original = source
     source = source.replace(legacy_prefix, "/")
-    source = re.sub(
-        r"""(?P<attr>\b(?:href|src)\s*=\s*["'])/pixel-francophone/""",
-        r"\g<attr>/",
-        source,
-        flags=re.I,
-    )
+    # Replace the legacy GitHub Pages project prefix in both quote styles.
+    source = source.replace('="/pixel-francophone/', '="/')
+    source = source.replace("='/pixel-francophone/", "='/")
     for old, new in clean_routes.items():
         pattern = (
             r"""(?P<attr>\bhref\s*=\s*["'])/?"""
