@@ -1,7 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
 <title id="t">Recherche et filtres sur la carte de Leonida</title>
 <desc id="d">Illustration explicative originale : une barre de recherche, des résultats de lieux, une carte stylisée et des filtres. Ce visuel n'est pas une capture de l'Atlas ni du jeu.</desc>
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#171126"/><stop offset="1" stop-color="#392052"/></linearGradient><linearGradient id="accent"><stop stop-color="#ef35c8"/><stop offset="1" stop-color="#9454ff"/></linearGradient></defs>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#171126"/><g id="vice-city-cover-atmosphere" pointer-events="none">
+<defs><linearGradient id="vc-horizon" x2="0" y2="1"><stop stop-color="#ff78b8" stop-opacity="0"/><stop offset="1" stop-color="#ff78b8" stop-opacity=".16"/></linearGradient><radialGradient id="vc-sunset"><stop stop-color="#ffd1a0" stop-opacity=".48"/><stop offset=".58" stop-color="#ff83bb" stop-opacity=".17"/><stop offset="1" stop-color="#ff83bb" stop-opacity="0"/></radialGradient></defs>
+<circle cx="1296" cy="171" r="270" fill="url(#vc-sunset)"/>
+<circle cx="1296" cy="171" r="142" fill="none" stroke="#ffd0aa" stroke-width="3" opacity=".16"/>
+<circle cx="1296" cy="171" r="174" fill="none" stroke="#ff8bc5" stroke-width="2" opacity=".12"/>
+<path d="M0 620Q320 560 650 620T1200 610T1600 600V900H0Z" fill="url(#vc-horizon)"/>
+<g fill="none" stroke="#62e7df" stroke-width="4" opacity=".16"><path d="M0 690H1600M0 724H1600M0 758H1600"/></g>
+<g fill="#0b1326" opacity=".16"><path d="M0 610h70V480h55v130h40V530h70v80h55V455h70v155h55V515h70v95H0zM1110 610h55V490h60v120h38V455h78v155h45V520h62v90h42V470h65v140h45V530h70v80z"/></g>
+</g><stop offset="1" stop-color="#392052"/></linearGradient><linearGradient id="accent"><stop stop-color="#ef35c8"/><stop offset="1" stop-color="#9454ff"/></linearGradient></defs>
 <rect width="1600" height="900" rx="38" fill="url(#bg)"/><path d="M0 690 430 520 820 680 1210 470 1600 610V900H0Z" fill="#ffffff" opacity=".035"/>
 <text x="90" y="100" fill="#e7b5ff" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="7">PIXEL FRANCOPHONE  /  GUIDE ATLAS</text>
 <text x="90" y="205" fill="#fff" font-family="Arial,sans-serif" font-size="76" font-weight="800">RETROUVER UN LIEU</text>
