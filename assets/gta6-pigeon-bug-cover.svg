@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">GTA VI — le bug du pigeon</title><desc id="desc">Illustration éditoriale originale d'un pigeon immobile au-dessus d'une ville tropicale nocturne, avec des fragments de pixels évoquant un crash informatique.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#110d25"/><stop offset=".58" stop-color="#43205d"/><stop offset="1" stop-color="#ef4e9a"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#176c83"/><stop offset="1" stop-color="#071e39"/></linearGradient>
+ <linearGradient id="neon" x2="1"><stop stop-color="#ff4db8"/><stop offset=".55" stop-color="#9a62ff"/><stop offset="1" stop-color="#4de7e0"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="13" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#fff" stroke-opacity=".055"/></pattern>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/><rect width="1600" height="900" fill="url(#grid)"/>
+<circle cx="1190" cy="210" r="155" fill="#ff70c5" opacity=".12" filter="url(#glow)"/><circle cx="1190" cy="210" r="105" fill="none" stroke="#ff9bd8" stroke-opacity=".5" stroke-width="2"/>
+<path d="M0 575Q220 525 420 575T840 565T1260 570T1600 540V900H0Z" fill="url(#sea)"/>
+<path d="M0 632Q300 595 600 634T1200 622T1600 610" fill="none" stroke="#53e5e2" stroke-opacity=".5" stroke-width="3"/>
+<g fill="#151329"><path d="M0 520h90v-90h35v90h55V390h50v130h55V450h42v70h72V355h54v165h42V420h68v110h44V370h54v160h66V440h55v90h62V390h40v140h80V450h58v80h72V400h50v130h65V455h42v75h80V390h50v140h58V445h50v95h60v-70h65v430H0Z"/></g>
+<g fill="none" stroke="#f77ed4" stroke-opacity=".7"><path d="M180 420v-90h12v90M452 350v-80h10v80M935 400v-120h12v120M1370 430v-100h12v100" stroke-width="5"/></g>
+<g transform="translate(825 290)">
+ <path d="M-170 12Q-112-30-54-12Q-20-2 8-20Q65-67 130-40Q95-5 72 16Q38 44-8 39Q-60 35-96 67Q-131 56-170 12Z" fill="#101426" stroke="#bce9f0" stroke-width="5"/>
+ <path d="M-70 3Q-22-35 42-27Q6 10-35 38" fill="none" stroke="#9bbacb" stroke-width="8" opacity=".75"/>
+ <path d="M124-40l48-13-34 34" fill="#ff9b68"/><circle cx="100" cy="-37" r="5" fill="#fff"/>
+ <path d="M-12 37l-7 28m35-30 4 28" stroke="#ffb36b" stroke-width="5" stroke-linecap="round"/>
+ <path d="M-175 10l-38-10 35 25" fill="#7fa3b5"/>
+</g>
+<g fill="none" stroke="url(#neon)" stroke-width="4" filter="url(#glow)" opacity=".9"><path d="M610 260h-95v-42h-70M1040 280h120v-50h80"/><path d="M770 390h-90v60h-85M990 390h105v50h85"/></g>
+<g fill="#ff5abf"><rect x="520" y="215" width="18" height="18"/><rect x="1150" y="225" width="16" height="16"/><rect x="680" y="438" width="15" height="15"/></g>
+<g fill="#53e7e1"><rect x="1075" y="435" width="20" height="20"/><rect x="1285" y="275" width="13" height="13"/><rect x="480" y="300" width="12" height="12"/></g>
+<g transform="translate(105 90)"><rect width="330" height="46" rx="23" fill="#140f28" fill-opacity=".72" stroke="#ff6ec8" stroke-opacity=".8"/><text x="24" y="30" fill="#ffd7f0" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="4">LEONIDA • BUG REPORT</text></g>
+<g transform="translate(105 650)"><text x="0" y="0" fill="#fff" font-family="Arial,sans-serif" font-size="66" font-weight="900" letter-spacing="2">LE PIGEON</text><text x="0" y="78" fill="#fff" font-family="Arial,sans-serif" font-size="66" font-weight="900" letter-spacing="2">QUI FAIT CRASHER</text><rect x="0" y="108" width="520" height="6" rx="3" fill="url(#neon)"/><text x="0" y="158" fill="#f3d9f3" font-family="Arial,sans-serif" font-size="23" letter-spacing="3">VIDÉO VIRALE • CORRECTIF DU 30 NOVEMBRE</text></g>
+<g transform="translate(1305 680)"><rect width="190" height="112" rx="15" fill="#110d25" fill-opacity=".8" stroke="#5de8df" stroke-opacity=".75"/><text x="95" y="44" fill="#5de8df" font-family="Arial,sans-serif" font-size="17" text-anchor="middle" letter-spacing="3">GLITCH</text><text x="95" y="83" fill="#fff" font-family="Arial,sans-serif" font-size="27" font-weight="800" text-anchor="middle">27.11.26</text></g>
+</svg>
