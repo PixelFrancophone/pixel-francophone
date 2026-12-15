@@ -72,6 +72,34 @@ touch _site/.nojekyll _site/atlas/.nojekyll
 python3 -m py_compile scripts/generate-seo.py scripts/validate-seo.py scripts/inject-visitor-counter.py
 python3 scripts/generate-seo.py
 python3 scripts/validate-seo.py
+
+# Fail the Pages build unless the four newly refreshed editorial pages are
+# materialized as their own static routes with page-specific canonical URLs.
+python3 - <<'PY'
+from pathlib import Path
+import re
+
+root = Path("_site")
+slugs = (
+    "gta-6-gliding-man-mystere-tours-code-69185",
+    "gta-6-game-of-the-year-2026-huit-recompenses",
+    "gta-6-original-score-justice-51-morceaux-album",
+    "gta-6-dlc-solo-nouveaux-chapitres-confirmation-rockstar",
+)
+base = "https://pixel-francophone.pages.dev"
+for slug in slugs:
+    page = root / "articles" / slug / "index.html"
+    if not page.is_file():
+        raise SystemExit(f"Cloudflare build is missing the article route: {slug}")
+    source = page.read_text(encoding="utf-8")
+    expected = f"{base}/articles/{slug}/"
+    canonicals = re.findall(r'<link\\b(?=[^>]*\\brel=["\\']canonical["\\'])[^>]*href=["\\']([^"\\']+)', source, re.I)
+    if canonicals != [expected]:
+        raise SystemExit(f"{slug}: expected its own canonical URL, found {canonicals!r}")
+    if "<h1>" not in source or "PIXEL FRANCOPHONE" not in source:
+        raise SystemExit(f"{slug}: generated article HTML is incomplete")
+print("Cloudflare article-route smoke test passed: 4 dedicated static pages.")
+PY
 python3 scripts/inject-visitor-counter.py
 
 # Normalize internal navigation for the Cloudflare root hostname. The source
