@@ -356,7 +356,26 @@ if news_page.exists():
     for a in sorted(published, key=lambda x: x.get("date") or "", reverse=True):
         image = f'<img loading="lazy" decoding="async" src="{esc(a.get("image"))}" alt="{esc(a.get("title"))}">' if a.get("image") else ""
         cards.append(f'<article class="article-card">{image}<div><span class="tag">{esc(a.get("category") or "Gaming")}</span><h2><a href="{BASE}/articles/{esc(a["slug"])}/">{esc(a.get("title"))}</a></h2><p>{esc(a.get("excerpt"))}</p><a class="back" href="{BASE}/articles/{esc(a["slug"])}/">Lire l’article ↗</a></div></article>')
-    content = content.replace('<div id="articles" class="article-grid"></div>', '<div id="articles" class="article-grid">' + "".join(cards) + '</div>')
+    card_markup = "".join(
+        '<article class="article-card">'
+        + (f'<img loading="lazy" decoding="async" src="{esc((BASE + "/" + str(a.get("image")).lstrip("./")) if a.get("image") and not re.match(r"^(?:https?:)?//|^data:", str(a.get("image")), re.I) else a.get("image"))}" alt="{esc(a.get("imageAlt") or a.get("title"))}">' if a.get("image") else "")
+        + '<div><span class="tag">' + esc(a.get("category") or "Gaming") + '</span>'
+        + '<h2><a href="' + BASE + '/articles/' + esc(a["slug"]) + '/">' + esc(a.get("title")) + '</a></h2>'
+        + '<p>' + esc(a.get("excerpt")) + '</p>'
+        + '<a class="back" href="' + BASE + '/articles/' + esc(a["slug"]) + '/">Lire l’article ↗</a></div></article>'
+        for a in sorted(published, key=lambda x: x.get("date") or "", reverse=True)
+    )
+    marker_start = "<!-- PIXEL_ARTICLE_CARDS -->"
+    marker_end = "<!-- /PIXEL_ARTICLE_CARDS -->"
+    if marker_start in content and marker_end in content:
+        before, remainder = content.split(marker_start, 1)
+        _, after = remainder.split(marker_end, 1)
+        content = before + marker_start + card_markup + marker_end + after
+    else:
+        content = content.replace(
+            '<div id="articles" class="article-grid"></div>',
+            '<div id="articles" class="article-grid">' + card_markup + '</div>'
+        )
     news_page.write_text(content, encoding="utf-8")
 
 # Pre-render the homepage publication cards so article links exist in source HTML.
