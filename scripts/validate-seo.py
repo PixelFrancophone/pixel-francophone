@@ -229,6 +229,9 @@ for url in sitemap_urls:
 missing = sorted(canonical_urls - set(sitemap_urls))
 if missing:
     fail("canonical public pages missing from sitemap.xml: " + ", ".join(missing))
+unexpected = sorted(set(sitemap_urls) - canonical_urls)
+if unexpected:
+    fail("sitemap.xml contains non-canonical or non-public URLs: " + ", ".join(unexpected))
 
 robots_path = ROOT / "robots.txt"
 if not robots_path.is_file():
