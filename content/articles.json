@@ -589,7 +589,8 @@
         "answer": "Connectez-vous à votre compte PIXEL pour synchroniser les favoris, la progression et les checklists d’armes et de scans WAiNK de la carte interactive PIXEL. Vous pouvez aussi exporter un fichier JSON puis l’importer sur l’autre appareil ; l’import remplace les données locales prises en charge."
       }
     ],
-    "updated": "2026-12-09"
+    "updated": "2026-12-09",
+    "seoDescription": "Trouvez lieux, véhicules et collectibles sur la carte PIXEL : recherche, filtres par zone et catégorie, favoris et repères récents."
   },
   {
     "title": "GTA 6 : armes uniques et scans WAiNK, guide de suivi PIXEL",
