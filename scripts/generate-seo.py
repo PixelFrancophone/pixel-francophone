@@ -567,7 +567,7 @@ plain_urls = (
 )
 (ROOT / "sitemap.txt").write_text("\n".join(plain_urls) + "\n", encoding="utf-8")
 (ROOT / "robots.txt").write_text(
-    f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/sitemap-pixel.xml\n",
+    f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n",
     encoding="utf-8"
 )
 
