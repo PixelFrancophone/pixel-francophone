@@ -259,8 +259,21 @@ for url in text_sitemap_urls:
         fail(f"text sitemap URL is not an absolute clean HTTPS URL: {url}")
 if set(text_sitemap_urls) != set(sitemap_urls):
     fail("sitemap.txt and sitemap.xml do not contain the same URL set")
-if any((ROOT / name).exists() for name in ("sitemap-index.xml", "sitemap-pixel.xml")):
-    fail("unexpected alternate XML sitemap files must not be published")
+if (ROOT / "sitemap-index.xml").exists():
+    fail("unexpected sitemap-index.xml must not be published")
+alternate_sitemap = ROOT / "sitemap-pixel.xml"
+if not alternate_sitemap.is_file():
+    fail("sitemap-pixel.xml alternate endpoint is missing")
+try:
+    alternate_root = ET.parse(alternate_sitemap).getroot()
+except ET.ParseError as error:
+    fail(f"sitemap-pixel.xml is not valid XML: {error}")
+alternate_urls = [
+    node.text.strip() for node in alternate_root.findall(".//sm:loc", ns)
+    if node.text and node.text.strip()
+]
+if alternate_urls != sitemap_urls:
+    fail("sitemap-pixel.xml must contain the same ordered URLs as sitemap.xml")
 
 print(
     f"SEO validation passed: {len(PUBLIC)} public pages, {len(slugs)} static articles, "
