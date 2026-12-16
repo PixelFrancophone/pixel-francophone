@@ -184,9 +184,27 @@ EOF
 test -f _site/index.html
 test -f _site/atlas/index.html
 test -f _site/sitemap.xml
+test -f _site/sitemap-pixel.xml
 test -f _site/robots.txt
-grep -q '^<?xml version="1.0" encoding="UTF-8"?>' _site/sitemap.xml
-grep -q '^/sitemap.xmlprintf 'Cloudflare Pages build completed: %s\n' "$PIXEL_SITE_BASE_URL"
- _site/_headers
-grep -qi 'Content-Type: application/xml; charset=utf-8' _site/_headers
+python3 - <<'PY'
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+for name in ("sitemap.xml", "sitemap-pixel.xml"):
+    data = (Path("_site") / name).read_bytes()
+    if data.startswith(b"\xef\xbb\xbf"):
+        raise SystemExit(f"{name} must be UTF-8 without a BOM")
+    if not data.startswith(b'<?xml version="1.0" encoding="UTF-8"?>\n'):
+        raise SystemExit(f"{name} must start with the XML declaration on line 1")
+    ET.fromstring(data)
+robots = Path("_site/robots.txt").read_text(encoding="utf-8")
+for name in ("sitemap.xml", "sitemap-pixel.xml"):
+    if f"Sitemap: {PIXEL_SITE_BASE_URL}/{name}" not in robots:
+        raise SystemExit(f"robots.txt does not advertise {name}")
+headers = Path("_site/_headers").read_text(encoding="utf-8")
+for name in ("sitemap.xml", "sitemap-pixel.xml"):
+    if f"/{name}\n  Content-Type: application/xml; charset=utf-8" not in headers:
+        raise SystemExit(f"_headers does not set XML content type for {name}")
+print("Sitemap XML, UTF-8, robots.txt and content-type checks passed.")
+PY
 printf 'Cloudflare Pages build completed: %s\n' "$PIXEL_SITE_BASE_URL"
