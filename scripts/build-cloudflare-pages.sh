@@ -188,8 +188,10 @@ test -f _site/sitemap-pixel.xml
 test -f _site/robots.txt
 python3 - <<'PY'
 from pathlib import Path
+import os
 import xml.etree.ElementTree as ET
 
+site_base = os.environ.get("PIXEL_SITE_BASE_URL", "https://pixel-francophone.pages.dev").rstrip("/")
 for name in ("sitemap.xml", "sitemap-pixel.xml"):
     data = (Path("_site") / name).read_bytes()
     if data.startswith(b"\xef\xbb\xbf"):
@@ -198,7 +200,7 @@ for name in ("sitemap.xml", "sitemap-pixel.xml"):
         raise SystemExit(f"{name} must start with the XML declaration on line 1")
     ET.fromstring(data)
 robots = Path("_site/robots.txt").read_text(encoding="utf-8")
-if f"Sitemap: {PIXEL_SITE_BASE_URL}/sitemap.xml" not in robots:
+if f"Sitemap: {site_base}/sitemap.xml" not in robots:
     raise SystemExit("robots.txt does not advertise the canonical sitemap.xml")
 headers = Path("_site/_headers").read_text(encoding="utf-8")
 for name in ("sitemap.xml", "sitemap-pixel.xml"):
