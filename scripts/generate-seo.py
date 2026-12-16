@@ -557,6 +557,8 @@ for a in published:
     entries.append(f"<url><loc>{loc}</loc>{lastmod}</url>")
 sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(entries) + "\n</urlset>\n"
 (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+# Publish an alternate filename to bypass a potentially cached fetch failure.
+(ROOT / "sitemap-pixel.xml").write_text(sitemap, encoding="utf-8")
 # Plain-text URL list: independent fallback for crawlers that fail to parse XML.
 plain_urls = (
     [public_page_url(rel) for rel in PUBLIC if (ROOT / rel).exists()]
@@ -565,7 +567,7 @@ plain_urls = (
 )
 (ROOT / "sitemap.txt").write_text("\n".join(plain_urls) + "\n", encoding="utf-8")
 (ROOT / "robots.txt").write_text(
-    f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n",
+    f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/sitemap-pixel.xml\n",
     encoding="utf-8"
 )
 
