@@ -185,4 +185,8 @@ test -f _site/index.html
 test -f _site/atlas/index.html
 test -f _site/sitemap.xml
 test -f _site/robots.txt
+grep -q '^<?xml version="1.0" encoding="UTF-8"?>' _site/sitemap.xml
+grep -q '^/sitemap.xmlprintf 'Cloudflare Pages build completed: %s\n' "$PIXEL_SITE_BASE_URL"
+ _site/_headers
+grep -qi 'Content-Type: application/xml; charset=utf-8' _site/_headers
 printf 'Cloudflare Pages build completed: %s\n' "$PIXEL_SITE_BASE_URL"
