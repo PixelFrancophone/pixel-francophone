@@ -2,13 +2,22 @@
 """Validate generated structured data, canonical metadata and sitemap coverage."""
 import json
 import re
+import os
 from datetime import date
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "_site"
-BASE = "https://pixelfrancophone.github.io/pixel-francophone"
+BASE = os.environ.get("PIXEL_SITE_BASE_URL", "https://pixelfrancophone.github.io/pixel-francophone").rstrip("/")
+CLEAN_HTML_URLS = BASE.endswith(".pages.dev")
+
+def public_page_url(rel):
+    """Match the canonical URL rules used by generate-seo.py."""
+    if rel == "index.html":
+        return BASE + "/"
+    path = rel[:-5] if CLEAN_HTML_URLS and rel.endswith(".html") else rel
+    return BASE + "/" + path
 PUBLIC = (
     "index.html", "actualites.html", "mises-a-jour-gta-6.html",
     "guides.html", "cartes.html", "carte-leonida.html",
@@ -97,7 +106,7 @@ for rel in PUBLIC:
         fail(f"public page is missing: {rel}")
     parser = PageParser()
     parser.feed(page.read_text(encoding="utf-8"))
-    expected = BASE + ("/" if rel == "index.html" else "/" + rel)
+    expected = public_page_url(rel)
     if parser.canonicals != [expected]:
         fail(f"{rel}: expected exactly one canonical {expected!r}, got {parser.canonicals!r}")
     if parser.titles != 1 or parser.descriptions != 1:
@@ -220,6 +229,9 @@ for url in sitemap_urls:
 missing = sorted(canonical_urls - set(sitemap_urls))
 if missing:
     fail("canonical public pages missing from sitemap.xml: " + ", ".join(missing))
+unexpected = sorted(set(sitemap_urls) - canonical_urls)
+if unexpected:
+    fail("sitemap.xml contains non-canonical or non-public URLs: " + ", ".join(unexpected))
 
 robots_path = ROOT / "robots.txt"
 if not robots_path.is_file():
@@ -247,8 +259,21 @@ for url in text_sitemap_urls:
         fail(f"text sitemap URL is not an absolute clean HTTPS URL: {url}")
 if set(text_sitemap_urls) != set(sitemap_urls):
     fail("sitemap.txt and sitemap.xml do not contain the same URL set")
-if any((ROOT / name).exists() for name in ("sitemap-index.xml", "sitemap-pixel.xml")):
-    fail("unexpected alternate XML sitemap files must not be published")
+if (ROOT / "sitemap-index.xml").exists():
+    fail("unexpected sitemap-index.xml must not be published")
+alternate_sitemap = ROOT / "sitemap-pixel.xml"
+if not alternate_sitemap.is_file():
+    fail("sitemap-pixel.xml alternate endpoint is missing")
+try:
+    alternate_root = ET.parse(alternate_sitemap).getroot()
+except ET.ParseError as error:
+    fail(f"sitemap-pixel.xml is not valid XML: {error}")
+alternate_urls = [
+    node.text.strip() for node in alternate_root.findall(".//sm:loc", ns)
+    if node.text and node.text.strip()
+]
+if alternate_urls != sitemap_urls:
+    fail("sitemap-pixel.xml must contain the same ordered URLs as sitemap.xml")
 
 print(
     f"SEO validation passed: {len(PUBLIC)} public pages, {len(slugs)} static articles, "

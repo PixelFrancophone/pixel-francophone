@@ -1,0 +1,29 @@
+name: Validate Cloudflare Pages build
+
+on:
+  push:
+    branches: [cloudflare-pages]
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/build-cloudflare-pages.sh"
+      - "scripts/generate-seo.py"
+      - "scripts/validate-seo.py"
+      - ".github/workflows/cloudflare-pages-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22.13.1
+      - name: Build and validate Cloudflare Pages artifact
+        env:
+          PIXEL_SITE_BASE_URL: https://pixel-francophone.pages.dev
+          PIXEL_SITE_ORIGIN: https://pixel-francophone.pages.dev
+        run: bash scripts/build-cloudflare-pages.sh
