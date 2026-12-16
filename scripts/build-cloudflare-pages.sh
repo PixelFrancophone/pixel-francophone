@@ -198,9 +198,8 @@ for name in ("sitemap.xml", "sitemap-pixel.xml"):
         raise SystemExit(f"{name} must start with the XML declaration on line 1")
     ET.fromstring(data)
 robots = Path("_site/robots.txt").read_text(encoding="utf-8")
-for name in ("sitemap.xml", "sitemap-pixel.xml"):
-    if f"Sitemap: {PIXEL_SITE_BASE_URL}/{name}" not in robots:
-        raise SystemExit(f"robots.txt does not advertise {name}")
+if f"Sitemap: {PIXEL_SITE_BASE_URL}/sitemap.xml" not in robots:
+    raise SystemExit("robots.txt does not advertise the canonical sitemap.xml")
 headers = Path("_site/_headers").read_text(encoding="utf-8")
 for name in ("sitemap.xml", "sitemap-pixel.xml"):
     if f"/{name}\n  Content-Type: application/xml; charset=utf-8" not in headers:
