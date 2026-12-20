@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
 """Build search-friendly static pages, metadata, feeds and sitemap for GitHub Pages."""
-import html, json, re
+import html, json, re, os
 from pathlib import Path
 from datetime import date
 from urllib.parse import urljoin
 
 REPO = Path(__file__).resolve().parents[1]
 ROOT = REPO / "_site"
-BASE = "https://pixelfrancophone.github.io/pixel-francophone"
+BASE = os.environ.get("PIXEL_SITE_BASE_URL", "https://pixelfrancophone.github.io/pixel-francophone").rstrip("/")
+CLEAN_HTML_URLS = BASE.endswith(".pages.dev")
+
+def public_page_url(rel):
+    """Return the public canonical URL for a top-level HTML page."""
+    if rel == "index.html":
+        return BASE + "/"
+    path = rel[:-5] if CLEAN_HTML_URLS and rel.endswith(".html") else rel
+    return BASE + "/" + path
 PRIVATE = ("compte.html", "profil.html", "abonnements.html", "abonnes.html", "fil-activite.html", "communaute.html")
 NOINDEX = PRIVATE + ("article.html",)
 NOINDEX_DESCRIPTIONS = {
@@ -189,9 +197,9 @@ def article_html(a, all_articles):
         schema["image"] = schema_images
     og_image_meta = f'<meta property="og:image" content="{image}">' if image_url else ""
     twitter_image_meta = f'<meta name="twitter:image" content="{image}">' if image_url else ""
-    parent_name = "Guides GTA VI" if a.get("type") == "guide" or a.get("category") == "Guides & astuces" else "Actualités"
+    parent_name = "Cartes" if a.get("type") == "dossier" else ("Guides GTA VI" if a.get("type") == "guide" or a.get("category") == "Guides & astuces" else "Actualités")
     parent_path = "/guides.html" if parent_name == "Guides GTA VI" else "/actualites.html"
-    parent_url = BASE + parent_path
+    parent_url = BASE + (parent_path[:-5] if CLEAN_HTML_URLS and parent_path.endswith(".html") else parent_path)
     breadcrumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Accueil", "item": BASE + "/"},
         {"@type": "ListItem", "position": 2, "name": parent_name, "item": parent_url},
@@ -275,7 +283,7 @@ def add_page_meta(path, content):
     desc = re.search(r'<meta\s+name=["\']description["\']\s+content=["\']([^"\']*)["\']', content, re.I)
     if not title or not desc:
         return content
-    page_url = BASE + "/" if path == "index.html" else BASE + "/" + path
+    page_url = public_page_url(path)
     t, d = title.group(1).strip(), desc.group(1).strip()
     image = {
         "index.html": "https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_01.0naeahss9-1x6.jpg?akim=1&imdensity=1&imwidth=1600",
@@ -348,7 +356,26 @@ if news_page.exists():
     for a in sorted(published, key=lambda x: x.get("date") or "", reverse=True):
         image = f'<img loading="lazy" decoding="async" src="{esc(a.get("image"))}" alt="{esc(a.get("title"))}">' if a.get("image") else ""
         cards.append(f'<article class="article-card">{image}<div><span class="tag">{esc(a.get("category") or "Gaming")}</span><h2><a href="{BASE}/articles/{esc(a["slug"])}/">{esc(a.get("title"))}</a></h2><p>{esc(a.get("excerpt"))}</p><a class="back" href="{BASE}/articles/{esc(a["slug"])}/">Lire l’article ↗</a></div></article>')
-    content = content.replace('<div id="articles" class="article-grid"></div>', '<div id="articles" class="article-grid">' + "".join(cards) + '</div>')
+    card_markup = "".join(
+        '<article class="article-card">'
+        + (f'<img loading="lazy" decoding="async" src="{esc((BASE + "/" + str(a.get("image")).lstrip("./")) if a.get("image") and not re.match(r"^(?:https?:)?//|^data:", str(a.get("image")), re.I) else a.get("image"))}" alt="{esc(a.get("imageAlt") or a.get("title"))}">' if a.get("image") else "")
+        + '<div><span class="tag">' + esc(a.get("category") or "Gaming") + '</span>'
+        + '<h2><a href="' + BASE + '/articles/' + esc(a["slug"]) + '/">' + esc(a.get("title")) + '</a></h2>'
+        + '<p>' + esc(a.get("excerpt")) + '</p>'
+        + '<a class="back" href="' + BASE + '/articles/' + esc(a["slug"]) + '/">Lire l’article ↗</a></div></article>'
+        for a in sorted(published, key=lambda x: x.get("date") or "", reverse=True)
+    )
+    marker_start = "<!-- PIXEL_ARTICLE_CARDS -->"
+    marker_end = "<!-- /PIXEL_ARTICLE_CARDS -->"
+    if marker_start in content and marker_end in content:
+        before, remainder = content.split(marker_start, 1)
+        _, after = remainder.split(marker_end, 1)
+        content = before + marker_start + card_markup + marker_end + after
+    else:
+        content = content.replace(
+            '<div id="articles" class="article-grid"></div>',
+            '<div id="articles" class="article-grid">' + card_markup + '</div>'
+        )
     news_page.write_text(content, encoding="utf-8")
 
 # Pre-render the homepage publication cards so article links exist in source HTML.
@@ -368,6 +395,7 @@ if home_page.exists():
 site_map_page = ROOT / "plan-du-site.html"
 if site_map_page.exists():
     content = site_map_page.read_text(encoding="utf-8")
+    content = content.replace("https://pixelfrancophone.github.io/pixel-francophone", BASE)
     article_links = "\n".join(
         f'<li><a href="{BASE}/articles/{esc(a["slug"])}/">{esc(a.get("title"))}</a><span>{esc(a.get("excerpt") or "")}</span></li>'
         for a in sorted(published, key=lambda x: x.get("date") or "", reverse=True)
@@ -412,7 +440,7 @@ def absolute_sitemap_image(src):
 entries = []
 for rel in PUBLIC:
     if (ROOT / rel).exists():
-        loc = BASE + "/" if rel == "index.html" else BASE + "/" + rel
+        loc = public_page_url(rel)
         entries.append(f"<url><loc>{loc}</loc></url>")
 
 # Normalize canonical URLs for the separately built Atlas and expose its public routes.
@@ -529,9 +557,11 @@ for a in published:
     entries.append(f"<url><loc>{loc}</loc>{lastmod}</url>")
 sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(entries) + "\n</urlset>\n"
 (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+# Publish an alternate filename to bypass a potentially cached fetch failure.
+(ROOT / "sitemap-pixel.xml").write_text(sitemap, encoding="utf-8")
 # Plain-text URL list: independent fallback for crawlers that fail to parse XML.
 plain_urls = (
-    [BASE + "/" if rel == "index.html" else BASE + "/" + rel for rel in PUBLIC if (ROOT / rel).exists()]
+    [public_page_url(rel) for rel in PUBLIC if (ROOT / rel).exists()]
     + atlas_urls
     + [BASE + "/articles/" + a["slug"] + "/" for a in published]
 )
@@ -547,7 +577,7 @@ for a in sorted(published, key=lambda x: x.get("date") or "", reverse=True):
     updated_at = (a.get("updated") or a.get("date") or date.today().isoformat()) + "T12:00:00Z"
     link = BASE + "/articles/" + a["slug"] + "/"
     feed_entries.append(f'<entry><title>{esc(a.get("title"))}</title><id>{link}</id><link href="{link}"/><published>{published_at}</published><updated>{updated_at}</updated><summary type="text">{esc(a.get("excerpt"))}</summary></entry>')
-feed = '<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>PIXEL FRANCOPHONE — Actualités jeux vidéo</title><id>' + BASE + '/</id><link href="' + BASE + '/feed.xml" rel="self"/><link href="' + BASE + '/actualites.html"/><updated>' + date.today().isoformat() + 'T12:00:00Z</updated><subtitle>Actualités, guides et analyses gaming en français.</subtitle>' + "".join(feed_entries) + '</feed>\n'
+feed = '<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>PIXEL FRANCOPHONE — Actualités jeux vidéo</title><id>' + BASE + '/</id><link href="' + BASE + '/feed.xml" rel="self"/><link href="' + public_page_url("actualites.html") + '"/><updated>' + date.today().isoformat() + 'T12:00:00Z</updated><subtitle>Actualités, guides et analyses gaming en français.</subtitle>' + "".join(feed_entries) + '</feed>\n'
 (ROOT / "feed.xml").write_text(feed, encoding="utf-8")
 print(f"SEO build: {len(PUBLIC)} pages, {len(published)} static articles, {len(entries)} sitemap URLs, Atom feed generated in {ROOT}.")
 
@@ -577,7 +607,7 @@ llms_pages = [
 for label, path, description in llms_pages:
     target = ROOT / path / "index.html" if path.endswith("/") else ROOT / path
     if target.exists():
-        url = BASE + "/" if path == "index.html" else BASE + "/" + path
+        url = public_page_url(path)
         llms_lines.append(f"- [{label}]({url}) : {description}")
 llms_lines.extend(["", "## Articles publiés", ""])
 for a in sorted(published, key=lambda x: x.get("date") or "", reverse=True):

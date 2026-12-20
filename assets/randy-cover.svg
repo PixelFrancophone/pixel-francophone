@@ -2,7 +2,15 @@
 <title id="title">GTA 6 — La liste de Randy, voitures recherchées à Leonida</title>
 <desc id="desc">Illustration éditoriale originale d'une voiture sportive violette sur une route côtière de Leonida au coucher du soleil, avec une silhouette urbaine en arrière-plan.</desc>
 <defs>
- <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#160f2b"/><stop offset=".52" stop-color="#57306f"/><stop offset="1" stop-color="#f28a63"/></linearGradient>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#160f2b"/><g id="vice-city-cover-atmosphere" pointer-events="none">
+<defs><linearGradient id="vc-horizon" x2="0" y2="1"><stop stop-color="#ff78b8" stop-opacity="0"/><stop offset="1" stop-color="#ff78b8" stop-opacity=".16"/></linearGradient><radialGradient id="vc-sunset"><stop stop-color="#ffd1a0" stop-opacity=".48"/><stop offset=".58" stop-color="#ff83bb" stop-opacity=".17"/><stop offset="1" stop-color="#ff83bb" stop-opacity="0"/></radialGradient></defs>
+<circle cx="1296" cy="171" r="270" fill="url(#vc-sunset)"/>
+<circle cx="1296" cy="171" r="142" fill="none" stroke="#ffd0aa" stroke-width="3" opacity=".16"/>
+<circle cx="1296" cy="171" r="174" fill="none" stroke="#ff8bc5" stroke-width="2" opacity=".12"/>
+<path d="M0 620Q320 560 650 620T1200 610T1600 600V900H0Z" fill="url(#vc-horizon)"/>
+<g fill="none" stroke="#62e7df" stroke-width="4" opacity=".16"><path d="M0 690H1600M0 724H1600M0 758H1600"/></g>
+<g fill="#0b1326" opacity=".16"><path d="M0 610h70V480h55v130h40V530h70v80h55V455h70v155h55V515h70v95H0zM1110 610h55V490h60v120h38V455h78v155h45V520h62v90h42V470h65v140h45V530h70v80z"/></g>
+</g><stop offset=".52" stop-color="#57306f"/><stop offset="1" stop-color="#f28a63"/></linearGradient>
  <linearGradient id="road" x2="0" y2="1"><stop stop-color="#51465f"/><stop offset="1" stop-color="#171622"/></linearGradient>
  <linearGradient id="carpaint" x2="1" y2="1"><stop stop-color="#ff56c9"/><stop offset=".45" stop-color="#a43df1"/><stop offset="1" stop-color="#392b87"/></linearGradient>
  <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#9ce6f6"/><stop offset="1" stop-color="#283d67"/></linearGradient>

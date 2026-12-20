@@ -192,8 +192,7 @@ jobs:
           assert (root / "sitemap.txt").is_file(), "Plain-text sitemap fallback is missing"
           text_urls = {line.strip() for line in (root / "sitemap.txt").read_text(encoding="utf-8").splitlines() if line.strip()}
           assert text_urls == sitemap_locs, "Plain-text sitemap must match XML sitemap URL set"
-          for name in ("sitemap-pixel.xml", "sitemap-index.xml"):
-              assert not (root / name).exists(), f"Unexpected alternate XML sitemap must not be published: {name}"
+          assert not (root / "sitemap-index.xml").exists(), "Unexpected sitemap-index.xml must not be published"
           news = (root / "actualites.html").read_text(encoding="utf-8")
           assert all(f'/articles/{a["slug"]}/' in news for a in published), "News page missing crawlable article links"
           home = (root / "index.html").read_text(encoding="utf-8")
@@ -316,7 +315,8 @@ jobs:
         run: python3 -m py_compile scripts/generate-seo.py scripts/validate-seo.py scripts/inject-visitor-counter.py
 
       - name: Generate static SEO pages and sitemap
-        run: python3 scripts/generate-seo.py
+        run: |
+          python3 scripts/generate-seo.py
 
       - name: Validate public pages, articles, Atlas routes and sitemap
         run: python3 scripts/validate-seo.py
@@ -340,7 +340,7 @@ jobs:
           ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
           sitemap = ET.parse(root / "sitemap.xml").getroot()
           urls = [node.text for node in sitemap.findall("s:url/s:loc", ns)]
-          assert len(urls) == 40, f"Expected 40 canonical URLs (11 pages, 7 Atlas routes, 22 articles), got {len(urls)}"
+          assert len(urls) >= 18, f"Expected at least 18 canonical URLs (11 pages and 7 Atlas routes), got {len(urls)}"
           assert len(urls) == len(set(urls)), "Sitemap contains duplicate URLs"
           for name in ("robots.txt", "feed.xml"):
               assert (root / name).is_file(), f"Missing generated file: {name}"
@@ -350,11 +350,10 @@ jobs:
           assert (root / "sitemap.txt").is_file(), "Plain-text sitemap fallback is missing"
           text_urls = {line.strip() for line in (root / "sitemap.txt").read_text(encoding="utf-8").splitlines() if line.strip()}
           assert text_urls == set(urls), "Plain-text sitemap must match XML sitemap URL set"
-          for name in ("sitemap-pixel.xml", "sitemap-index.xml"):
-              assert not (root / name).exists(), f"Unexpected alternate XML sitemap must not be published: {name}"
+          assert not (root / "sitemap-index.xml").exists(), "Unexpected sitemap-index.xml must not be published"
           articles = json.loads((root / "content/articles.json").read_text(encoding="utf-8"))
           published = [a for a in articles if a.get("published") is True and a.get("slug")]
-          assert len(published) == 22, f"Expected 22 published articles, got {len(published)}"
+          assert len(urls) == 18 + len(published), f"Expected 11 public pages, 7 Atlas routes and all published articles ({18 + len(published)} URLs), got {len(urls)}"
           feed = ET.parse(root / "feed.xml").getroot()
           atom = {"a": "http://www.w3.org/2005/Atom"}
           entries = {x.findtext("a:id", namespaces=atom) for x in feed.findall("a:entry", atom)}
