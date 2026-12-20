@@ -316,7 +316,11 @@ jobs:
         run: python3 -m py_compile scripts/generate-seo.py scripts/validate-seo.py scripts/inject-visitor-counter.py
 
       - name: Generate static SEO pages and sitemap
-        run: python3 scripts/generate-seo.py
+        run: |
+          python3 scripts/generate-seo.py
+          # Remove legacy alternate sitemap artifacts from the publish root.
+          # The canonical sitemap.xml generated above is the only sitemap advertised by robots.txt.
+          rm -f _site/sitemap-pixel.xml _site/sitemap-index.xml
 
       - name: Validate public pages, articles, Atlas routes and sitemap
         run: python3 scripts/validate-seo.py
