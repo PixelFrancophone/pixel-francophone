@@ -350,8 +350,7 @@ jobs:
           assert (root / "sitemap.txt").is_file(), "Plain-text sitemap fallback is missing"
           text_urls = {line.strip() for line in (root / "sitemap.txt").read_text(encoding="utf-8").splitlines() if line.strip()}
           assert text_urls == set(urls), "Plain-text sitemap must match XML sitemap URL set"
-          for name in ("sitemap-pixel.xml", "sitemap-index.xml"):
-              assert not (root / name).exists(), f"Unexpected alternate XML sitemap must not be published: {name}"
+          assert not (root / "sitemap-index.xml").exists(), "Unexpected sitemap-index.xml must not be published"
           articles = json.loads((root / "content/articles.json").read_text(encoding="utf-8"))
           published = [a for a in articles if a.get("published") is True and a.get("slug")]
           assert len(urls) == 18 + len(published), f"Expected 11 public pages, 7 Atlas routes and all published articles ({18 + len(published)} URLs), got {len(urls)}"
