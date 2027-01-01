@@ -131,7 +131,7 @@
         window.dispatchEvent(new CustomEvent("pixel:aggregate-counter-preference", { detail: { optedOut: disabled } }));
       });
       const policy = document.createElement("a");
-      policy.href = "/pixel-francophone/mentions-legales.html#mesure-audience-google";
+      policy.href = "/mentions-legales.html#mesure-audience-google";
       policy.textContent = "En savoir plus sur les données utilisées";
       const actions = document.createElement("div");
       actions.className = "px-privacy-actions";
