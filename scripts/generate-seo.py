@@ -33,9 +33,16 @@ def esc(value):
     return html.escape(str(value or ""), quote=True)
 
 def inline(value):
-    """Escape article text, then allow the small inline emphasis syntax used in content."""
+    """Escape article text, then render the supported safe Markdown inline syntax."""
     safe = esc(value)
-    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", safe)
+    safe = re.sub(
+        r"\[([^\]]+)\]\((https?://[^\s)]+)\)",
+        r'<a href="\2" rel="noopener noreferrer">\1</a>',
+        safe
+    )
+    safe = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", safe)
+    safe = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", safe)
+    return safe
 
 def json_script(value):
     return json.dumps(value, ensure_ascii=False).replace("<", "\\u003c")
